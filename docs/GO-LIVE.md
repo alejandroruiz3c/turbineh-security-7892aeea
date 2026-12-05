@@ -34,7 +34,7 @@ and at-launch checklist. Phase references: **Fase 8 = Stripe**.
 - [x] **noindex.** `src/routes/__root.tsx` robots meta = `noindex,nofollow` while in mock mode.
 - [x] **Secrets never committed.** Keys file (`KEYS_TURBINEH-SECURITY.rtf`) is gitignored
       (`KEYS_*`, `*.rtf`) and has **0** history entries. All secrets live in Supabase secrets.
-- [x] **Deliverability config** for `turbineh.com` (sender `verificacion@turbineh.com`):
+- [x] **Deliverability config** for `turbineh.com` (sender `alex.ruiz@yesai.pro`):
       SPF ✓, DKIM ✓ (`resend._domainkey`, aligned `d=turbineh.com`), DMARC present.
       Verification-code + report emails both report `delivered` via Resend.
 

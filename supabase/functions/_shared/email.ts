@@ -2,8 +2,8 @@
 //
 // Reads two Edge Function secrets:
 //   RESEND_API_KEY  — the Resend API key (server-side only, never exposed).
-//   FROM_EMAIL      — the verified sender address (e.g. "alex.ruiz@turbineh.com"
-//                     or "Turbine H <alex.ruiz@turbineh.com>").
+//   FROM_EMAIL      — the verified sender address (e.g. "alex.ruiz@yesai.pro"
+//                     or "yesAI <alex.ruiz@yesai.pro>").
 //
 // This helper is intentionally provider-specific but dependency-free so it can
 // be reused by any Edge Function (verification codes now, report delivery later).

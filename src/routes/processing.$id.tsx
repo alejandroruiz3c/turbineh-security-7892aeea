@@ -150,7 +150,7 @@ function ProcessingPage() {
           </div>
           <p className="mt-3 text-muted-foreground">{t("processing.failedBody")}</p>
           <a
-            href="mailto:hola@yesai.pro"
+            href="mailto:alex.ruiz@yesai.pro"
             className="mt-6 inline-flex rounded-lg bg-foreground px-4 py-2 text-sm font-semibold text-background"
           >
             {t("processing.contactSupport")}

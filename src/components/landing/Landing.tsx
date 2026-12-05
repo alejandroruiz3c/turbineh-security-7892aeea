@@ -1262,7 +1262,7 @@ function Footer() {
             {t("legal.privacy")}
           </a>
 
-          <a href="mailto:hello@yesai.pro" className="hover:text-foreground">
+          <a href="mailto:alex.ruiz@yesai.pro" className="hover:text-foreground">
             {t("legal.contact")}
           </a>
           <LangToggle />
