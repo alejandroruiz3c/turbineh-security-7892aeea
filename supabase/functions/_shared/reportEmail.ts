@@ -12,7 +12,7 @@ const BUCKET = "reports";
 type Json = Record<string, unknown>;
 
 function siteBase(): string {
-  return (Deno.env.get("SITE_URL") || "https://security.turbineh.com").replace(/\/+$/, "");
+  return (Deno.env.get("SITE_URL") || "https://security.yesai.pro").replace(/\/+$/, "");
 }
 
 function buildContent(domain: string, link: string, lang: "es" | "en") {

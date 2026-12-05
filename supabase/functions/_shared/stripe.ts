@@ -51,7 +51,7 @@ export async function createScanCheckout(input: CheckoutInput): Promise<Stripe.C
   const stripe = getStripe();
   const priceId = Deno.env.get("STRIPE_PRICE_ID");
   if (!priceId) throw new Error("STRIPE_PRICE_ID not set");
-  const siteUrl = (Deno.env.get("SITE_URL") || "https://security.turbineh.com").replace(/\/+$/, "");
+  const siteUrl = (Deno.env.get("SITE_URL") || "https://security.yesai.pro").replace(/\/+$/, "");
 
   const meta = {
     scan_request_id: input.scanRequestId,

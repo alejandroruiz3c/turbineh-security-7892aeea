@@ -2,16 +2,18 @@
 // ---------------------------------------------------------------------------
 // The Access-Control-Allow-Origin is reflected back ONLY when the request's
 // Origin is on the allowlist:
-//   * https://security.turbineh.com          (production)
+//   * https://security.yesai.pro             (production)
+//   * https://security.turbineh.com          (legacy domain, 308 → yesai.pro)
 //   * *.lovable.app / *.lovableproject.com / *.lovable.dev   (QA previews)
 //   * anything in the ALLOWED_ORIGINS secret  (comma-separated, optional)
 // Any other origin gets the production origin back, so a browser on a random
 // site cannot read our responses. (CORS is browser-only; server-side abuse is
 // handled by BYPASS_SECRET + rate limiting.)
 
-const PRIMARY_ORIGIN = "https://security.turbineh.com";
+const PRIMARY_ORIGIN = "https://security.yesai.pro";
 
 const ALLOW_PATTERNS: RegExp[] = [
+  /^https:\/\/security\.yesai\.pro$/,
   /^https:\/\/security\.turbineh\.com$/,
   /^https:\/\/([a-z0-9-]+\.)*lovable\.app$/,
   /^https:\/\/([a-z0-9-]+\.)*lovableproject\.com$/,

@@ -34,7 +34,7 @@ export async function alertDeliveryFailure(f: DeliveryFailure): Promise<void> {
       : "NO se ha podido generar el PDF del informe";
 
   const subject = `⚠️ Informe sin entregar — ${f.domain ?? "dominio desconocido"}`;
-  const site = (Deno.env.get("SITE_URL") || "https://security.turbineh.com").replace(/\/+$/, "");
+  const site = (Deno.env.get("SITE_URL") || "https://security.yesai.pro").replace(/\/+$/, "");
 
   const rows: [string, string][] = [
     ["Problema", what],
