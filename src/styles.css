@@ -4,6 +4,18 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Serif Square";
+  src: url("/fonts/GeistSerif-Square.woff2") format("woff2");
+  font-display: swap;
+}
+
 /*
  * Design system definition.
  *
@@ -69,54 +81,80 @@
   --color-brand-green-lime: var(--brand-green-lime);
   --color-brand-green-dark: var(--brand-green-dark);
   --color-brand-muted: var(--brand-muted);
-
+  --color-ink: var(--ink);
+  --color-ice: var(--ice);
+  --color-soft: var(--soft);
+  --color-blue-hover: var(--blue-hover);
+  --color-blue-on-dark: var(--blue-on-dark);
+  --color-dim: var(--text-dim);
+  --color-grey: var(--grey);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --font-sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Geist Serif Square", Georgia, serif;
 }
 
 :root {
-  --radius: 0.75rem;
-  --background: oklch(0.99 0.005 240);
-  --foreground: oklch(0.18 0.03 250);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.18 0.03 250);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
-  --brand: oklch(0.62 0.13 220);
-  --brand-2: oklch(0.68 0.14 195);
-  --cta: var(--brand-green);
-  --cta-foreground: var(--brand-navy);
-  --brand-navy: #0F1D2E;
-  --brand-navy-2: #16283C;
-  --brand-green: #6FBE44;
-  --brand-green-lime: #8FCB3F;
-  --brand-green-dark: #3E9A34;
-  --brand-muted: #A7B6C7;
+  /* yesAI · HEART light visual system:
+     ink #171717 · ice #EDF4FF · white #FFFFFF · blue #1976FE (hover #0F66E6) · soft #F3F7FE
+     muted text #5A5F66 · grey #A3A7AE · lines rgba(23,23,23,.12/.22) · square corners. */
+  --ink: #171717;
+  --ice: #edf4ff;
+  --soft: #f3f7fe;
+  --blue: #1976fe;
+  --blue-hover: #0f66e6;
+  --blue-on-dark: #5b9dff;
+  --text-dim: #5a5f66;
+  --grey: #a3a7ae;
+  --line: rgba(23, 23, 23, 0.12);
+  --line-2: rgba(23, 23, 23, 0.22);
+  --line-dark: rgba(237, 244, 255, 0.16);
+  --text-muted: var(--grey);
 
+  --radius: 0rem;
+  --background: #ffffff;
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --primary: var(--blue);
+  --primary-foreground: #ffffff;
+  --secondary: var(--soft);
+  --secondary-foreground: var(--ink);
+  --muted: var(--soft);
+  --muted-foreground: var(--text-dim);
+  --accent: var(--ice);
+  --accent-foreground: var(--ink);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: #ffffff;
+  --border: var(--line);
+  --input: var(--line-2);
+  --ring: var(--blue);
+  --chart-1: var(--blue);
+  --chart-2: var(--blue-on-dark);
+  --chart-3: var(--ink);
+  --chart-4: var(--grey);
+  --chart-5: var(--text-dim);
+  --sidebar: var(--soft);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--blue);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--ice);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--line);
+  --sidebar-ring: var(--blue);
+  --brand: var(--blue);
+  --brand-2: var(--blue-on-dark);
+  --cta: var(--blue);
+  --cta-foreground: #ffffff;
+  /* Legacy brand tokens (kept as names, remapped to the HEART palette) */
+  --brand-navy: var(--ink);
+  --brand-navy-2: #232323;
+  --brand-green: var(--blue);
+  --brand-green-lime: var(--blue-on-dark);
+  --brand-green-dark: var(--blue-hover);
+  --brand-muted: var(--grey);
 }
 
 .dark {
@@ -162,7 +200,58 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
   }
+
+  :focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+}
+
+/* Square corners everywhere (HEART). Border-based spinners keep their round shape. */
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+.animate-spin {
+  border-radius: 9999px !important;
+}
+
+/* Big serif headline used across the site (Geist Serif Square). */
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+/* Kicker: small blue square + muted label (HEART .antetitulo) */
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text-dim);
+}
+.kicker::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--blue);
+  flex: none;
+}
+
+/* yesAI brand seal: blue square with the white mark */
+.seal {
+  display: inline-grid;
+  place-items: center;
+  background: var(--blue);
+  color: #fff;
+  flex: none;
 }
 
 /* Reveal-on-scroll (progressive enhancement, no JS lib) */
@@ -189,9 +278,10 @@
 /* ---- Cybersecurity aesthetics ---- */
 .cyber-grid {
   background-image:
-    linear-gradient(to right, color-mix(in oklab, var(--brand) 12%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklab, var(--brand) 12%, transparent) 1px, transparent 1px);
-  background-size: 44px 44px;
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  opacity: 0.35;
   mask-image: radial-gradient(ellipse at 50% 0%, black 40%, transparent 75%);
   -webkit-mask-image: radial-gradient(ellipse at 50% 0%, black 40%, transparent 75%);
 }
@@ -208,13 +298,22 @@
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--brand-2) 70%, transparent), transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--brand-2) 70%, transparent),
+    transparent
+  );
   animation: scan 6s linear infinite;
   box-shadow: 0 0 24px color-mix(in oklab, var(--brand-2) 50%, transparent);
 }
 @keyframes scan {
-  0% { top: -2%; }
-  100% { top: 102%; }
+  0% {
+    top: -2%;
+  }
+  100% {
+    top: 102%;
+  }
 }
 
 .mono {
@@ -233,15 +332,21 @@
   border-color: var(--brand);
 }
 .cyber-border::before {
-  top: -1px; left: -1px;
-  border-top: 1.5px solid; border-left: 1.5px solid;
+  top: -1px;
+  left: -1px;
+  border-top: 1.5px solid;
+  border-left: 1.5px solid;
 }
 .cyber-border::after {
-  bottom: -1px; right: -1px;
-  border-bottom: 1.5px solid; border-right: 1.5px solid;
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1.5px solid;
+  border-right: 1.5px solid;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scan-line::before { animation: none; display: none; }
+  .scan-line::before {
+    animation: none;
+    display: none;
+  }
 }
-

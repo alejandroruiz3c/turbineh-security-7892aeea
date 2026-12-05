@@ -15,24 +15,15 @@
 
 import {
   PDFDocument,
-  type PDFImage,
   StandardFonts,
   rgb,
   type PDFFont,
   type PDFPage,
   type RGB,
 } from "https://esm.sh/pdf-lib@1.17.1";
-import { LOGO_PNG_BASE64 } from "./logo.ts";
 
 import type { Report, ReportFinding } from "./reportTypes.ts";
 type Lang = "es" | "en";
-
-function b64ToBytes(b64: string): Uint8Array {
-  const bin = atob(b64);
-  const arr = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-  return arr;
-}
 
 // ---- Brand palette -------------------------------------------------------
 function hex(h: string): RGB {
@@ -43,18 +34,27 @@ function hex(h: string): RGB {
     parseInt(s.slice(4, 6), 16) / 255,
   );
 }
+// yesAI / HEART palette. Legacy key names kept (navy = ink, green = brand blue).
 const C = {
-  navy: hex("#0F1D2E"),
-  navy2: hex("#16283C"),
-  green: hex("#6FBE44"),
-  greenDark: hex("#3E9A34"),
+  navy: hex("#171717"),
+  navy2: hex("#232323"),
+  green: hex("#1976FE"),
+  greenDark: hex("#0F66E6"),
+  blueOnDark: hex("#5B9DFF"),
   white: hex("#FFFFFF"),
-  muted: hex("#A7B6C7"),
+  muted: hex("#A3A7AE"),
   surface: hex("#FFFFFF"),
-  textDark: hex("#12202F"),
-  panel: hex("#F2F5F8"),
-  panelLine: hex("#DCE4EC"),
+  textDark: hex("#171717"),
+  panel: hex("#F3F7FE"),
+  panelLine: hex("#DDE3EC"),
 };
+
+// yesAI mark (white glyph, 48x48 viewBox), drawn as vector paths.
+const YESAI_MARK_PATHS = [
+  "M26.5668 27.6328C29.8871 25.3864 34.2172 24.4368 37.9684 25.4419L44.5259 14.084C38.9288 12.5842 32.0427 15.4365 29.1454 20.4548L27.8339 22.7264L25.2109 27.2695L26.5668 27.6328Z",
+  "M27.332 16.5685C23.7292 14.8162 20.7436 11.541 19.7384 7.78982H6.63507C8.13481 13.387 14.0439 17.9243 19.8333 17.9243H22.454H27.6953L27.332 16.5685Z",
+  "M17.3864 21.4359C17.6702 25.4322 16.3267 29.6554 13.5806 32.4015L20.1323 43.7493C24.2297 39.6519 25.2046 32.2659 22.3099 27.2521L20.9996 24.9825L18.3789 20.4434L17.3864 21.4359Z",
+];
 const SEV = {
   critical: hex("#E5484D"),
   high: hex("#F76B15"),
@@ -105,7 +105,7 @@ const T = {
     checklist: "Lista de verificación final",
     help: "Cuándo pedir ayuda técnica",
     disclaimer: "Aviso importante",
-    footer: "TurbineH Security · Diagnóstico externo no invasivo",
+    footer: "yesAI Security · Diagnóstico externo no invasivo",
     no_findings: "No se detectaron hallazgos accionables en este análisis externo.",
   },
   en: {
@@ -142,7 +142,7 @@ const T = {
     checklist: "Final checklist",
     help: "When to get technical help",
     disclaimer: "Important notice",
-    footer: "TurbineH Security · External non-invasive diagnosis",
+    footer: "yesAI Security · External non-invasive diagnosis",
     no_findings: "No actionable findings were detected in this external scan.",
   },
 };
@@ -388,38 +388,48 @@ function chip(
 // Slides
 // ---------------------------------------------------------------------------
 function wordmark(page: PDFPage, font: PDFFont, bold: PDFFont, x: number, y: number, scale = 1) {
-  // Typographic fallback: "Turbine" white + "H" green + "Security" muted.
+  // yesAI seal (blue square + white vector mark) + "yesAI" white + "SECURITY" muted.
+  // (x, y) is the text baseline of "yesAI", as before.
   const big = 30 * scale;
-  const t = "Turbine";
-  page.drawText(t, { x, y, size: big, font: bold, color: C.white });
+  const seal = 40 * scale;
+  const sealY = y - 12 * scale; // bottom of the seal
+  page.drawRectangle({ x, y: sealY, width: seal, height: seal, color: C.green });
+  const glyph = seal * 0.75;
+  const k = glyph / 48;
+  const gx = x + (seal - glyph) / 2;
+  const gTop = sealY + seal - (seal - glyph) / 2; // drawSvgPath origin is the top-left
+  for (const d of YESAI_MARK_PATHS) {
+    page.drawSvgPath(d, { x: gx, y: gTop, scale: k, color: C.white });
+  }
+  const tx = x + seal + 12 * scale;
+  const t = "yesAI";
+  page.drawText(t, { x: tx, y, size: big, font: bold, color: C.white });
   const tw = bold.widthOfTextAtSize(t, big);
-  page.drawText("H", { x: x + tw, y, size: big, font: bold, color: C.green });
-  const hw = bold.widthOfTextAtSize("H", big);
   page.drawText("SECURITY", {
-    x: x + 2,
-    y: y - 16 * scale,
-    size: 11 * scale,
+    x: tx + 1,
+    y: y - 17 * scale,
+    size: 10 * scale,
     font,
     color: C.muted,
   });
-  return x + tw + hw;
+  return tx + tw;
 }
 
-function coverSlide(ctx: Ctx, report: Report, lang: Lang, logo: PDFImage | null) {
+function coverSlide(ctx: Ctx, report: Report, lang: Lang) {
   const page = ctx.doc.addPage([W, H]);
   page.drawRectangle({ x: 0, y: 0, width: W, height: H, color: C.navy });
   page.drawRectangle({ x: 0, y: 0, width: W, height: 8, color: C.green });
-  // Real logo (its navy background matches the cover) with wordmark fallback.
-  if (logo) {
-    const lw = 300;
-    const lh = lw * (logo.height / logo.width);
-    page.drawImage(logo, { x: M - 6, y: H - 56 - lh, width: lw, height: lh });
-  } else {
-    wordmark(page, ctx.font, ctx.bold, M, H - 84, 1);
-  }
+  // yesAI vector wordmark.
+  wordmark(page, ctx.font, ctx.bold, M, H - 84, 1);
   // title block, vertically centered-ish
   page.drawText(ctx.L.cover_title, { x: M, y: 250, size: 40, font: ctx.bold, color: C.white });
-  page.drawText(report.domain ?? "", { x: M, y: 196, size: 30, font: ctx.bold, color: C.green });
+  page.drawText(report.domain ?? "", {
+    x: M,
+    y: 196,
+    size: 30,
+    font: ctx.bold,
+    color: C.blueOnDark,
+  });
   const date = new Date().toISOString().slice(0, 10);
   page.drawText(date, { x: M, y: 150, size: 13, font: ctx.font, color: C.muted });
   // subtle bottom-right mark
@@ -676,7 +686,7 @@ function disclaimerSlide(ctx: Ctx, report: Report, lang: Lang) {
   const flow = contentPage(ctx, ctx.L.disclaimer);
   flow.y -= 14;
   para(flow, report.disclaimer ?? "", M, ctx.font, 11.5, C.textDark, CW, 6);
-  // navy TurbineH footer band
+  // ink yesAI footer band
   flow.page.drawRectangle({ x: 0, y: 0, width: W, height: 54, color: C.navy });
   flow.page.drawRectangle({ x: 0, y: 54, width: W, height: 3, color: C.green });
   wordmark(flow.page, ctx.font, ctx.bold, M, 18, 0.7);
@@ -692,21 +702,14 @@ export async function buildReportPdf(rawReport: Report, lang: Lang): Promise<Uin
   // Sanitize all strings up front so no WinAnsi-unencodable char can crash a draw.
   const report: Report = deepSanitize(rawReport);
   const doc = await PDFDocument.create();
-  doc.setTitle(`TurbineH Security — ${report.domain ?? ""}`);
-  doc.setProducer("TurbineH Security");
+  doc.setTitle(`yesAI Security — ${report.domain ?? ""}`);
+  doc.setProducer("yesAI Security");
   const font = await doc.embedFont(StandardFonts.Helvetica);
   const bold = await doc.embedFont(StandardFonts.HelveticaBold);
   const courier = await doc.embedFont(StandardFonts.Courier);
   const ctx: Ctx = { doc, font, bold, courier, L: T[lang], domain: report.domain ?? "" };
 
-  let logo: PDFImage | null = null;
-  try {
-    logo = await doc.embedPng(b64ToBytes(LOGO_PNG_BASE64));
-  } catch (_e) {
-    logo = null; // fall back to the typographic wordmark
-  }
-
-  coverSlide(ctx, report, lang, logo);
+  coverSlide(ctx, report, lang);
   scoreSlide(ctx, report, lang);
   startWithClaudeSlide(ctx, report, lang);
   prioritiesSlide(ctx, report, lang);

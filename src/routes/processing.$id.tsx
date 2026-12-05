@@ -126,8 +126,8 @@ function ProcessingPage() {
   if (notFound) {
     return (
       <Shell>
-        <div className="rounded-2xl border border-border bg-card p-8 text-center shadow-sm">
-          <h1 className="text-2xl font-bold">{t("verify.notFoundTitle")}</h1>
+        <div className="rounded-2xl border border-border bg-card p-8 text-center">
+          <h1 className="display text-2xl">{t("verify.notFoundTitle")}</h1>
           <p className="mt-3 text-muted-foreground">{t("verify.notFoundBody")}</p>
           <Link
             to="/"
@@ -143,14 +143,14 @@ function ProcessingPage() {
   if (scan?.status === "failed") {
     return (
       <Shell>
-        <div className="rounded-2xl border border-destructive/40 bg-destructive/5 p-8 shadow-sm">
+        <div className="rounded-2xl border border-destructive/40 bg-destructive/5 p-8">
           <div className="flex items-center gap-3">
             <AlertCircle className="h-6 w-6 text-destructive" />
-            <h1 className="text-2xl font-bold">{t("processing.failedTitle")}</h1>
+            <h1 className="display text-2xl">{t("processing.failedTitle")}</h1>
           </div>
           <p className="mt-3 text-muted-foreground">{t("processing.failedBody")}</p>
           <a
-            href="mailto:hola@turbineh.com"
+            href="mailto:hola@yesai.pro"
             className="mt-6 inline-flex rounded-lg bg-foreground px-4 py-2 text-sm font-semibold text-background"
           >
             {t("processing.contactSupport")}
@@ -165,12 +165,12 @@ function ProcessingPage() {
 
   return (
     <Shell>
-      <div className="rounded-2xl border border-border bg-card p-8 shadow-sm">
+      <div className="rounded-2xl border border-border bg-card p-8">
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
             <ShieldCheck className="h-5 w-5" />
           </div>
-          <h1 className="text-2xl font-bold tracking-tight md:text-3xl">{t("processing.title")}</h1>
+          <h1 className="display text-2xl md:text-3xl">{t("processing.title")}</h1>
         </div>
         <p className="mt-4 text-muted-foreground">{t("processing.subtitle", { domain })}</p>
 
@@ -207,7 +207,7 @@ function ProcessingPage() {
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-soft text-foreground">
       <div className="mx-auto max-w-2xl px-4 py-10 md:px-6">
         <div className="mb-8 flex justify-center">
           <ExitLogo />

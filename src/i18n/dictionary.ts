@@ -3,7 +3,7 @@ export const resources = {
   es: {
     translation: {
       meta: {
-        title: "Diagnóstico de Exposición Web — TurbineH Security",
+        title: "Diagnóstico de Exposición Web — yesAI Security",
         description:
           "Descubre gratis qué expone tu web y cómo arreglarlo. La IA por fin permite democratizar la ciberseguridad para cualquier negocio online.",
       },
@@ -267,46 +267,26 @@ export const resources = {
         tagline: "Diagnóstico de exposición web con IA.",
         rights: "Todos los derechos reservados.",
       },
-      turbineh: {
-        eyebrow: "Detrás de este diagnóstico",
-        title: "TurbineH: el conocimiento de tu empresa, trabajando contigo",
-        lead: "TurbineH convierte el conocimiento de tu empresa —el que vive en tus documentos y tus sistemas, y también el que se habla y nunca queda escrito— en inteligencia operativa que trabaja contigo cada día.",
-        blocks: [
-          {
-            t: "Pregunta por texto o por voz",
-            d: "Consulta lo que necesites y recibe respuestas al momento, con cada respuesta trazable hasta su origen.",
-          },
-          {
-            t: "Alertas antes del problema",
-            d: "Te avisa antes de que el problema te llegue, no cuando ya es urgente.",
-          },
-          {
-            t: "Automatiza procesos completos",
-            d: "Sin escribir una línea de código. Un solo proveedor en lugar de diez suscripciones que no se hablan entre sí.",
-          },
-          {
-            t: "Tu conocimiento bajo tu control",
-            d: "Dentro de tus fronteras, auditable y siempre tuyo.",
-          },
-          {
-            t: "Precio ligado a tu negocio",
-            d: "Pagas según lo que factura tu empresa, no por usuario ni por consulta: despliégalo con todo tu equipo sin que la factura se mueva.",
-          },
-          {
-            t: "En semanas, no en meses",
-            d: "Sin coste de puesta en marcha y con el primer proceso incluido y funcionando.",
-          },
+      heart: {
+        kicker: "La misma IA, para tu negocio",
+        title1: "Hoy te la regalamos.",
+        title2: "Mañana, hace crecer tu negocio.",
+        bodyPre:
+          "Las grandes empresas tienen equipos enteros de marketing, ventas y atención al cliente. Con ",
+        bodyPost:
+          ", de yesAI, pymes y autónomos tienen ese mismo equipo hecho de IA, trabajando en su propio software. Tú solo dices «sí» por WhatsApp.",
+        points: [
+          "Ventas que hacen seguimiento a cada cliente, cada día",
+          "Marketing que crea el doble en el mismo tiempo",
+          "Nada sale sin tu «Aprobar»",
         ],
-        labTitle: "Un laboratorio europeo detrás",
-        labBody:
-          "Investigamos cómo producir inteligencia artificial más eficiente —enjambres de modelos pequeños y especializados en lugar de gigantes que consumen una barbaridad—, de forma que cada empresa que entra no solo gana velocidad y calidad en su operación: empuja una alternativa europea, soberana y auditable frente a depender de infraestructura ajena.",
-        closing: "Si tú creces, crecemos contigo.",
-        formTitle: "Hablemos 20 minutos",
-        formBody: "Déjanos tu email y elige un hueco en la agenda.",
-        emailPlaceholder: "tu@empresa.com",
-        emailInvalid: "Introduce un email válido.",
-        cta: "Reservar una llamada",
-        success: "¡Perfecto! Te hemos abierto la agenda en otra pestaña.",
+        cta: "Consigue tus 20 € gratis",
+        fine: "Sin tarjeta. Pruébalo en tu negocio antes de pagar nada.",
+        waStatus: "tu equipo · en línea",
+        wa1: "Buenos días. Ayer: <b>3 reels editados</b>, <b>12 clientes</b> con seguimiento y <b>1 venta recuperada</b>.",
+        wa2: "12 personas pidieron información y no reservaron. El email está listo. ¿Lo envío?",
+        approve: "Aprobar",
+        reject: "Devolver",
       },
       verify: {
         loading: "Cargando tu diagnóstico…",
@@ -387,7 +367,7 @@ export const resources = {
         notFoundTitle: "No hemos podido cargar este informe",
         notFoundBody: "El enlace puede haber expirado o no ser válido.",
         backHome: "Volver al inicio",
-        coverKicker: "TurbineH Security",
+        coverKicker: "yesAI Security",
         coverTitle: "Diagnóstico de exposición web",
         coverFor: "Informe para",
         coverDate: "Emitido el",
@@ -467,7 +447,7 @@ export const resources = {
   en: {
     translation: {
       meta: {
-        title: "Web Exposure Diagnosis — TurbineH Security",
+        title: "Web Exposure Diagnosis — yesAI Security",
         description:
           "Discover for free what your website exposes and how to fix it. AI finally makes cybersecurity accessible to every online business.",
       },
@@ -731,46 +711,25 @@ export const resources = {
         tagline: "AI-powered web exposure diagnosis.",
         rights: "All rights reserved.",
       },
-      turbineh: {
-        eyebrow: "Behind this diagnosis",
-        title: "TurbineH: your company's knowledge, working with you",
-        lead: "TurbineH turns your company's knowledge — the knowledge living in your documents and systems, and also the knowledge that gets spoken and never written down — into operational intelligence that works with you every day.",
-        blocks: [
-          {
-            t: "Ask by text or by voice",
-            d: "Ask whatever you need and get instant answers, with every answer traceable back to its source.",
-          },
-          {
-            t: "Alerts before the problem",
-            d: "You get warned before the problem reaches you, not once it's already urgent.",
-          },
-          {
-            t: "Automate entire processes",
-            d: "Without writing a line of code. One single provider instead of ten subscriptions that don't talk to each other.",
-          },
-          {
-            t: "Your knowledge under your control",
-            d: "Within your own borders, auditable and always yours.",
-          },
-          {
-            t: "Pricing tied to your business",
-            d: "You pay based on what your company invoices, not per user or per query — roll it out to your whole team without the bill moving.",
-          },
-          {
-            t: "In weeks, not months",
-            d: "No setup cost, with the first process included and up and running.",
-          },
+      heart: {
+        kicker: "The same AI, for your business",
+        title1: "Today it's on us.",
+        title2: "Tomorrow, it grows your business.",
+        bodyPre: "Big companies have entire marketing, sales and customer care teams. With ",
+        bodyPost:
+          ', by yesAI, small businesses and freelancers get that same team made of AI, working inside their own software. You just say "yes" on WhatsApp.',
+        points: [
+          "Sales that follow up with every customer, every day",
+          "Marketing that creates twice as much in the same time",
+          'Nothing goes out without your "Approve"',
         ],
-        labTitle: "A European lab behind it",
-        labBody:
-          "We research how to produce more efficient artificial intelligence — swarms of small, specialized models instead of giants that burn enormous resources — so every company that joins doesn't just gain speed and quality in its operation: it pushes forward a European, sovereign and auditable alternative to depending on someone else's infrastructure.",
-        closing: "If you grow, we grow with you.",
-        formTitle: "Let's talk for 20 minutes",
-        formBody: "Leave us your email and pick a slot in the calendar.",
-        emailPlaceholder: "you@company.com",
-        emailInvalid: "Please enter a valid email.",
-        cta: "Book a call",
-        success: "Great! We've opened the calendar in another tab.",
+        cta: "Get your €20 free",
+        fine: "No card. Try it in your business before paying anything.",
+        waStatus: "your team · online",
+        wa1: "Good morning. Yesterday: <b>3 reels edited</b>, <b>12 customers</b> followed up and <b>1 sale recovered</b>.",
+        wa2: "12 people asked for information and didn't book. The email is ready. Shall I send it?",
+        approve: "Approve",
+        reject: "Send back",
       },
       verify: {
         loading: "Loading your diagnosis…",
@@ -850,7 +809,7 @@ export const resources = {
         notFoundTitle: "We couldn't load this report",
         notFoundBody: "The link may have expired or is invalid.",
         backHome: "Back to home",
-        coverKicker: "TurbineH Security",
+        coverKicker: "yesAI Security",
         coverTitle: "Web Exposure Diagnosis",
         coverFor: "Report for",
         coverDate: "Issued on",

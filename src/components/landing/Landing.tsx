@@ -1,12 +1,12 @@
-import logoAsset from "@/assets/turbineh-mark.png.asset.json";
 import { useEffect, useMemo, useState } from "react";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import { useNavigate } from "@tanstack/react-router";
 import { LangToggle } from "@/components/LangToggle";
 import { normalizeDomain, validateDomain } from "@/lib/domain";
 import { supabase } from "@/integrations/supabase/client";
 import { trackEvent } from "@/lib/analytics";
 import { SampleReportButton } from "@/components/SampleReportButton";
+import { DiagonalArrow, YesAiLogo, YesAiSeal } from "@/components/YesAiMark";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -288,7 +288,7 @@ export function Landing() {
         <DiagnosisVsPentest />
         <WhoItsFor />
         <FAQ />
-        <TurbineHSection />
+        <HeartSection />
         <LegalDisclaimer />
       </main>
       <Footer />
@@ -361,14 +361,14 @@ function LimitDialog({
 
   return (
     <Dialog open={Boolean(state)} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md overflow-hidden border-brand/20 bg-card p-0 shadow-2xl shadow-brand/10 sm:rounded-2xl">
-        <div className="h-1.5 w-full bg-gradient-to-r from-brand via-brand-2 to-cta" />
+      <DialogContent className="max-w-md overflow-hidden border-brand/20 bg-card p-0 sm:rounded-2xl">
+        <div className="h-1.5 w-full bg-brand" />
         <div className="p-6 md:p-7">
           <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-brand/20 bg-brand/10 text-brand">
             <Icon className="h-5 w-5" />
           </div>
           <DialogHeader>
-            <DialogTitle className="text-xl font-bold tracking-tight text-foreground">
+            <DialogTitle className="display text-2xl text-foreground">
               {state ? t(`limitDialog.${state.kind}.title`) : null}
             </DialogTitle>
             <DialogDescription className="pt-2 text-sm leading-relaxed text-muted-foreground">
@@ -382,7 +382,7 @@ function LimitDialog({
           </div>
           <DialogFooter className="mt-6 sm:justify-start sm:space-x-0">
             <DialogClose asChild>
-              <Button className="w-full rounded-xl bg-cta px-5 py-3 text-sm font-semibold text-cta-foreground shadow-md shadow-cta/20 transition hover:brightness-110">
+              <Button className="w-full rounded-xl bg-cta px-5 py-3 text-sm font-semibold text-cta-foreground transition hover:bg-blue-hover">
                 {t("limitDialog.close")}
               </Button>
             </DialogClose>
@@ -408,10 +408,7 @@ function ScrollProgress() {
   }, []);
   return (
     <div aria-hidden className="fixed inset-x-0 top-0 z-50 h-0.5 bg-transparent">
-      <div
-        className="h-full bg-gradient-to-r from-brand via-brand-2 to-cta transition-[width] duration-150"
-        style={{ width: `${p}%` }}
-      />
+      <div className="h-full bg-brand transition-[width] duration-150" style={{ width: `${p}%` }} />
     </div>
   );
 }
@@ -420,19 +417,10 @@ function ScrollProgress() {
 function Header() {
   const { t } = useTranslation();
   return (
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 md:px-6">
         <a href="#top" className="flex items-center gap-2">
-          <img
-            src={logoAsset.url}
-            alt="TurbineH Security"
-            width={32}
-            height={32}
-            className="h-8 w-8 shrink-0"
-          />
-          <span className="text-sm font-semibold tracking-tight">
-            TurbineH <span className="text-muted-foreground font-medium">Security</span>
-          </span>
+          <YesAiLogo size={36} product="Security" />
         </a>
         <nav className="hidden items-center gap-7 text-sm text-muted-foreground md:flex">
           <a href="#how" className="hover:text-foreground transition">
@@ -452,7 +440,7 @@ function Header() {
           <LangToggle />
           <button
             onClick={() => scrollToId("domain-input")}
-            className="hidden md:inline-flex items-center gap-1.5 rounded-lg bg-cta px-3.5 py-2 text-sm font-semibold text-cta-foreground shadow-sm shadow-cta/20 hover:brightness-110 transition"
+            className="hidden md:inline-flex items-center gap-2 bg-ink px-4 py-2.5 text-sm font-medium text-white hover:bg-brand transition"
           >
             {t("nav.cta")} <ArrowRight className="h-3.5 w-3.5" />
           </button>
@@ -476,19 +464,13 @@ function Hero({
 }) {
   const { t } = useTranslation();
   return (
-    <section id="top" className="relative overflow-hidden">
+    <section id="top" className="relative isolate overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-white via-white to-soft" />
       <div className="pointer-events-none absolute inset-0 -z-10 cyber-grid" />
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-brand/10 blur-3xl" />
-        <div className="absolute top-40 right-0 h-[300px] w-[300px] rounded-full bg-brand-2/10 blur-3xl" />
-        <div className="scan-line" />
-      </div>
       <div className="mx-auto max-w-6xl px-4 pt-14 pb-20 md:px-6 md:pt-24 md:pb-28">
         <div className="mx-auto max-w-3xl text-center">
-          <h1 className="text-4xl font-bold leading-[1.1] tracking-tight md:text-6xl">
-            {t("hero.title")}
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
+          <h1 className="display text-5xl leading-[0.98] md:text-7xl">{t("hero.title")}</h1>
+          <p className="mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-muted-foreground md:text-xl">
             {t("hero.subtitle")}
           </p>
         </div>
@@ -496,7 +478,7 @@ function Hero({
         <div id="domain-input" className="mx-auto mt-10 max-w-2xl">
           <form
             onSubmit={onSubmit}
-            className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-3 shadow-lg shadow-brand/5 sm:flex-row sm:items-center sm:p-2"
+            className="flex flex-col gap-3 border border-line-2 bg-card p-3 shadow-[0_30px_60px_-30px_rgba(23,23,23,0.25)] sm:flex-row sm:items-center sm:p-2"
           >
             <div className="relative flex-1">
               <Globe className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -513,7 +495,7 @@ function Hero({
             </div>
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-cta px-5 py-3 text-sm font-semibold text-cta-foreground shadow-sm hover:brightness-110 transition"
+              className="inline-flex items-center justify-center gap-2 bg-cta px-5 py-3 text-base font-medium text-cta-foreground hover:bg-blue-hover transition"
             >
               {t("domainInput.button")} <ArrowRight className="h-4 w-4" />
             </button>
@@ -549,15 +531,13 @@ function HowItWorks() {
     { icon: Sparkles, label: t("how.s4") },
   ];
   return (
-    <section id="how" className="border-t border-border/60 bg-muted/30">
+    <section id="how" className="border-t border-border/60 bg-soft">
       <div className="mx-auto max-w-6xl px-4 py-16 md:px-6 md:py-24">
-        <h2 className="text-center text-3xl font-bold tracking-tight md:text-4xl">
-          {t("how.title")}
-        </h2>
+        <h2 className="display text-center text-4xl md:text-5xl">{t("how.title")}</h2>
         <div className="relative mx-auto mt-12 max-w-5xl">
           <div
             aria-hidden
-            className="pointer-events-none absolute left-0 right-0 top-16 hidden h-px bg-gradient-to-r from-transparent via-brand/40 to-transparent md:block"
+            className="pointer-events-none absolute left-0 right-0 top-16 hidden h-px bg-line-2 md:block"
           />
           <ol className="relative grid grid-cols-1 gap-4 md:grid-cols-4">
             {steps.map((s, i) => {
@@ -565,10 +545,10 @@ function HowItWorks() {
               return (
                 <li
                   key={i}
-                  className="reveal group relative rounded-2xl border border-border bg-card p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                  className="reveal group relative rounded-2xl border border-border bg-card p-6 transition"
                   style={{ transitionDelay: `${i * 60}ms` }}
                 >
-                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-brand/15 to-brand-2/15 text-brand ring-1 ring-brand/20">
+                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-ice text-brand">
                     <Icon className="h-5 w-5" />
                   </div>
                   <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
@@ -605,32 +585,32 @@ const SEV_STYLES: Record<
   { badge: string; bar: string; dot: string; ring: string; text: string }
 > = {
   critical: {
-    badge: "bg-red-500/10 text-red-500 border-red-500/30",
+    badge: "bg-red-500/10 text-red-600 border-red-500/30",
     bar: "bg-red-500",
     dot: "bg-red-500 shadow-[0_0_10px_theme(colors.red.500)]",
     ring: "ring-red-500/30",
-    text: "text-red-500",
+    text: "text-red-600",
   },
   high: {
-    badge: "bg-orange-500/10 text-orange-500 border-orange-500/30",
+    badge: "bg-orange-500/10 text-orange-600 border-orange-500/30",
     bar: "bg-orange-500",
     dot: "bg-orange-500 shadow-[0_0_10px_theme(colors.orange.500)]",
     ring: "ring-orange-500/25",
-    text: "text-orange-500",
+    text: "text-orange-600",
   },
   medium: {
-    badge: "bg-yellow-500/10 text-yellow-500 border-yellow-500/30",
+    badge: "bg-yellow-500/10 text-yellow-700 border-yellow-500/30",
     bar: "bg-yellow-500",
     dot: "bg-yellow-500 shadow-[0_0_10px_theme(colors.yellow.500)]",
     ring: "ring-yellow-500/25",
-    text: "text-yellow-500",
+    text: "text-yellow-700",
   },
   low: {
-    badge: "bg-sky-500/10 text-sky-500 border-sky-500/30",
+    badge: "bg-sky-500/10 text-sky-700 border-sky-500/30",
     bar: "bg-sky-500",
     dot: "bg-sky-500 shadow-[0_0_10px_theme(colors.sky.500)]",
     ring: "ring-sky-500/20",
-    text: "text-sky-500",
+    text: "text-sky-700",
   },
 };
 
@@ -711,7 +691,7 @@ function LeadForm({
         type="submit"
         disabled={loading}
         aria-busy={loading}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cta px-6 py-3.5 text-sm font-semibold text-cta-foreground shadow-md shadow-cta/20 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-70"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cta px-6 py-3.5 text-sm font-semibold text-cta-foreground transition hover:bg-blue-hover disabled:cursor-not-allowed disabled:opacity-70"
       >
         {loading ? (
           <>
@@ -770,7 +750,7 @@ function PreviewSection({
   const reportId = useMemo(() => {
     let h = 0;
     for (const c of domain) h = (h * 33 + c.charCodeAt(0)) >>> 0;
-    return "TH-" + h.toString(16).toUpperCase().padStart(8, "0").slice(0, 8);
+    return "YA-" + h.toString(16).toUpperCase().padStart(8, "0").slice(0, 8);
   }, [domain]);
 
   const total = ranked.length;
@@ -780,19 +760,16 @@ function PreviewSection({
   const exposurePct = Math.min(100, Math.round((currentWeight / Math.max(totalWeight, 1)) * 100));
 
   return (
-    <section
-      id="preview"
-      className="scroll-mt-24 border-t border-border/60 bg-gradient-to-b from-background to-background/60"
-    >
+    <section id="preview" className="scroll-mt-24 border-t border-border/60 bg-white">
       <div className="mx-auto max-w-6xl px-4 py-16 md:px-6 md:py-24">
         {/* Report header */}
-        <div className="reveal overflow-hidden rounded-2xl border border-border bg-card/80 backdrop-blur cyber-border">
+        <div className="reveal overflow-hidden rounded-2xl border border-border bg-card">
           <div className="flex items-center justify-between border-b border-border/60 bg-muted/40 px-4 py-2.5 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
             <div className="flex items-center gap-2">
               <span className="inline-flex h-2 w-2 rounded-full bg-red-500/70" />
               <span className="inline-flex h-2 w-2 rounded-full bg-yellow-500/70" />
               <span className="inline-flex h-2 w-2 rounded-full bg-green-500/70" />
-              <span className="ml-3">turbineh://scan/{domain}</span>
+              <span className="ml-3">yesai://scan/{domain}</span>
             </div>
             <span className="hidden sm:inline">
               {t("preview.reportId")}: {reportId}
@@ -804,7 +781,7 @@ function PreviewSection({
                 {t("preview.scannedAt")} · {new Date().toISOString().slice(0, 16).replace("T", " ")}{" "}
                 UTC
               </div>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight md:text-3xl">
+              <h2 className="display mt-2 text-2xl md:text-3xl">
                 {t("preview.headingFor")} <span className="text-brand">{domain}</span>
               </h2>
               <div className="mt-1 text-sm text-muted-foreground">
@@ -817,10 +794,10 @@ function PreviewSection({
                 <span
                   className={
                     exposurePct >= 66
-                      ? "text-red-500"
+                      ? "text-red-600"
                       : exposurePct >= 33
-                        ? "text-orange-500"
-                        : "text-yellow-500"
+                        ? "text-orange-600"
+                        : "text-yellow-700"
                   }
                 >
                   {exposurePct}%
@@ -867,7 +844,7 @@ function PreviewSection({
             return (
               <li
                 key={k}
-                className={`reveal group relative overflow-hidden rounded-xl border border-border bg-card p-4 pl-5 shadow-sm ring-1 ${s.ring} transition hover:-translate-y-0.5 hover:shadow-md md:p-5 md:pl-6`}
+                className={`reveal group relative overflow-hidden rounded-xl border border-border bg-card p-4 pl-5 ring-1 ${s.ring} transition md:p-5 md:pl-6`}
               >
                 <div className={`absolute inset-y-0 left-0 w-1.5 ${s.bar}`} />
                 <div className="flex flex-col gap-4 md:flex-row md:items-center">
@@ -920,7 +897,7 @@ function PreviewSection({
         <p className="mx-auto mt-10 max-w-3xl text-center text-sm text-muted-foreground">
           {t("preview.closing")}
         </p>
-        <div className="mx-auto mt-8 max-w-2xl rounded-2xl border border-border bg-card p-6 shadow-sm">
+        <div className="mx-auto mt-8 max-w-2xl rounded-2xl border border-border bg-card p-6">
           <LeadForm
             lead={lead}
             setLead={setLead}
@@ -951,17 +928,15 @@ function Paywall({
   const { t } = useTranslation();
   const bullets = t("paywall.bullets", { returnObjects: true }) as string[];
   return (
-    <section id="pricing" className="scroll-mt-24 border-t border-border/60 bg-muted/30">
+    <section id="pricing" className="scroll-mt-24 border-t border-border/60 bg-soft">
       <div className="mx-auto max-w-4xl px-4 py-16 md:px-6 md:py-24">
-        <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-xl shadow-brand/5">
+        <div className="overflow-hidden rounded-3xl border border-border bg-card">
           <div className="grid grid-cols-1 md:grid-cols-[1.2fr,1fr]">
             <div className="p-8 md:p-10">
               <div className="inline-flex items-center gap-2 rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold text-brand">
                 {t("paywall.badge")}
               </div>
-              <h2 className="mt-4 text-3xl font-bold tracking-tight md:text-4xl">
-                {t("paywall.title")}
-              </h2>
+              <h2 className="display mt-4 text-4xl md:text-5xl">{t("paywall.title")}</h2>
               <p className="mt-3 text-base text-muted-foreground">{t("paywall.value")}</p>
               <div className="mt-6 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 {t("paywall.includes")}
@@ -975,9 +950,9 @@ function Paywall({
                 ))}
               </ul>
             </div>
-            <div className="border-t border-border bg-gradient-to-br from-brand/5 to-brand-2/5 p-8 md:border-l md:border-t-0 md:p-10">
+            <div className="border-t border-border bg-soft p-8 md:border-l md:border-t-0 md:p-10">
               <div className="flex items-baseline gap-2">
-                <span className="text-5xl font-bold tracking-tight text-brand">0 €</span>
+                <span className="display text-6xl text-brand">0 €</span>
                 <span className="text-sm text-muted-foreground">/ {t("hero.reassure.once")}</span>
               </div>
               <div className="mt-6 space-y-3">
@@ -1012,14 +987,14 @@ function AiSection({ domain }: { domain: string }) {
           <div className="inline-flex items-center gap-2 rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold text-brand">
             <Sparkles className="h-3.5 w-3.5" /> AI
           </div>
-          <h2 className="mt-4 text-3xl font-bold tracking-tight md:text-4xl">{t("ai.title")}</h2>
+          <h2 className="display mt-4 text-4xl md:text-5xl">{t("ai.title")}</h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground">{t("ai.body")}</p>
         </div>
         <div>
           <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             {t("ai.promptLabel")}
           </div>
-          <div className="mt-3 rounded-2xl border border-border bg-[oklch(0.18_0.02_260)] p-5 shadow-lg">
+          <div className="mt-3 rounded-2xl border border-border bg-ink p-5 shadow-lg">
             <div className="mb-3 flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
               <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/70" />
@@ -1039,9 +1014,9 @@ function AiSection({ domain }: { domain: string }) {
 function WhatIsExposure() {
   const { t } = useTranslation();
   return (
-    <section className="border-t border-border/60 bg-muted/30">
+    <section className="border-t border-border/60 bg-soft">
       <div className="mx-auto max-w-3xl px-4 py-16 text-center md:px-6 md:py-24">
-        <h2 className="text-3xl font-bold tracking-tight md:text-4xl">{t("what.exposureTitle")}</h2>
+        <h2 className="display text-4xl md:text-5xl">{t("what.exposureTitle")}</h2>
         <p className="mt-5 text-base leading-relaxed text-muted-foreground md:text-lg">
           {t("what.exposureBody")}
         </p>
@@ -1057,14 +1032,12 @@ function WhatWeCheck() {
   return (
     <section id="what" className="scroll-mt-24 border-t border-border/60">
       <div className="mx-auto max-w-6xl px-4 py-16 md:px-6 md:py-24">
-        <h2 className="text-center text-3xl font-bold tracking-tight md:text-4xl">
-          {t("what.checkTitle")}
-        </h2>
+        <h2 className="display text-center text-4xl md:text-5xl">{t("what.checkTitle")}</h2>
         <div className="mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item) => (
             <div
               key={item}
-              className="flex items-start gap-3 rounded-xl border border-border bg-card p-4 shadow-sm"
+              className="flex items-start gap-3 rounded-xl border border-border bg-card p-4"
             >
               <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
               <span className="text-sm">{item}</span>
@@ -1082,14 +1055,14 @@ function DiagnosisVsPentest() {
   const col1 = t("vs.col1", { returnObjects: true }) as string[];
   const col2 = t("vs.col2", { returnObjects: true }) as string[];
   return (
-    <section className="border-t border-border/60 bg-muted/30">
+    <section className="border-t border-border/60 bg-soft">
       <div className="mx-auto max-w-5xl px-4 py-16 md:px-6 md:py-24">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-bold tracking-tight md:text-4xl">{t("vs.title")}</h2>
+          <h2 className="display text-4xl md:text-5xl">{t("vs.title")}</h2>
           <p className="mt-4 text-base text-muted-foreground">{t("vs.body")}</p>
         </div>
         <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
-          <div className="rounded-2xl border-2 border-brand/40 bg-card p-6 shadow-sm">
+          <div className="rounded-2xl border-2 border-brand bg-card p-6">
             <div className="inline-flex items-center gap-2 rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold text-brand">
               {t("vs.col1t")}
             </div>
@@ -1101,7 +1074,7 @@ function DiagnosisVsPentest() {
               ))}
             </ul>
           </div>
-          <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+          <div className="rounded-2xl border border-border bg-card p-6">
             <div className="inline-flex items-center gap-2 rounded-full bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground">
               {t("vs.col2t")}
             </div>
@@ -1126,7 +1099,7 @@ function WhoItsFor() {
   return (
     <section className="border-t border-border/60">
       <div className="mx-auto max-w-5xl px-4 py-16 text-center md:px-6 md:py-20">
-        <h2 className="text-3xl font-bold tracking-tight md:text-4xl">{t("who.title")}</h2>
+        <h2 className="display text-4xl md:text-5xl">{t("who.title")}</h2>
         <div className="mt-8 flex flex-wrap justify-center gap-2">
           {items.map((i) => (
             <span
@@ -1148,19 +1121,14 @@ function FAQ() {
   const items = t("faq.items", { returnObjects: true }) as { q: string; a: string }[];
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section id="faq" className="scroll-mt-24 border-t border-border/60 bg-muted/30">
+    <section id="faq" className="scroll-mt-24 border-t border-border/60 bg-soft">
       <div className="mx-auto max-w-3xl px-4 py-16 md:px-6 md:py-24">
-        <h2 className="text-center text-3xl font-bold tracking-tight md:text-4xl">
-          {t("faq.title")}
-        </h2>
+        <h2 className="display text-center text-4xl md:text-5xl">{t("faq.title")}</h2>
         <div className="mt-10 space-y-3">
           {items.map((it, i) => {
             const isOpen = open === i;
             return (
-              <div
-                key={i}
-                className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm"
-              >
+              <div key={i} className="overflow-hidden rounded-2xl border border-border bg-card">
                 <button
                   onClick={() => setOpen(isOpen ? null : i)}
                   className="flex w-full items-center justify-between gap-4 p-5 text-left"
@@ -1204,106 +1172,69 @@ function LegalDisclaimer() {
   );
 }
 
-/* ---------------- TURBINEH COMPANY ---------------- */
-const CALENDLY_URL = "https://calendly.com/alejandroruiz3c/turbineh-alex-ruiz";
+/* ---------------- HEART (yesAI) CTA ---------------- */
+const HEART_URL =
+  "https://heart.yesai.pro/?utm_source=security&utm_medium=landing&utm_campaign=leadmagnet#waitlist";
 
-function TurbineHSection() {
-  const { t, i18n } = useTranslation();
-  const lang = i18n.language?.startsWith("en") ? "en" : "es";
-  const blocks = t("turbineh.blocks", { returnObjects: true }) as { t: string; d: string }[];
-  const [email, setEmail] = useState("");
-  const [error, setError] = useState<string | null>(null);
-  const [done, setDone] = useState(false);
-
-  const handleBook = () => {
-    const mail = email.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) {
-      setError(t("turbineh.emailInvalid"));
-      return;
-    }
-    setError(null);
-    // Open synchronously to avoid popup blockers
-    if (typeof window !== "undefined") {
-      window.open(CALENDLY_URL, "_blank", "noopener");
-    }
-    try {
-      void supabase.functions
-        .invoke("notify-lead", { body: { type: "turbineh_lead", email: mail, lang } })
-        .catch(() => {});
-    } catch {
-      /* ignore */
-    }
-    setDone(true);
-  };
-
+function HeartSection() {
+  const { t } = useTranslation();
+  const points = t("heart.points", { returnObjects: true }) as string[];
   return (
-    <section className="relative overflow-hidden bg-[var(--brand-navy)] text-white">
-      <div className="pointer-events-none absolute inset-0 cyber-grid opacity-30" />
-      <div className="pointer-events-none absolute -top-32 left-1/2 h-[420px] w-[820px] -translate-x-1/2 rounded-full bg-[var(--brand-green)]/10 blur-3xl" />
-      <div className="relative mx-auto max-w-6xl px-4 py-20 md:px-6 md:py-28">
-        <div className="mx-auto max-w-3xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[var(--brand-green-lime)]">
-            <img src={logoAsset.url} alt="" width={16} height={16} className="h-4 w-4" />
-            {t("turbineh.eyebrow")}
-          </div>
-          <h2 className="mt-5 text-3xl font-bold tracking-tight md:text-4xl">
-            {t("turbineh.title")}
+    <section id="heart" aria-labelledby="t-heart" className="bg-ink text-[#F5F5F5]">
+      <div className="mx-auto grid max-w-6xl items-center gap-14 px-4 py-24 md:px-6 md:py-32 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:gap-20">
+        <div>
+          <p className="kicker !text-grey">{t("heart.kicker")}</p>
+          <h2 id="t-heart" className="display mt-5 text-[clamp(40px,5.2vw,80px)] leading-[0.98]">
+            {t("heart.title1")}
+            <br />
+            <span className="text-blue-on-dark">{t("heart.title2")}</span>
           </h2>
-          <p className="mt-5 text-base leading-relaxed text-[var(--text-muted)] md:text-lg">
-            {t("turbineh.lead")}
+          <p className="mt-7 max-w-[620px] text-[17px] leading-relaxed text-grey md:text-xl">
+            {t("heart.bodyPre")}
+            <strong className="font-semibold text-white">HEART</strong>
+            {t("heart.bodyPost")}
           </p>
+          <ul className="mb-9 mt-8 grid gap-3">
+            {points.map((p) => (
+              <li key={p} className="flex items-baseline gap-3 text-lg text-ice">
+                <span aria-hidden className="h-2.5 w-2.5 flex-none -translate-y-px bg-brand" />
+                {p}
+              </li>
+            ))}
+          </ul>
+          <a
+            href={HEART_URL}
+            target="_blank"
+            rel="noopener"
+            className="inline-flex w-full items-center justify-center gap-2.5 whitespace-normal bg-brand px-6 py-4 text-xl text-white transition-colors hover:bg-blue-hover active:scale-[0.98] sm:w-auto sm:whitespace-nowrap"
+          >
+            {t("heart.cta")} <DiagonalArrow />
+          </a>
+          <p className="mt-4 max-w-[520px] text-sm text-grey">{t("heart.fine")}</p>
         </div>
-
-        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {blocks.map((b) => (
-            <div
-              key={b.t}
-              className="reveal rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-[var(--brand-green)]/40"
-            >
-              <div className="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--brand-green)]/15 text-[var(--brand-green-lime)]">
-                <Check className="h-4 w-4" strokeWidth={3} />
-              </div>
-              <h3 className="text-base font-semibold">{b.t}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">{b.d}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-10 grid gap-6 rounded-3xl border border-white/10 bg-white/[0.03] p-8 md:grid-cols-[1.3fr_1fr] md:p-10">
-          <div>
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--brand-green-lime)]">
-              <Sparkles className="h-3.5 w-3.5" /> {t("turbineh.labTitle")}
-            </div>
-            <p className="mt-4 text-sm leading-relaxed text-[var(--text-muted)]">
-              {t("turbineh.labBody")}
-            </p>
-            <p className="mt-5 text-lg font-semibold text-white">{t("turbineh.closing")}</p>
-          </div>
-          <div className="rounded-2xl border border-white/10 bg-[var(--brand-navy-2)] p-6">
-            <h3 className="text-lg font-semibold">{t("turbineh.formTitle")}</h3>
-            <p className="mt-2 text-sm text-[var(--text-muted)]">{t("turbineh.formBody")}</p>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder={t("turbineh.emailPlaceholder") as string}
-              className="mt-4 w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white outline-none placeholder:text-white/40 focus:border-[var(--brand-green)]"
-            />
-            <button
-              onClick={handleBook}
-              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--brand-green)] px-5 py-3.5 text-sm font-semibold text-[var(--brand-navy)] transition hover:brightness-110"
-            >
-              {t("turbineh.cta")} <ArrowRight className="h-4 w-4" />
-            </button>
-            {error && (
-              <p role="alert" className="mt-2 text-sm text-red-300">
-                {error}
-              </p>
-            )}
-            {done && !error && (
-              <p className="mt-2 text-sm text-[var(--brand-green-lime)]">{t("turbineh.success")}</p>
-            )}
-          </div>
+        <div
+          aria-hidden="true"
+          className="grid gap-3 bg-[#0E0E0E] p-5 shadow-[0_0_0_1px_var(--line-dark)]"
+        >
+          <p className="flex items-center gap-3 border-b border-[color:var(--line-dark)] pb-3.5">
+            <YesAiSeal size={32} />
+            <span className="flex flex-col leading-tight">
+              <b>HEART</b>
+              <small className="text-[12.5px] text-grey">{t("heart.waStatus")}</small>
+            </span>
+          </p>
+          <p className="bg-[rgba(237,244,255,0.08)] px-4 py-3.5 text-[15.5px] leading-relaxed text-ice [&_b]:font-semibold [&_b]:text-white">
+            <Trans i18nKey="heart.wa1" components={{ b: <b /> }} />
+          </p>
+          <p className="bg-[rgba(237,244,255,0.08)] px-4 py-3.5 text-[15.5px] leading-relaxed text-ice">
+            {t("heart.wa2")}
+          </p>
+          <p className="flex gap-2 text-[15px]">
+            <span className="bg-brand px-4 py-2.5 text-white">{t("heart.approve")}</span>
+            <span className="px-4 py-2.5 shadow-[inset_0_0_0_1px_var(--line-dark)]">
+              {t("heart.reject")}
+            </span>
+          </p>
         </div>
       </div>
     </section>
@@ -1314,18 +1245,13 @@ function TurbineHSection() {
 function Footer() {
   const { t } = useTranslation();
   return (
-    <footer className="border-t border-border/60 bg-card/40">
+    <footer className="border-t border-border bg-white">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-4 py-10 md:flex-row md:px-6">
         <div>
-          <div className="flex items-center gap-2">
-            <div className="grid h-7 w-7 place-items-center rounded-md bg-gradient-to-br from-brand to-brand-2 text-white">
-              <Shield className="h-3.5 w-3.5" strokeWidth={2.5} />
-            </div>
-            <span className="text-sm font-semibold">TurbineH Security</span>
-          </div>
+          <YesAiLogo size={32} product="Security" />
           <p className="mt-2 text-xs text-muted-foreground">{t("footer.tagline")}</p>
           <p className="mt-1 text-xs text-muted-foreground">
-            © {new Date().getFullYear()} TurbineH Security. {t("footer.rights")}
+            © {new Date().getFullYear()} yesAI. {t("footer.rights")}
           </p>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
@@ -1336,7 +1262,7 @@ function Footer() {
             {t("legal.privacy")}
           </a>
 
-          <a href="mailto:hello@turbineh.com" className="hover:text-foreground">
+          <a href="mailto:hello@yesai.pro" className="hover:text-foreground">
             {t("legal.contact")}
           </a>
           <LangToggle />

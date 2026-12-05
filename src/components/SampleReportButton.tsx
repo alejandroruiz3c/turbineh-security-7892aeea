@@ -54,7 +54,7 @@ export function SampleReportButton({ className = "" }: { className?: string }) {
         type="button"
         onClick={() => setOpen(true)}
         className={
-          "inline-flex items-center justify-center gap-2 rounded-xl border-2 border-brand/40 bg-background/50 px-5 py-3 text-sm font-semibold text-brand backdrop-blur-sm transition hover:bg-brand/5 hover:border-brand " +
+          "inline-flex items-center justify-center gap-2 rounded-xl border-2 border-brand/40 bg-white px-5 py-3 text-sm font-semibold text-brand transition hover:bg-brand/5 hover:border-brand " +
           className
         }
       >
@@ -63,11 +63,11 @@ export function SampleReportButton({ className = "" }: { className?: string }) {
       </button>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-md overflow-hidden border-brand/20 bg-card p-0 shadow-2xl shadow-brand/10 sm:rounded-2xl">
-          <div className="h-1.5 w-full bg-gradient-to-r from-brand via-brand-2 to-cta" />
+        <DialogContent className="max-w-md overflow-hidden border-brand/20 bg-card p-0 sm:rounded-2xl">
+          <div className="h-1.5 w-full bg-brand" />
           <div className="p-6 md:p-7">
             <DialogHeader>
-              <DialogTitle className="text-xl font-bold tracking-tight text-foreground">
+              <DialogTitle className="display text-2xl text-foreground">
                 {t("sample.title")}
               </DialogTitle>
               <DialogDescription className="pt-2 text-sm leading-relaxed text-muted-foreground">
@@ -103,7 +103,7 @@ export function SampleReportButton({ className = "" }: { className?: string }) {
               )}
               <button
                 type="submit"
-                className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cta px-5 py-3 text-sm font-semibold text-cta-foreground shadow-md shadow-cta/20 transition hover:brightness-110"
+                className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cta px-5 py-3 text-sm font-semibold text-cta-foreground transition hover:bg-blue-hover"
               >
                 {t("sample.submit")}
               </button>

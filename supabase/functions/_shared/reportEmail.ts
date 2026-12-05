@@ -24,7 +24,7 @@ function buildContent(domain: string, link: string, lang: "es" | "en") {
         `You can view and download your PDF report here:\n${link}\n\n` +
         `Tip: the most valuable first step is to hand the report to Claude and let it guide you, ` +
         `step by step, through fixing each finding. The report includes a ready-to-paste message to get started.\n\n` +
-        `The full report is also attached to this email.\n\n— TurbineH Security`,
+        `The full report is also attached to this email.\n\n— yesAI Security`,
       html: wrap(
         "Your report is ready",
         `We've completed the non-invasive external diagnosis of <strong>${domain}</strong>. ` +
@@ -44,7 +44,7 @@ function buildContent(domain: string, link: string, lang: "es" | "en") {
       `Puedes ver y descargar tu informe en PDF aquí:\n${link}\n\n` +
       `Consejo: el primer paso más valioso es entregarle el informe a Claude y dejar que te guíe, ` +
       `paso a paso, para resolver cada hallazgo. El informe incluye un mensaje listo para pegar y empezar.\n\n` +
-      `El informe completo también va adjunto a este correo.\n\n— TurbineH Security`,
+      `El informe completo también va adjunto a este correo.\n\n— yesAI Security`,
     html: wrap(
       "Tu informe ya está listo",
       `Hemos completado el diagnóstico externo y no invasivo de <strong>${domain}</strong>. ` +
@@ -66,19 +66,19 @@ function wrap(
   footerNote: string,
 ): string {
   return (
-    `<div style="margin:0;padding:0;background:#0F1D2E;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif">` +
-    `<div style="max-width:560px;margin:0 auto;background:#0F1D2E">` +
+    `<div style="margin:0;padding:0;background:#171717;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif">` +
+    `<div style="max-width:560px;margin:0 auto;background:#171717">` +
     `<div style="padding:28px 32px 8px">` +
-    `<span style="font-size:22px;font-weight:700;color:#FFFFFF">Turbine<span style="color:#6FBE44">H</span></span>` +
+    `<span style="display:inline-block;width:26px;height:26px;background:#1976FE;vertical-align:middle;margin-right:8px"></span><span style="font-size:22px;font-weight:700;color:#FFFFFF;vertical-align:middle">yesAI</span>` +
     `<span style="font-size:11px;color:#A7B6C7;letter-spacing:2px;margin-left:8px">SECURITY</span>` +
     `</div>` +
     `<div style="background:#FFFFFF;margin:12px 16px 16px;border-radius:10px;padding:28px 28px 24px;color:#12202F">` +
-    `<h1 style="margin:0 0 12px;font-size:20px;color:#0F1D2E">${heading}</h1>` +
+    `<h1 style="margin:0 0 12px;font-size:20px;color:#171717">${heading}</h1>` +
     `<p style="margin:0 0 20px;font-size:14px;line-height:1.6">${lead}</p>` +
-    `<a href="${link}" style="display:inline-block;background:#6FBE44;color:#0F1D2E;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:8px;font-size:14px">${cta}</a>` +
+    `<a href="${link}" style="display:inline-block;background:#1976FE;color:#FFFFFF;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:8px;font-size:14px">${cta}</a>` +
     `<p style="margin:22px 0 0;font-size:12.5px;line-height:1.6;color:#48607A">${footerNote}</p>` +
     `</div>` +
-    `<div style="padding:0 32px 26px;font-size:11px;color:#A7B6C7">TurbineH Security · External non-invasive diagnosis</div>` +
+    `<div style="padding:0 32px 26px;font-size:11px;color:#A7B6C7">yesAI Security · External non-invasive diagnosis</div>` +
     `</div></div>`
   );
 }
@@ -124,7 +124,7 @@ export async function sendReportEmail(
     if (blob) {
       const buf = new Uint8Array(await blob.arrayBuffer());
       attachments.push({
-        filename: `TurbineH-Diagnostico-${domain}.pdf`,
+        filename: `yesAI-Diagnostico-${domain}.pdf`,
         content: encodeBase64(buf),
         contentType: "application/pdf",
       });

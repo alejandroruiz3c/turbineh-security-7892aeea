@@ -26,12 +26,12 @@ function Placeholder({ title, body }: { title: string; body: string }) {
   const { i18n } = useTranslation();
   const back = i18n.language?.startsWith("en") ? "Back to home" : "Volver al inicio";
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-soft text-foreground">
       <div className="mx-auto max-w-2xl px-4 py-10 text-center md:px-6">
         <div className="mb-8 flex justify-center">
           <ExitLogo />
         </div>
-        <h1 className="text-3xl font-bold tracking-tight md:text-4xl">{title}</h1>
+        <h1 className="display text-3xl md:text-4xl">{title}</h1>
         <p className="mt-4 text-muted-foreground">{body}</p>
         <Link
           to="/"
@@ -55,12 +55,12 @@ function PendingPaymentView({ scanId, onRefresh }: { scanId: string; onRefresh: 
     return () => clearInterval(interval);
   }, [onRefresh]);
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-soft text-foreground">
       <div className="mx-auto max-w-2xl px-4 py-10 md:px-6">
         <div className="mb-8 flex justify-center">
           <ExitLogo />
         </div>
-        <div className="rounded-2xl border border-border bg-card p-8 shadow-sm">
+        <div className="rounded-2xl border border-border bg-card p-8">
           <div className="flex items-center gap-3">
             <Loader2 className="h-6 w-6 animate-spin text-primary" />
             <p className="text-base text-muted-foreground">{t("verify.confirmingPayment")}</p>
@@ -116,7 +116,7 @@ function VerifyPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-background text-foreground">
+      <div className="min-h-screen bg-soft text-foreground">
         <div className="mx-auto max-w-2xl px-4 py-10 md:px-6">
           <div className="mb-8 flex justify-center">
             <ExitLogo />
@@ -196,19 +196,17 @@ function SuccessView({
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-soft text-foreground">
       <div className="mx-auto max-w-2xl px-4 py-10 md:px-6">
         <div className="mb-8 flex justify-center">
           <ExitLogo />
         </div>
-        <div className="rounded-2xl border border-border bg-card p-8 shadow-sm">
+        <div className="rounded-2xl border border-border bg-card p-8">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600">
               <CheckCircle2 className="h-6 w-6" />
             </div>
-            <h1 className="text-2xl font-bold tracking-tight md:text-3xl">
-              {t("verify.successTitle")}
-            </h1>
+            <h1 className="display text-2xl md:text-3xl">{t("verify.successTitle")}</h1>
           </div>
           <p className="mt-4 text-muted-foreground">{t("verify.successBody")}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -387,17 +385,17 @@ function VerificationView({ scan, onVerified }: { scan: ScanState; onVerified: (
   }, [code, verifying, handleVerify]);
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-soft text-foreground">
       <div className="mx-auto max-w-2xl px-4 py-10 md:px-6">
         <div className="mb-8 flex justify-center">
           <ExitLogo />
         </div>
-        <div className="rounded-2xl border border-border bg-card p-6 shadow-sm md:p-8">
+        <div className="rounded-2xl border border-border bg-card p-6 md:p-8">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
               <ShieldCheck className="h-5 w-5" />
             </div>
-            <h1 className="text-2xl font-bold tracking-tight md:text-3xl">{t("verify.title")}</h1>
+            <h1 className="display text-2xl md:text-3xl">{t("verify.title")}</h1>
           </div>
           <p className="mt-4 text-muted-foreground">{t("verify.intro", { domain })}</p>
 

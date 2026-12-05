@@ -150,7 +150,7 @@ function buildStartWithClaude(domain: string, raw: RawFindings, lang: "es" | "en
         "ahí, tú ejecutas y Claude te guía gratis, paso a paso y en lenguaje claro, hasta resolver " +
         "todos los hallazgos.",
       master_prompt:
-        `Te adjunto el informe de diagnóstico de exposición web de mi dominio ${domain}, de TurbineH ` +
+        `Te adjunto el informe de diagnóstico de exposición web de mi dominio ${domain}, de yesAI ` +
         "Security. Actúa como mi director de ejecución en seguridad web. Guíame paso a paso, por orden " +
         "de prioridad, para resolver cada hallazgo del informe. Antes de cada cambio explícame en " +
         "lenguaje sencillo qué vamos a hacer y por qué, dime si puedo hacerlo yo mismo o necesito ayuda " +
@@ -166,7 +166,7 @@ function buildStartWithClaude(domain: string, raw: RawFindings, lang: "es" | "en
       "execute and Claude guides you for free, step by step and in plain language, until every finding " +
       "is resolved.",
     master_prompt:
-      `I'm attaching the web exposure diagnostic report for my domain ${domain}, from TurbineH Security. ` +
+      `I'm attaching the web exposure diagnostic report for my domain ${domain}, from yesAI Security. ` +
       "Act as my web-security execution director. Guide me step by step, in priority order, to resolve " +
       "every finding in the report. Before each change, explain in plain language what we're going to do " +
       "and why, tell me whether I can do it myself or need technical help, and give me the exact " +

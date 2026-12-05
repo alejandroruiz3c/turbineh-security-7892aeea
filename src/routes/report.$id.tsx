@@ -127,7 +127,7 @@ function ReportPage() {
     return (
       <Shell>
         <div className="flex items-center justify-center py-32">
-          <div className="flex items-center gap-3 text-[color:var(--brand-muted)]">
+          <div className="flex items-center gap-3 text-dim">
             <Loader2 className="h-5 w-5 animate-spin" />
             <span>{t("report.loading")}</span>
           </div>
@@ -139,11 +139,9 @@ function ReportPage() {
   if (state.kind === "not_ready") {
     return (
       <Shell>
-        <div className="mx-auto max-w-xl rounded-2xl bg-white p-8 text-center shadow-xl">
+        <div className="mx-auto max-w-xl rounded-2xl bg-white p-8 text-center shadow-[0_0_0_1px_var(--line)]">
           <Loader2 className="mx-auto h-6 w-6 animate-spin text-[color:var(--brand-green-dark)]" />
-          <h1 className="mt-4 text-2xl font-bold text-[color:var(--brand-navy)]">
-            {t("report.notReadyTitle")}
-          </h1>
+          <h1 className="display mt-4 text-3xl text-ink">{t("report.notReadyTitle")}</h1>
           <p className="mt-3 text-[color:var(--brand-navy-2)]/70">{t("report.notReadyBody")}</p>
           <Link
             to="/processing/$id"
@@ -161,11 +159,9 @@ function ReportPage() {
   if (state.kind === "not_found") {
     return (
       <Shell>
-        <div className="mx-auto max-w-xl rounded-2xl bg-white p-8 text-center shadow-xl">
+        <div className="mx-auto max-w-xl rounded-2xl bg-white p-8 text-center shadow-[0_0_0_1px_var(--line)]">
           <AlertCircle className="mx-auto h-6 w-6 text-destructive" />
-          <h1 className="mt-4 text-2xl font-bold text-[color:var(--brand-navy)]">
-            {t("report.notFoundTitle")}
-          </h1>
+          <h1 className="display mt-4 text-3xl text-ink">{t("report.notFoundTitle")}</h1>
           <p className="mt-3 text-[color:var(--brand-navy-2)]/70">{t("report.notFoundBody")}</p>
           <Link
             to="/"
@@ -224,7 +220,7 @@ function ReportView({ id, payload }: { id: string; payload: ReportPayload }) {
       }
       const a = document.createElement("a");
       a.href = signedUrl;
-      a.download = result?.filename || `TurbineH-Diagnostico-${domain}.pdf`;
+      a.download = result?.filename || `yesAI-Diagnostico-${domain}.pdf`;
       a.target = "_blank";
       a.rel = "noopener noreferrer";
       document.body.appendChild(a);
@@ -240,21 +236,13 @@ function ReportView({ id, payload }: { id: string; payload: ReportPayload }) {
   };
 
   return (
-    <div className="min-h-screen bg-[color:var(--brand-navy)] text-white">
+    <div className="min-h-screen bg-soft text-ink">
       {/* Cover */}
-      <section className="relative overflow-hidden">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-40"
-          style={{
-            backgroundImage:
-              "radial-gradient(ellipse at 20% 0%, color-mix(in oklab, #6FBE44 22%, transparent) 0%, transparent 55%), radial-gradient(ellipse at 90% 20%, color-mix(in oklab, #8FCB3F 18%, transparent) 0%, transparent 55%)",
-          }}
-        />
-        <div className="cyber-grid absolute inset-0 opacity-30" />
+      <section className="relative overflow-hidden bg-ink text-white">
         <div className="relative mx-auto max-w-5xl px-6 pb-24 pt-16 md:pt-24">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <ExitLogo variant="report" imgClassName="h-9 w-auto" />
+              <ExitLogo variant="report" onDark />
               <span className="text-sm font-semibold uppercase tracking-[0.18em] text-[color:var(--brand-green-lime)]">
                 {t("report.coverKicker")}
               </span>
@@ -263,7 +251,7 @@ function ReportView({ id, payload }: { id: string; payload: ReportPayload }) {
               <Button
                 onClick={handleDownloadPdf}
                 disabled={isDownloading}
-                className="bg-[color:var(--brand-green)] text-[color:var(--brand-navy)] hover:bg-[color:var(--brand-green-lime)] disabled:opacity-60"
+                className="bg-brand text-white hover:bg-blue-hover disabled:opacity-60"
               >
                 {isDownloading ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -278,7 +266,7 @@ function ReportView({ id, payload }: { id: string; payload: ReportPayload }) {
             </div>
           </div>
 
-          <h1 className="mt-14 max-w-3xl text-4xl font-bold leading-tight tracking-tight md:text-5xl">
+          <h1 className="display mt-14 max-w-3xl text-5xl leading-[0.98] md:text-7xl">
             {t("report.coverTitle")}
           </h1>
           <div className="mt-8 flex flex-wrap items-center gap-6 text-sm text-[color:var(--brand-muted)]">
@@ -300,7 +288,7 @@ function ReportView({ id, payload }: { id: string; payload: ReportPayload }) {
           icon={<Sparkles className="h-4 w-4" />}
         />
         <div className="mt-6 grid gap-6 md:grid-cols-[1fr_auto]">
-          <div className="rounded-2xl bg-white p-8 text-[color:var(--brand-navy)] shadow-2xl">
+          <div className="rounded-2xl bg-white p-8 text-[color:var(--brand-navy)] shadow-[0_0_0_1px_var(--line)]">
             {report.overall_verdict && (
               <p className="text-xl font-semibold leading-snug text-[color:var(--brand-navy)]">
                 {report.overall_verdict}
@@ -323,7 +311,7 @@ function ReportView({ id, payload }: { id: string; payload: ReportPayload }) {
             icon={<Sparkles className="h-4 w-4" />}
             hero
           />
-          <div className="mt-8 overflow-hidden rounded-3xl bg-white shadow-2xl">
+          <div className="mt-8 overflow-hidden rounded-3xl bg-white shadow-[0_0_0_1px_var(--line)]">
             <div className="grid gap-0 md:grid-cols-[1.1fr_1fr]">
               <div className="p-8 md:p-10">
                 <div className="inline-flex items-center gap-2 rounded-full bg-[color:var(--brand-green)]/15 px-3 py-1 text-xs font-semibold text-[color:var(--brand-green-dark)]">
@@ -361,10 +349,10 @@ function ReportView({ id, payload }: { id: string; payload: ReportPayload }) {
             {report.top_priorities.map((p, i) => (
               <div
                 key={i}
-                className="rounded-2xl bg-white p-6 text-[color:var(--brand-navy)] shadow-xl"
+                className="rounded-2xl bg-white p-6 text-[color:var(--brand-navy)] shadow-[0_0_0_1px_var(--line)]"
               >
                 <div className="flex items-center gap-3">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[color:var(--brand-green)] text-sm font-bold text-[color:var(--brand-navy)]">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand text-sm font-semibold text-white">
                     {i + 1}
                   </span>
                   <h3 className="text-base font-semibold leading-tight">{p.title}</h3>
@@ -433,7 +421,7 @@ function ReportView({ id, payload }: { id: string; payload: ReportPayload }) {
             title={t("report.checklist.title")}
             icon={<ShieldCheck className="h-4 w-4" />}
           />
-          <div className="mt-8 rounded-2xl bg-white p-6 text-[color:var(--brand-navy)] shadow-xl md:p-8">
+          <div className="mt-8 rounded-2xl bg-white p-6 text-[color:var(--brand-navy)] shadow-[0_0_0_1px_var(--line)] md:p-8">
             <ul className="space-y-3">
               {report.final_checklist.map((item, i) => (
                 <ChecklistItem key={i} text={item} idx={i} />
@@ -447,7 +435,7 @@ function ReportView({ id, payload }: { id: string; payload: ReportPayload }) {
       {report.when_to_get_help && (
         <SectionOnDark>
           <SectionHeader kicker={t("report.help.section")} title={t("report.help.title")} />
-          <div className="mt-6 rounded-2xl bg-white p-8 text-[color:var(--brand-navy)] shadow-xl">
+          <div className="mt-6 rounded-2xl bg-white p-8 text-[color:var(--brand-navy)] shadow-[0_0_0_1px_var(--line)]">
             <p className="whitespace-pre-line text-[color:var(--brand-navy-2)]/85">
               {report.when_to_get_help}
             </p>
@@ -462,7 +450,7 @@ function ReportView({ id, payload }: { id: string; payload: ReportPayload }) {
             kicker={t("report.disclaimer.section")}
             title={t("report.disclaimer.title")}
           />
-          <div className="mt-6 rounded-2xl border border-white/10 bg-[color:var(--brand-navy-2)] p-6 text-sm text-[color:var(--brand-muted)]">
+          <div className="mt-6 rounded-2xl border border-line bg-white p-6 text-sm text-dim">
             <p className="whitespace-pre-line">{report.disclaimer}</p>
           </div>
         </SectionOnDark>
@@ -470,7 +458,7 @@ function ReportView({ id, payload }: { id: string; payload: ReportPayload }) {
 
       {/* Footer CTA */}
       <div className="mx-auto max-w-5xl px-6 pb-20">
-        <div className="flex flex-col items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[color:var(--brand-navy-2)] p-6 md:flex-row">
+        <div className="flex flex-col items-center justify-between gap-4 bg-ink p-6 text-white md:flex-row">
           <div className="flex items-center gap-3 text-sm text-[color:var(--brand-muted)]">
             <FileText className="h-5 w-5" />
             {t("report.pdf.emailNote")}
@@ -479,7 +467,7 @@ function ReportView({ id, payload }: { id: string; payload: ReportPayload }) {
             <Button
               onClick={handleDownloadPdf}
               disabled={isDownloading}
-              className="bg-[color:var(--brand-green)] text-[color:var(--brand-navy)] hover:bg-[color:var(--brand-green-lime)] disabled:opacity-60"
+              className="bg-brand text-white hover:bg-blue-hover disabled:opacity-60"
             >
               {isDownloading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -500,7 +488,7 @@ function ReportView({ id, payload }: { id: string; payload: ReportPayload }) {
 // -----------------------------------------------------------------------------
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-[color:var(--brand-navy)] text-white">
+    <div className="min-h-screen bg-soft text-ink">
       <div className="mx-auto max-w-5xl px-6 py-10">
         <div className="mb-10 flex justify-center">
           <ExitLogo variant="report" />
@@ -519,7 +507,7 @@ function SectionOnDark({
   accent?: boolean;
 }) {
   return (
-    <section className={accent ? "bg-[color:var(--brand-navy-2)]" : ""}>
+    <section className={accent ? "border-y border-line bg-white" : ""}>
       <div className="mx-auto max-w-5xl px-6 py-16 md:py-20">{children}</div>
     </section>
   );
@@ -538,7 +526,7 @@ function SectionHeader({
 }) {
   return (
     <div>
-      <div className="inline-flex items-center gap-2 rounded-full border border-[color:var(--brand-green)]/40 bg-[color:var(--brand-green)]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[color:var(--brand-green-lime)]">
+      <div className="inline-flex items-center gap-2 text-sm text-dim [&_svg]:text-brand">
         {icon}
         {kicker}
       </div>
@@ -546,8 +534,8 @@ function SectionHeader({
         <h2
           className={
             hero
-              ? "mt-4 text-3xl font-bold tracking-tight md:text-4xl"
-              : "mt-3 text-2xl font-bold tracking-tight md:text-3xl"
+              ? "display mt-4 text-4xl text-ink md:text-5xl"
+              : "display mt-3 text-3xl text-ink md:text-4xl"
           }
         >
           {title}
@@ -567,7 +555,7 @@ function ScoreDial({ score, risk }: { score: number; risk: ReportPayload["risk_l
   const offset = c - (clamped / 100) * c;
   const color = scoreColor(clamped);
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl bg-white p-8 text-[color:var(--brand-navy)] shadow-2xl">
+    <div className="flex flex-col items-center justify-center rounded-2xl bg-white p-8 text-[color:var(--brand-navy)] shadow-[0_0_0_1px_var(--line)]">
       <div className="relative" style={{ width: size, height: size }}>
         <svg width={size} height={size} className="-rotate-90">
           <circle
@@ -575,7 +563,7 @@ function ScoreDial({ score, risk }: { score: number; risk: ReportPayload["risk_l
             cy={size / 2}
             r={r}
             fill="none"
-            stroke="rgba(15,29,46,0.08)"
+            stroke="rgba(23,23,23,0.08)"
             strokeWidth={stroke}
           />
           <circle
@@ -585,14 +573,14 @@ function ScoreDial({ score, risk }: { score: number; risk: ReportPayload["risk_l
             fill="none"
             stroke={color}
             strokeWidth={stroke}
-            strokeLinecap="round"
+            strokeLinecap="butt"
             strokeDasharray={c}
             strokeDashoffset={offset}
             style={{ transition: "stroke-dashoffset 800ms ease" }}
           />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <div className="text-5xl font-bold leading-none">{clamped}</div>
+          <div className="display text-6xl leading-none">{clamped}</div>
           <div className="mt-1 text-xs font-semibold uppercase tracking-widest text-[color:var(--brand-navy-2)]/60">
             {t("report.scoreOutOf")}
           </div>
@@ -639,7 +627,7 @@ function FindingCard({ finding }: { finding: Finding }) {
   const { t } = useTranslation();
   const sev = severityStyle(finding.severity);
   return (
-    <article className="overflow-hidden rounded-2xl bg-white text-[color:var(--brand-navy)] shadow-xl">
+    <article className="overflow-hidden rounded-2xl bg-white text-[color:var(--brand-navy)] shadow-[0_0_0_1px_var(--line)]">
       <header className="flex flex-wrap items-start justify-between gap-3 border-b border-black/5 p-6 md:p-8">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[color:var(--brand-navy-2)]/50">
@@ -731,7 +719,7 @@ function PlanColumn({
 }) {
   const barColor = accent === "critical" ? "#D6371F" : accent === "high" ? "#E77F00" : "#3E9A34";
   return (
-    <div className="rounded-2xl bg-white p-6 text-[color:var(--brand-navy)] shadow-xl">
+    <div className="rounded-2xl bg-white p-6 text-[color:var(--brand-navy)] shadow-[0_0_0_1px_var(--line)]">
       <div className="flex items-center gap-2">
         <span className="inline-block h-3 w-3 rounded-full" style={{ background: barColor }} />
         <h3 className="text-sm font-bold uppercase tracking-wider">{title}</h3>
@@ -812,7 +800,7 @@ function CopyBox({
           className={
             copied
               ? "bg-[color:var(--brand-green-dark)] text-white hover:bg-[color:var(--brand-green-dark)]"
-              : "bg-[color:var(--brand-green)] text-[color:var(--brand-navy)] hover:bg-[color:var(--brand-green-lime)]"
+              : "bg-brand text-white hover:bg-blue-hover"
           }
         >
           {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}

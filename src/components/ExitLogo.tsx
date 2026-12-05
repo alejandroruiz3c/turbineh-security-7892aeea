@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import logoAsset from "@/assets/turbineh-mark.png.asset.json";
+import { YesAiLogo } from "@/components/YesAiMark";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -20,10 +20,12 @@ export function ExitLogo({
   variant = "default",
   className,
   imgClassName,
+  onDark = false,
 }: {
   variant?: Variant;
   className?: string;
   imgClassName?: string;
+  onDark?: boolean;
 }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -38,14 +40,15 @@ export function ExitLogo({
         onClick={() => setOpen(true)}
         aria-label={t("exitLogo.aria")}
         className={cn(
-          "inline-flex items-center gap-2 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          "inline-flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring",
           className,
         )}
       >
-        <img
-          src={logoAsset.url}
-          alt="TurbineH Security"
-          className={cn("h-9 w-auto", imgClassName)}
+        <YesAiLogo
+          size={36}
+          product="Security"
+          className={cn(onDark && "text-white", imgClassName)}
+          productClassName={onDark ? "text-[color:var(--grey)]" : undefined}
         />
       </button>
 

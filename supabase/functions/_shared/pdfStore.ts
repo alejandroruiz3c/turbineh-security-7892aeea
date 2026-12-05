@@ -36,7 +36,7 @@ function safeName(domain: string): string {
     .toLowerCase()
     .replace(/[^a-z0-9.-]/g, "-")
     .replace(/-+/g, "-");
-  return `TurbineH-Diagnostico-${d}.pdf`;
+  return `yesAI-Diagnostico-${d}.pdf`;
 }
 
 export interface EnsurePdfResult {

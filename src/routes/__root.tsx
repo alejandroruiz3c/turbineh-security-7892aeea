@@ -20,7 +20,7 @@ function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
+        <h1 className="display text-7xl text-foreground">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           The page you're looking for doesn't exist or has been moved.
@@ -48,9 +48,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
-        </h1>
+        <h1 className="display text-xl text-foreground">This page didn't load</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Something went wrong on our end. You can try refreshing or head back home.
         </p>
@@ -81,9 +79,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "theme-color", content: "#0b1220" },
+      { name: "theme-color", content: "#ffffff" },
       { name: "robots", content: "index,follow" },
-      { title: "AI Cybersecurity — TurbineH Security" },
+      { title: "AI Cybersecurity — yesAI Security" },
       {
         name: "description",
         content:
@@ -92,16 +90,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "keywords",
         content:
-          "diagnóstico exposición web, ciberseguridad para negocios, seguridad web con IA, suplantación de marca, phishing, DNS, SPF DKIM DMARC, hardening web, TurbineH Security",
+          "diagnóstico exposición web, ciberseguridad para negocios, seguridad web con IA, suplantación de marca, phishing, DNS, SPF DKIM DMARC, hardening web, yesAI Security, yesAI",
       },
-      { name: "author", content: "TurbineH Security" },
-      { name: "application-name", content: "TurbineH Security" },
+      { name: "author", content: "yesAI" },
+      { name: "application-name", content: "yesAI Security" },
       // Geo hints
       { name: "geo.region", content: "ES" },
       { name: "geo.placename", content: "España" },
       // Open Graph
-      { property: "og:site_name", content: "TurbineH Security" },
-      { property: "og:title", content: "AI Cybersecurity — TurbineH Security" },
+      { property: "og:site_name", content: "yesAI Security" },
+      { property: "og:title", content: "AI Cybersecurity — yesAI Security" },
       {
         property: "og:description",
         content:
@@ -112,7 +110,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:locale:alternate", content: "en_US" },
       // Twitter
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "AI Cybersecurity — TurbineH Security" },
+      { name: "twitter:title", content: "AI Cybersecurity — yesAI Security" },
       {
         name: "twitter:description",
         content:
@@ -123,18 +121,24 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:description", content: "AI Cybersecurity for online businesses" },
       {
         property: "og:image",
-        content:
-          "https://storage.googleapis.com/gpt-engineer-file-uploads/QQ0MLVRBXDVnwmLWPn2CxxjKdg52/social-images/social-1783079837793-F18AD2F0-EC54-48FD-A1AD-CC76A389519D.webp",
+        content: "https://security.yesai.pro/og-image.png",
       },
       {
         name: "twitter:image",
-        content:
-          "https://storage.googleapis.com/gpt-engineer-file-uploads/QQ0MLVRBXDVnwmLWPn2CxxjKdg52/social-images/social-1783079837793-F18AD2F0-EC54-48FD-A1AD-CC76A389519D.webp",
+        content: "https://security.yesai.pro/og-image.png",
       },
     ],
     links: [
+      {
+        rel: "preload",
+        href: "/fonts/Geist-Variable.woff2",
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+      },
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.ico", sizes: "any" },
       { rel: "canonical", href: "/" },
       { rel: "alternate", hrefLang: "es", href: "/?lang=es" },
       { rel: "alternate", hrefLang: "en", href: "/?lang=en" },
@@ -148,22 +152,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@graph": [
             {
               "@type": "Organization",
-              name: "TurbineH Security",
-              url: "/",
+              name: "yesAI",
+              url: "https://yesai.pro",
               description:
                 "Diagnóstico de exposición web con IA. Ciberseguridad accesible para pymes y negocios online.",
               areaServed: ["ES", "EU", "LATAM"],
             },
             {
               "@type": "WebSite",
-              name: "TurbineH Security",
+              name: "yesAI Security",
               url: "/",
               inLanguage: ["es", "en"],
             },
             {
               "@type": "Service",
               name: "Diagnóstico de Exposición Web",
-              provider: { "@type": "Organization", name: "TurbineH Security" },
+              provider: { "@type": "Organization", name: "yesAI", url: "https://yesai.pro" },
               areaServed: ["ES", "EU", "LATAM"],
               serviceType: "Cybersecurity assessment",
               description:
