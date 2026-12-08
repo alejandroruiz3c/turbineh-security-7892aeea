@@ -47,6 +47,7 @@ export function ExitLogo({
         <YesAiLogo
           size={36}
           product="Security"
+          inverted={onDark}
           className={cn(onDark && "text-white", imgClassName)}
           productClassName={onDark ? "text-[color:var(--grey)]" : undefined}
         />
