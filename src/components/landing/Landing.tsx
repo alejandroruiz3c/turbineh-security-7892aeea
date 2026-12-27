@@ -6,6 +6,9 @@ import { normalizeDomain, validateDomain } from "@/lib/domain";
 import { supabase } from "@/integrations/supabase/client";
 import { trackEvent } from "@/lib/analytics";
 import { SampleReportButton } from "@/components/SampleReportButton";
+import { CyberAgentDemo } from "@/components/landing/CyberAgentDemo";
+import { ValueCalculator } from "@/components/landing/ValueCalculator";
+import { RiskStats } from "@/components/landing/RiskStats";
 import { DiagonalArrow, YesAiLogo, YesAiSeal } from "@/components/YesAiMark";
 import { Button } from "@/components/ui/button";
 import {
@@ -262,7 +265,9 @@ export function Landing() {
       <Header />
       <main>
         <Hero raw={rawDomain} setRaw={setRawDomain} onSubmit={handleAnalyze} error={inputError} />
+        <RiskStats />
         <HowItWorks />
+        <CyberAgentDemo />
         {normalized && (
           <PreviewSection
             domain={normalized}
@@ -288,6 +293,7 @@ export function Landing() {
         <DiagnosisVsPentest />
         <WhoItsFor />
         <FAQ />
+        <ValueCalculator />
         <HeartSection />
         <LegalDisclaimer />
       </main>

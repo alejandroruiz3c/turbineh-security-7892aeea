@@ -15,9 +15,9 @@ export const resources = {
         cta: "Diagnóstico gratis",
       },
       hero: {
-        title: "Descubre gratis qué expone tu web y cómo arreglarlo.",
+        title: "El riesgo es real: tu negocio, tus datos y tu dinero, expuestos hoy.",
         subtitle:
-          "La IA por fin permite democratizar la ciberseguridad para cualquier negocio online. Lo ponemos a disposición de todos de forma gratuita: sin coste, sin trampas, nuestra contribución a la seguridad de los negocios online.",
+          "Nuestros agentes de IA auditan lo tuyo, reducen tu riesgo y te aseguran contraprestaciones si un tercero falla. Empieza gratis: analiza tu dominio en minutos.",
         trust: "",
         reassure: {
           minutes: "Análisis en minutos",
@@ -459,9 +459,9 @@ export const resources = {
         cta: "Free diagnosis",
       },
       hero: {
-        title: "Discover for free what your website exposes and how to fix it.",
+        title: "The risk is real: your business, your data and your money, exposed today.",
         subtitle:
-          "AI finally makes cybersecurity accessible to every online business. We're making it available to everyone at no cost: no fees, no catch — our contribution to the security of online businesses.",
+          "Our AI agents audit your systems, cut your risk and secure compensation if a third party fails. Start free: analyze your domain in minutes.",
         trust: "",
         reassure: {
           minutes: "Analysis in minutes",
