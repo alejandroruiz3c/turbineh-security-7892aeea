@@ -1,16 +1,12 @@
 // Edge Function: start-free-diagnosis
 // ---------------------------------------------------------------------------
-// THE entry point of the (now 100% FREE) web-exposure diagnosis. Replaces
-// create-checkout-session / mock-unlock: there is no payment anywhere anymore.
+// THE entry point of the free first report. The visitor must have saved a card
+// first (0 €, see _shared/signup.ts); nothing is charged for this report.
 //
-// POST { domain, email, name, phone, company, lang }
+// POST { domain, c, t, lang }   (c, t: private link of their sign-up)
 //   -> 200 { scanRequestId, normalizedDomain, status }
 //
-// The landing form requires all of name/phone/email/company before it submits,
-// so they are captured onto the canonical customer and forwarded to notify-lead.
-// They are NOT re-validated as mandatory here: a missing phone must never cost us
-// a lead that already proved intent by typing in a domain. The email + domain are
-// the only fields the pipeline actually depends on.
+// Email and contact details come from the sign-up, never from the request.
 //
 // It creates a scan_requests row already in the verification-ready state, so the
 // very next step is send-verification-code -> verify-domain. That email-at-the-
@@ -34,6 +30,7 @@ import { normalizeDomain, validateDomain } from "../_shared/domain.ts";
 import { getOrCreateCustomerId } from "../_shared/customer.ts";
 import { checkRateLimit, rateLimitBody } from "../_shared/rateLimit.ts";
 import { clientIp } from "../_shared/request.ts";
+import { signupWithCard } from "../_shared/signup.ts";
 import {
   aiBudgetStatus,
   budgetReachedBody,
@@ -46,11 +43,9 @@ declare const EdgeRuntime: { waitUntil(promise: Promise<unknown>): void } | unde
 
 interface Body {
   domain?: string;
-  email?: string;
   lang?: string;
-  name?: string;
-  phone?: string;
-  company?: string;
+  c?: string;
+  t?: string;
 }
 
 /** Trim + cap a free-text form field (public endpoint: assume hostile input). */
@@ -120,21 +115,26 @@ Deno.serve(async (req: Request): Promise<Response> => {
 
   const lang: "es" | "en" = body.lang === "en" ? "en" : "es";
 
-  const email = (body.email ?? "").toString().trim().toLowerCase();
-  if (!EMAIL_RE.test(email)) {
-    return cors.json({ error: "Invalid email" }, 400);
-  }
-
-  const name = field(body.name);
-  const phone = field(body.phone);
-  const company = field(body.company);
-
   const rawDomain = (body.domain ?? "").toString();
   const normalizedDomain = normalizeDomain(rawDomain);
   const validation = validateDomain(normalizedDomain);
   if (!validation.ok) {
     return cors.json({ error: "Invalid domain", reason: validation.reason }, 400);
   }
+
+  const check = await signupWithCard(body.c, body.t);
+  if (!check.ok) {
+    return check.reason === "down"
+      ? cors.json({ error: "signup_unavailable" }, 502)
+      : cors.json({ error: "card_required" }, 402);
+  }
+  const email = check.signup.email.trim().toLowerCase();
+  if (!EMAIL_RE.test(email)) {
+    return cors.json({ error: "Invalid email" }, 400);
+  }
+  const name = field(check.signup.name);
+  const phone = field(check.signup.phone);
+  const company = field(check.signup.company);
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
   const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;

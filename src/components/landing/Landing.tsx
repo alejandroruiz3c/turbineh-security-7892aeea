@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import { useNavigate } from "@tanstack/react-router";
+import { SignupForm } from "@/components/SignupForm";
 import { LangToggle } from "@/components/LangToggle";
 import { normalizeDomain, validateDomain } from "@/lib/domain";
 import { supabase } from "@/integrations/supabase/client";
@@ -10,16 +10,6 @@ import { CyberAgentDemo } from "@/components/landing/CyberAgentDemo";
 import { ValueCalculator } from "@/components/landing/ValueCalculator";
 import { RiskStats } from "@/components/landing/RiskStats";
 import { DiagonalArrow, YesAiLogo, YesAiSeal } from "@/components/YesAiMark";
-import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import {
   Shield,
   Mail,
@@ -30,8 +20,8 @@ import {
   FileWarning,
   KeyRound,
   Globe,
-  Clock,
   // Wallet removed
+  Clock,
   Sparkles,
   Check,
   ArrowRight,
@@ -50,29 +40,6 @@ const CARD_KEYS = [
   "admin",
   "dns",
 ] as const;
-
-type LimitDialogKind = "report_limit_reached" | "daily_budget_reached";
-
-type LimitDialogState = {
-  kind: LimitDialogKind;
-  email: string;
-  domain: string;
-} | null;
-
-type StartDiagnosisPayload = {
-  scanRequestId?: string;
-  error?: string;
-  code?: string;
-  message?: string;
-};
-
-type FunctionErrorWithContext = {
-  context?: {
-    status?: number;
-    json?: () => Promise<unknown>;
-    text?: () => Promise<string>;
-  };
-};
 
 const CARD_ICONS: Record<
   (typeof CARD_KEYS)[number],
@@ -96,16 +63,10 @@ function scrollToId(id: string) {
 export function Landing() {
   const { t, i18n } = useTranslation();
   const lang = i18n.language?.startsWith("en") ? "en" : "es";
-  const navigate = useNavigate();
 
   const [rawDomain, setRawDomain] = useState("");
   const [normalized, setNormalized] = useState<string | null>(null);
   const [inputError, setInputError] = useState<string | null>(null);
-  const [lead, setLead] = useState<Lead>({ name: "", phone: "", email: "", company: "" });
-  const [checkoutLoading, setCheckoutLoading] = useState(false);
-  const [checkoutError, setCheckoutError] = useState<string | null>(null);
-  const [limitDialog, setLimitDialog] = useState<LimitDialogState>(null);
-
   // Random subset of preview cards, stable per domain
   const previewCards = useMemo(() => {
     if (!normalized) return [];
@@ -165,77 +126,6 @@ export function Landing() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [normalized]);
 
-  const handleFreeStart = async () => {
-    const domain = normalized ?? normalizeDomain(rawDomain);
-    if (!domain || validateDomain(domain)) {
-      setCheckoutError(t("paywall.domainRequired"));
-      scrollToId("domain-input");
-      return;
-    }
-    const name = lead.name.trim();
-    const phone = lead.phone.trim();
-    const company = lead.company.trim();
-    const mail = lead.email.trim();
-    if (!name) {
-      setCheckoutError(t("paywall.nameRequired"));
-      return;
-    }
-    if (!mail) {
-      setCheckoutError(t("paywall.emailRequired"));
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) {
-      setCheckoutError(t("paywall.emailInvalid"));
-      return;
-    }
-    if (!phone) {
-      setCheckoutError(t("paywall.phoneRequired"));
-      return;
-    }
-    if (!/^[+()\d\s.-]{6,20}$/.test(phone)) {
-      setCheckoutError(t("paywall.phoneInvalid"));
-      return;
-    }
-    if (!company) {
-      setCheckoutError(t("paywall.companyRequired"));
-      return;
-    }
-    setCheckoutError(null);
-    setCheckoutLoading(true);
-    trackEvent("unlock_clicked", { lang, meta: { domain } });
-    try {
-      const { data, error } = await supabase.functions.invoke("start-free-diagnosis", {
-        body: { domain, email: mail, name, phone, company, lang },
-      });
-      const payload = data as StartDiagnosisPayload | null;
-      const limitKind = await getStartDiagnosisLimitKind(error, payload);
-      if (limitKind) {
-        setLimitDialog({ kind: limitKind, email: mail, domain });
-        setCheckoutLoading(false);
-        return;
-      }
-      if (error || !payload?.scanRequestId) {
-        setCheckoutError(t("paywall.error"));
-        setCheckoutLoading(false);
-        return;
-      }
-      navigate({
-        to: "/verify/$id",
-        params: { id: payload.scanRequestId },
-        search: { lang } as never,
-      });
-    } catch (error) {
-      const limitKind = await getStartDiagnosisLimitKind(error, null);
-      if (limitKind) {
-        setLimitDialog({ kind: limitKind, email: mail, domain });
-        setCheckoutLoading(false);
-        return;
-      }
-      setCheckoutError(t("paywall.error"));
-      setCheckoutLoading(false);
-    }
-  };
-
   // Reveal-on-scroll for elements with `.reveal`
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -269,24 +159,8 @@ export function Landing() {
         <HowItWorks />
         <CyberAgentDemo />
         <Deliverables />
-        {normalized && (
-          <PreviewSection
-            domain={normalized}
-            cardKeys={previewCards}
-            lead={lead}
-            setLead={setLead}
-            onStart={handleFreeStart}
-            loading={checkoutLoading}
-            errorMsg={checkoutError}
-          />
-        )}
-        <Paywall
-          lead={lead}
-          setLead={setLead}
-          onCheckout={handleFreeStart}
-          loading={checkoutLoading}
-          errorMsg={checkoutError}
-        />
+        {normalized && <PreviewSection domain={normalized} cardKeys={previewCards} />}
+        <Paywall domain={normalized ?? ""} />
 
         <AiSection domain={normalized ?? (lang === "en" ? "yourdomain.com" : "midominio.com")} />
         <WhatIsExposure />
@@ -299,104 +173,7 @@ export function Landing() {
         <LegalDisclaimer />
       </main>
       <Footer />
-      <LimitDialog
-        state={limitDialog}
-        onOpenChange={(open) => {
-          if (!open) setLimitDialog(null);
-        }}
-      />
     </div>
-  );
-}
-
-async function getStartDiagnosisLimitKind(
-  error: unknown,
-  payload: StartDiagnosisPayload | null,
-): Promise<LimitDialogKind | null> {
-  const payloadCode = payload?.error ?? payload?.code ?? payload?.message;
-  const direct = matchLimitKind(payloadCode);
-  if (direct) return direct;
-
-  const errorMessage = error instanceof Error ? error.message : null;
-  const fromMessage = matchLimitKind(errorMessage);
-  if (fromMessage) return fromMessage;
-
-  const context = (error as FunctionErrorWithContext | null)?.context;
-  const status = context?.status;
-  if (status === 409) return "report_limit_reached";
-  if (status === 503) return "daily_budget_reached";
-
-  if (context?.json) {
-    try {
-      const json = (await context.json()) as StartDiagnosisPayload | null;
-      const fromJson = matchLimitKind(json?.error ?? json?.code ?? json?.message);
-      if (fromJson) return fromJson;
-    } catch {
-      /* response body may already be consumed */
-    }
-  }
-
-  if (context?.text) {
-    try {
-      return matchLimitKind(await context.text());
-    } catch {
-      return null;
-    }
-  }
-
-  return null;
-}
-
-function matchLimitKind(value: unknown): LimitDialogKind | null {
-  if (typeof value !== "string") return null;
-  const normalized = value.toLowerCase();
-  if (normalized.includes("report_limit_reached")) return "report_limit_reached";
-  if (normalized.includes("daily_budget_reached")) return "daily_budget_reached";
-  return null;
-}
-
-function LimitDialog({
-  state,
-  onOpenChange,
-}: {
-  state: LimitDialogState;
-  onOpenChange: (open: boolean) => void;
-}) {
-  const { t } = useTranslation();
-  const isReportLimit = state?.kind === "report_limit_reached";
-  const Icon = isReportLimit ? FileText : Clock;
-
-  return (
-    <Dialog open={Boolean(state)} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md overflow-hidden border-brand/20 bg-card p-0 sm:rounded-2xl">
-        <div className="h-1.5 w-full bg-brand" />
-        <div className="p-6 md:p-7">
-          <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-brand/20 bg-brand/10 text-brand">
-            <Icon className="h-5 w-5" />
-          </div>
-          <DialogHeader>
-            <DialogTitle className="display text-2xl text-foreground">
-              {state ? t(`limitDialog.${state.kind}.title`) : null}
-            </DialogTitle>
-            <DialogDescription className="pt-2 text-sm leading-relaxed text-muted-foreground">
-              {state
-                ? t(`limitDialog.${state.kind}.body`, { email: state.email, domain: state.domain })
-                : null}
-            </DialogDescription>
-          </DialogHeader>
-          <div className="mt-5 rounded-2xl border border-border bg-muted/40 p-4 text-sm leading-relaxed text-muted-foreground">
-            {state ? t(`limitDialog.${state.kind}.hint`) : null}
-          </div>
-          <DialogFooter className="mt-6 sm:justify-start sm:space-x-0">
-            <DialogClose asChild>
-              <Button className="w-full rounded-xl bg-cta px-5 py-3 text-sm font-semibold text-cta-foreground transition hover:bg-blue-hover">
-                {t("limitDialog.close")}
-              </Button>
-            </DialogClose>
-          </DialogFooter>
-        </div>
-      </DialogContent>
-    </Dialog>
   );
 }
 
@@ -669,122 +446,12 @@ const SEV_STYLES: Record<
   },
 };
 
-export type Lead = { name: string; phone: string; email: string; company: string };
-
-/* ---------------- LEAD FORM ---------------- */
-function LeadForm({
-  lead,
-  setLead,
-  onSubmit,
-  loading,
-  errorMsg,
-  compact,
-}: {
-  lead: Lead;
-  setLead: (v: Lead) => void;
-  onSubmit: () => void;
-  loading: boolean;
-  errorMsg: string | null;
-  compact?: boolean;
-}) {
-  const { t } = useTranslation();
-  const field =
-    "w-full rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20";
-  const set = (k: keyof Lead) => (e: React.ChangeEvent<HTMLInputElement>) =>
-    setLead({ ...lead, [k]: e.target.value });
-
-  const fields: { k: keyof Lead; label: string; ph: string; type: string; auto: string }[] = [
-    { k: "name", label: "nameLabel", ph: "namePlaceholder", type: "text", auto: "name" },
-    {
-      k: "company",
-      label: "companyLabel",
-      ph: "companyPlaceholder",
-      type: "text",
-      auto: "organization",
-    },
-    { k: "email", label: "emailLabel", ph: "emailPlaceholder", type: "email", auto: "email" },
-    { k: "phone", label: "phoneLabel", ph: "phonePlaceholder", type: "tel", auto: "tel" },
-  ];
-
-  return (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault();
-        onSubmit();
-      }}
-      noValidate
-      className="space-y-4"
-    >
-      <div>
-        <h3 className="text-base font-semibold tracking-tight">{t("paywall.formTitle")}</h3>
-        <p className="mt-1 text-xs text-muted-foreground">{t("paywall.formHint")}</p>
-      </div>
-      <div className={compact ? "grid grid-cols-1 gap-3" : "grid grid-cols-1 gap-3 sm:grid-cols-2"}>
-        {fields.map((f) => (
-          <div key={f.k}>
-            <label
-              htmlFor={`lead-${compact ? "b" : "a"}-${f.k}`}
-              className="block text-[11px] font-semibold uppercase tracking-wider text-muted-foreground"
-            >
-              {t(`paywall.${f.label}`)} <span className="text-cta">*</span>
-            </label>
-            <input
-              id={`lead-${compact ? "b" : "a"}-${f.k}`}
-              type={f.type}
-              required
-              autoComplete={f.auto}
-              maxLength={120}
-              value={lead[f.k]}
-              onChange={set(f.k)}
-              placeholder={t(`paywall.${f.ph}`) as string}
-              className={`mt-1.5 ${field}`}
-            />
-          </div>
-        ))}
-      </div>
-      <button
-        type="submit"
-        disabled={loading}
-        aria-busy={loading}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cta px-6 py-3.5 text-sm font-semibold text-cta-foreground transition hover:bg-blue-hover disabled:cursor-not-allowed disabled:opacity-70"
-      >
-        {loading ? (
-          <>
-            <span className="h-4 w-4 animate-spin rounded-full border-2 border-cta-foreground/40 border-t-cta-foreground" />
-            {t("paywall.buttonLoading")}
-          </>
-        ) : (
-          <>
-            {t("paywall.button")} <ArrowRight className="h-4 w-4" />
-          </>
-        )}
-      </button>
-      {errorMsg && (
-        <p role="alert" className="text-sm text-destructive">
-          {errorMsg}
-        </p>
-      )}
-      <p className="text-xs text-muted-foreground">{t("paywall.secure")}</p>
-    </form>
-  );
-}
-
 function PreviewSection({
   domain,
   cardKeys,
-  lead,
-  setLead,
-  onStart,
-  loading,
-  errorMsg,
 }: {
   domain: string;
   cardKeys: readonly (typeof CARD_KEYS)[number][];
-  lead: Lead;
-  setLead: (v: Lead) => void;
-  onStart: () => void;
-  loading: boolean;
-  errorMsg: string | null;
 }) {
   const { t } = useTranslation();
 
@@ -953,13 +620,7 @@ function PreviewSection({
           {t("preview.closing")}
         </p>
         <div className="mx-auto mt-8 max-w-2xl rounded-2xl border border-border bg-card p-6">
-          <LeadForm
-            lead={lead}
-            setLead={setLead}
-            onSubmit={onStart}
-            loading={loading}
-            errorMsg={errorMsg}
-          />
+          <SignupForm id="lead-a" domain={domain} />
         </div>
       </div>
     </section>
@@ -967,19 +628,7 @@ function PreviewSection({
 }
 
 /* ---------------- PAYWALL ---------------- */
-function Paywall({
-  lead,
-  setLead,
-  onCheckout,
-  loading,
-  errorMsg,
-}: {
-  lead: Lead;
-  setLead: (v: Lead) => void;
-  onCheckout: () => void;
-  loading: boolean;
-  errorMsg: string | null;
-}) {
+function Paywall({ domain }: { domain: string }) {
   const { t } = useTranslation();
   const bullets = t("paywall.bullets", { returnObjects: true }) as string[];
   return (
@@ -1006,19 +655,8 @@ function Paywall({
               </ul>
             </div>
             <div className="border-t border-border bg-soft p-8 md:border-l md:border-t-0 md:p-10">
-              <div className="flex items-baseline gap-2">
-                <span className="display text-6xl text-brand">0 €</span>
-                <span className="text-sm text-muted-foreground">/ {t("hero.reassure.once")}</span>
-              </div>
               <div className="mt-6 space-y-3">
-                <LeadForm
-                  lead={lead}
-                  setLead={setLead}
-                  onSubmit={onCheckout}
-                  loading={loading}
-                  errorMsg={errorMsg}
-                  compact
-                />
+                <SignupForm id="lead-b" domain={domain} />
                 <SampleReportButton className="w-full" />
               </div>
             </div>

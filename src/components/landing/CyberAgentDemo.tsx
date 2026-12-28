@@ -7,14 +7,11 @@ import { ShieldCheck, ArrowRight, Lock, Sparkles } from "lucide-react";
  *
  * Versión demostrativa (sin backend): responde a preguntas propuestas sobre
  * cómo se usa el servicio y qué hace por el usuario. A la TERCERA interacción
- * bloquea el chat y empuja al CTA (flujo de HEART: tarjeta sin cargo + 24 h).
+ * bloquea el chat y empuja al CTA (primer informe gratis, en esta misma página).
  *
  * El operativo real (orquestación de Artex hospedado + alta en el router de
  * yesif) se enchufa después; aquí sólo vive la demo de conversión.
  */
-
-const CTA_URL =
-  "https://heart.yesai.pro/?utm_source=security&utm_medium=landing&utm_campaign=ciberseguridad&pkg=ciber#waitlist";
 
 const MAX_TURNS = 3;
 
@@ -59,8 +56,8 @@ const QAS: QA[] = [
     id: "price",
     q: { es: "¿Cuánto cuesta?", en: "How much is it?" },
     a: {
-      es: "Las primeras 24 h son gratis. Metes tarjeta sin que te cobremos nada y, a partir de ahí, solo 10 €/hora por el trabajo real del agente. Sin cuotas ni permanencia.",
-      en: "The first 24 h are free. You add a card with no charge and, from then on, just €10/hour for the agent's real work. No subscriptions, no lock-in.",
+      es: "Guardas tu tarjeta sin que te cobremos nada, y tu primer informe con sus entregables es gratis. Después los usas con tu propia IA o nos pides que lo resolvamos, a 10 €/hora. Los siguientes análisis también son a 10 €/hora. Sin cuotas ni permanencia.",
+      en: "You save your card with no charge, and your first report with its deliverables is free. Then you use them with your own AI or ask us to fix it, at €10/hour. Further analyses are also €10/hour. No subscriptions, no lock-in.",
     },
   },
 ];
@@ -158,9 +155,7 @@ export function CyberAgentDemo() {
                   {L.ctaBody}
                 </p>
                 <a
-                  href={CTA_URL}
-                  target="_blank"
-                  rel="noopener"
+                  href="#pricing"
                   className="mt-3 inline-flex items-center justify-center gap-2 bg-cta px-5 py-3 text-base font-medium text-cta-foreground transition hover:bg-blue-hover"
                 >
                   {L.ctaButton} <ArrowRight className="h-4 w-4" />
@@ -204,9 +199,9 @@ const COPY: Record<Lang, Record<string, string>> = {
     pick: "Elige una pregunta:",
     ctaTitle: "¿Listo para que lo haga de verdad en lo tuyo?",
     ctaBody:
-      "Las primeras 24 h son gratis. Metes tarjeta sin que te cobremos nada y el agente empieza a trabajar.",
-    ctaButton: "Empieza gratis 24 h",
-    ctaFine: "Sin pagar hoy. Sin permanencia.",
+      "Tu primer informe es gratis. Después, lo resuelves con tu IA o te lo resolvemos a 10 €/h.",
+    ctaButton: "Pedir mi informe gratis",
+    ctaFine: "Tarjeta sin cargo hoy.",
   },
   en: {
     kicker: "Try it now",
@@ -216,8 +211,8 @@ const COPY: Record<Lang, Record<string, string>> = {
     status: "demo · online",
     pick: "Pick a question:",
     ctaTitle: "Ready for it to do this for real on your systems?",
-    ctaBody: "The first 24 h are free. Add a card with no charge and the agent gets to work.",
-    ctaButton: "Start free 24 h",
-    ctaFine: "No payment today. No lock-in.",
+    ctaBody: "Your first report is free. Then you fix it with your AI or we fix it at €10/h.",
+    ctaButton: "Get my free report",
+    ctaFine: "Card, no charge today.",
   },
 };
