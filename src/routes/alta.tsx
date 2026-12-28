@@ -1,22 +1,17 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ArrowRight, Check, Loader2 } from "lucide-react";
 import { ExitLogo } from "@/components/ExitLogo";
-import {
-  cancelSignup,
-  readSignup,
-  savedLead,
-  startSignup,
-  type SignupInput,
-  type SignupState,
-} from "@/lib/signup";
+import { SignupForm } from "@/components/SignupForm";
+import { normalizeDomain, validateDomain } from "@/lib/domain";
+import { cancelSignup, readSignup, startFreeReport, type SignupState } from "@/lib/signup";
 
-// Without parameters: the 10 €/h offer and its form. With ?c=&t= (back from Stripe or from an email): the state of that sign-up.
+// Without parameters: the offer and its form. With ?c=&t= (back from Stripe or from an email): the state of that sign-up.
 export const Route = createFileRoute("/alta")({
   head: () => ({
     meta: [
-      { title: "10 €/h — yesAI Security" },
+      { title: "Tu primer informe, gratis — yesAI Security" },
       { name: "robots", content: "noindex" },
       { name: "referrer", content: "no-referrer" },
     ],
@@ -51,61 +46,9 @@ function AltaPage() {
   );
 }
 
-type FieldKey = "nombre" | "empresa" | "email" | "telefono" | "nif";
-const FIELDS: { k: FieldKey; type: string; auto: string }[] = [
-  { k: "nombre", type: "text", auto: "name" },
-  { k: "empresa", type: "text", auto: "organization" },
-  { k: "nif", type: "text", auto: "off" },
-  { k: "email", type: "email", auto: "email" },
-  { k: "telefono", type: "tel", auto: "tel" },
-];
-
 function Offer() {
-  const { t, i18n } = useTranslation();
-  const lang = i18n.language?.startsWith("en") ? "en" : "es";
-  const [form, setForm] = useState<SignupInput>(() => {
-    const l = savedLead();
-    return {
-      nombre: l.name ?? "",
-      empresa: l.company ?? "",
-      email: l.email ?? "",
-      telefono: l.phone ?? "",
-      nif: "",
-      acepto: false,
-      lang,
-      hp: "",
-    };
-  });
-  const [errors, setErrors] = useState<Record<string, string>>({});
-  const [message, setMessage] = useState<string | null>(null);
-  const [saved, setSaved] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const { t } = useTranslation();
   const bullets = t("alta.bullets", { returnObjects: true }) as string[];
-
-  const submit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (loading) return;
-    setLoading(true);
-    setErrors({});
-    setMessage(null);
-    try {
-      const r = await startSignup({ ...form, lang });
-      if (r.ok && r.url) {
-        window.location.assign(r.url);
-        return; // keeps the button busy until Stripe opens
-      }
-      if (r.ok) setSaved(true);
-      else {
-        setErrors(r.fields ?? {});
-        setMessage(r.error ?? t("alta.error"));
-      }
-    } catch {
-      setMessage(t("alta.error"));
-    }
-    setLoading(false);
-  };
-
-  if (saved) return <Notice title={t("alta.savedTitle")} body={t("alta.savedBody")} />;
   return (
     <div className="overflow-hidden rounded-3xl border border-border bg-card">
       <div className="grid grid-cols-1 md:grid-cols-2">
@@ -121,88 +64,9 @@ function Offer() {
             ))}
           </ul>
         </div>
-        <form
-          onSubmit={submit}
-          noValidate
-          className="space-y-4 border-t border-border bg-soft p-6 md:border-l md:border-t-0 md:p-10"
-        >
-          <p className="flex items-baseline gap-2">
-            <span className="display text-5xl text-brand">10 €</span>
-            <span className="text-sm text-muted-foreground">{t("alta.unit")}</span>
-          </p>
-          {FIELDS.map(({ k, type, auto }) => (
-            <div key={k}>
-              <label htmlFor={`alta-${k}`} className="block text-sm font-medium">
-                {t(`alta.fields.${k}`)}
-              </label>
-              <input
-                id={`alta-${k}`}
-                type={type}
-                autoComplete={auto}
-                required
-                maxLength={k === "nif" ? 40 : 120}
-                value={form[k]}
-                onChange={(e) => setForm({ ...form, [k]: e.target.value })}
-                aria-invalid={Boolean(errors[k])}
-                aria-describedby={errors[k] ? `alta-${k}-error` : undefined}
-                className="mt-1.5 w-full rounded-xl border border-border bg-background px-4 py-3 text-base outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
-              />
-              {errors[k] && (
-                <p id={`alta-${k}-error`} className="mt-1 text-sm text-destructive">
-                  {errors[k]}
-                </p>
-              )}
-            </div>
-          ))}
-          <input
-            type="text"
-            name="hp"
-            tabIndex={-1}
-            autoComplete="off"
-            aria-hidden="true"
-            value={form.hp}
-            onChange={(e) => setForm({ ...form, hp: e.target.value })}
-            className="hidden"
-          />
-          <label className="flex items-start gap-3 text-sm leading-relaxed">
-            <input
-              type="checkbox"
-              checked={form.acepto}
-              onChange={(e) => setForm({ ...form, acepto: e.target.checked })}
-              aria-invalid={Boolean(errors.acepto)}
-              className="mt-1 h-4 w-4 shrink-0 accent-[color:var(--brand)]"
-            />
-            <span>{t("alta.terms")}</span>
-          </label>
-          {errors.acepto && <p className="text-sm text-destructive">{errors.acepto}</p>}
-          <button type="submit" disabled={loading} aria-busy={loading} className={button}>
-            {loading ? (
-              <>
-                <Loader2 className="h-4 w-4 animate-spin" /> {t("alta.loading")}
-              </>
-            ) : (
-              <>
-                {t("alta.submit")} <ArrowRight className="h-4 w-4" />
-              </>
-            )}
-          </button>
-          {message && (
-            <p role="alert" className="text-sm text-destructive">
-              {message}
-            </p>
-          )}
-          <p className="text-xs text-muted-foreground">
-            {t("alta.stripe")}{" "}
-            <a
-              href={`https://rea.yesai.pro/${lang === "en" ? "privacy" : "privacidad"}.html`}
-              target="_blank"
-              rel="noopener"
-              className="underline"
-            >
-              {t("legal.privacy")}
-            </a>
-          </p>
-        </form>
+        <div className="border-t border-border bg-soft p-6 md:border-l md:border-t-0 md:p-10">
+          <SignupForm id="alta" />
+        </div>
       </div>
     </div>
   );
@@ -223,6 +87,54 @@ function Notice({
       <p className="mt-4 text-muted-foreground">{body}</p>
       {children && <div className="mt-8 space-y-4">{children}</div>}
     </div>
+  );
+}
+
+function FreeReport({ c, t: token, domain }: { c: string; t: string; domain: string }) {
+  const { t, i18n } = useTranslation();
+  const lang = i18n.language?.startsWith("en") ? "en" : "es";
+  const navigate = useNavigate();
+  const [raw, setRaw] = useState(domain);
+  const [message, setMessage] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const start = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (busy) return;
+    const n = normalizeDomain(raw);
+    const bad = validateDomain(n);
+    if (bad) return setMessage(t(`domainInput.errors.${bad}`));
+    setBusy(true);
+    setMessage(null);
+    const r = await startFreeReport({ c, t: token, domain: n, lang }).catch(() => ({
+      error: "error" as const,
+    }));
+    if ("id" in r)
+      return navigate({ to: "/verify/$id", params: { id: r.id }, search: { lang } as never });
+    setMessage(t(`alta.start.${r.error}`));
+    setBusy(false);
+  };
+  return (
+    <form onSubmit={start} noValidate className="space-y-3 text-left">
+      <label htmlFor="report-domain" className="block text-sm font-medium">
+        {t("alta.fields.dominio")}
+      </label>
+      <input
+        id="report-domain"
+        value={raw}
+        onChange={(e) => setRaw(e.target.value)}
+        autoComplete="off"
+        className="w-full rounded-xl border border-border bg-background px-4 py-3 text-base outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
+      />
+      <button type="submit" disabled={busy} aria-busy={busy} className={button}>
+        {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : null} {t("alta.start.button")}
+        {busy ? null : <ArrowRight className="h-4 w-4" />}
+      </button>
+      {message && (
+        <p role="alert" className="text-sm text-destructive">
+          {message}
+        </p>
+      )}
+    </form>
   );
 }
 
@@ -291,8 +203,9 @@ function Status({ c, t: token, s }: { c: string; t: string; s: string | null }) 
   };
   return (
     <Notice title={t("alta.doneTitle")} body={t("alta.doneBody", { date })}>
-      <a href={PANEL_URL} className={button}>
-        {t("alta.panel")} <ArrowRight className="h-4 w-4" />
+      <FreeReport c={c} t={token} domain={state.dominio ?? ""} />
+      <a href={PANEL_URL} className="block py-2 text-sm font-semibold underline">
+        {t("alta.panel")}
       </a>
       {asking ? (
         <div className="rounded-2xl border border-border p-4 text-sm">

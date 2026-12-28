@@ -56,8 +56,8 @@ const QAS: QA[] = [
     id: "price",
     q: { es: "¿Cuánto cuesta?", en: "How much is it?" },
     a: {
-      es: "Tu primer informe y sus entregables son gratis, sin tarjeta. Después los usas con tu propia IA o nos pides que lo resolvamos, a 10 €/hora. Los siguientes análisis también son a 10 €/hora. Sin cuotas ni permanencia.",
-      en: "Your first report and its deliverables are free, with no card. Then you use them with your own AI or ask us to fix it, at €10/hour. Further analyses are also €10/hour. No subscriptions, no lock-in.",
+      es: "Guardas tu tarjeta sin que te cobremos nada, y tu primer informe con sus entregables es gratis. Después los usas con tu propia IA o nos pides que lo resolvamos, a 10 €/hora. Los siguientes análisis también son a 10 €/hora. Sin cuotas ni permanencia.",
+      en: "You save your card with no charge, and your first report with its deliverables is free. Then you use them with your own AI or ask us to fix it, at €10/hour. Further analyses are also €10/hour. No subscriptions, no lock-in.",
     },
   },
 ];
@@ -201,7 +201,7 @@ const COPY: Record<Lang, Record<string, string>> = {
     ctaBody:
       "Tu primer informe es gratis. Después, lo resuelves con tu IA o te lo resolvemos a 10 €/h.",
     ctaButton: "Pedir mi informe gratis",
-    ctaFine: "Sin tarjeta.",
+    ctaFine: "Tarjeta sin cargo hoy.",
   },
   en: {
     kicker: "Try it now",
@@ -213,6 +213,6 @@ const COPY: Record<Lang, Record<string, string>> = {
     ctaTitle: "Ready for it to do this for real on your systems?",
     ctaBody: "Your first report is free. Then you fix it with your AI or we fix it at €10/h.",
     ctaButton: "Get my free report",
-    ctaFine: "No card.",
+    ctaFine: "Card, no charge today.",
   },
 };

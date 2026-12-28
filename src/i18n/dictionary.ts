@@ -37,7 +37,7 @@ export const resources = {
       },
       how: {
         title: "Cómo funciona",
-        s1: "Escribe tu dominio y comprueba que es tuyo",
+        s1: "Te das de alta con tu tarjeta (hoy 0 €) y compruebas que el dominio es tuyo",
         s2: "Recibes gratis tu primer informe, con sus entregables",
         s3: "Lo resuelves con tu IA o nos lo pides a 10 €/h",
         s4: "Pides más análisis desde tu panel, también a 10 €/h",
@@ -118,7 +118,7 @@ export const resources = {
         badge: "Gratis",
         title: "Tu primer informe, gratis",
         value:
-          "Tu primer informe y sus entregables son gratis y sin tarjeta. Después, los usas con tu IA o nos pides que lo resolvamos a 10 €/h. Los siguientes análisis también son a 10 €/h.",
+          "Das tus datos y tu tarjeta, sin ningún cargo hoy, y tu primer informe con sus entregables es gratis. Después, los usas con tu IA o nos pides que lo resolvamos a 10 €/h. Los siguientes análisis también son a 10 €/h.",
         includes: "Incluye",
         bullets: [
           "Análisis externo de tu web y tu dominio",
@@ -128,32 +128,8 @@ export const resources = {
           "Instrucciones listas para copiar en tu IA",
           "Informe en PDF",
         ],
-        emailLabel: "Tu email para recibir el informe",
-        emailPlaceholder: "tu@empresa.com",
-        formTitle: "Completa tus datos para recibir el informe",
-        formHint: "Todos los campos son obligatorios.",
-        nameLabel: "Nombre y apellidos",
-        namePlaceholder: "Ana García",
-        phoneLabel: "Teléfono",
-        phonePlaceholder: "+34 600 000 000",
-        companyLabel: "Nombre de la empresa",
-        companyPlaceholder: "Mi Empresa S.L.",
-        nameRequired: "Introduce tu nombre y apellidos.",
-        phoneRequired: "Introduce tu teléfono.",
-        phoneInvalid: "Introduce un teléfono válido.",
-        companyRequired: "Introduce el nombre de tu empresa.",
-        button: "Pedir mi informe gratis",
-        buttonLoading: "Procesando…",
-        error: "No hemos podido iniciar tu alta. Inténtalo de nuevo en unos segundos.",
-        emailRequired: "Introduce tu email para continuar.",
-        emailInvalid: "Introduce un email válido.",
-        domainRequired: "Introduce tu dominio arriba para continuar.",
-
-        secure: "Sin tarjeta. Un informe gratis por email.",
       },
       alta: {
-        cta: "Darme de alta a 10 €/h",
-        more: "¿Ya tienes tu informe o necesitas más análisis?",
         nextKicker: "Siguiente paso",
         nextTitle: "¿Quién lo resuelve?",
         ownTitle: "Tú, con tu IA",
@@ -165,17 +141,17 @@ export const resources = {
         usPrice: "10 € por hora de uso",
         usBody:
           "Lo resolvemos por ti y pides más análisis cuando los necesites, desde tu panel. Hoy no se cobra nada.",
-        title: "Te lo resolvemos nosotros.",
-        body: "Tu primer informe ya es gratis. A partir de ahí, pagas solo por las horas que uses.",
+        title: "Tu primer informe, gratis",
+        body: "Guardas tu tarjeta para empezar y hoy no se cobra nada. Después, pagas solo por las horas que uses, a 10 €/h.",
         bullets: [
-          "Resolvemos lo que ha salido en tu informe",
-          "Pides más análisis de los dominios que compruebes que son tuyos",
-          "Tienes un panel con tus análisis, resultados, horas y facturas",
+          "Tu primer informe y sus entregables, gratis",
+          "Los usas con tu IA o nos pides que lo resolvamos",
+          "Más análisis cuando quieras, desde tu panel",
           "Se cobra cada 7 días, solo si ha habido horas",
           "Cancelas cuando quieras",
         ],
-        unit: "por hora de uso",
         fields: {
+          dominio: "Tu dominio",
           nombre: "Nombre y apellidos",
           empresa: "Empresa",
           nif: "NIF o CIF",
@@ -198,10 +174,10 @@ export const resources = {
         retry: "Volver a intentarlo",
         pendingTitle: "Falta tu tarjeta",
         pendingBody:
-          "Tus datos están guardados. Añade la tarjeta en Stripe para tener tu panel. Hoy no se cobra nada.",
-        doneTitle: "Todo listo",
+          "Tus datos están guardados. Añade la tarjeta en Stripe para empezar tu informe gratis. Hoy no se cobra nada.",
+        doneTitle: "Tu tarjeta está guardada",
         doneBody:
-          "Te enviamos tu acceso al panel por email. Primer cobro: {{date}}, solo si has usado horas.",
+          "No se ha cobrado nada. Ya puedes empezar tu informe gratis. Te enviamos el acceso a tu panel por email. Si usas horas, el primer cobro será el {{date}}.",
         panel: "Entrar en mi panel",
         cancel: "Cancelar mi alta",
         cancelAsk:
@@ -212,18 +188,16 @@ export const resources = {
         cancelledTitle: "Alta cancelada",
         cancelledBody:
           "No habrá más horas. Si quedaban horas usadas sin cobrar, se cobran una última vez.",
-      },
-      limitDialog: {
-        close: "Entendido",
-        report_limit_reached: {
-          title: "Ya generaste tu informe gratuito",
-          body: "Ya existe un diagnóstico gratuito asociado a {{email}} para {{domain}}.",
-          hint: "Hemos limitado el servicio a un informe gratuito por email. Para más análisis, date de alta: son 10 € por hora de uso y hoy no se cobra nada.",
-        },
-        daily_budget_reached: {
-          title: "Hoy hemos alcanzado el límite de diagnósticos",
-          body: "Tu solicitud para {{domain}} no se ha perdido, pero ahora mismo no podemos iniciar nuevos análisis.",
-          hint: "Vuelve a intentarlo mañana. Este límite nos ayuda a mantener el diagnóstico gratuito y estable para todos.",
+        today: "hoy · primer informe gratis",
+        usCta: "Pedirlo en mi panel",
+        start: {
+          button: "Empezar mi informe gratis",
+          card_required: "Falta guardar tu tarjeta. Recarga esta página y añádela para empezar.",
+          report_limit_reached:
+            "Ya usaste tu informe gratis. Pide más análisis desde tu panel, a 10 €/h.",
+          daily_budget_reached:
+            "Hoy no podemos iniciar más informes. Tu alta está guardada: vuelve mañana a esta página.",
+          error: "No hemos podido empezar tu informe. Inténtalo de nuevo en un momento.",
         },
       },
       sample: {
@@ -303,7 +277,7 @@ export const resources = {
           },
           {
             q: "¿De verdad es gratis?",
-            a: "Tu primer informe y sus entregables son gratis, sin tarjeta. A partir de ahí puedes resolverlo con tu propia IA o pedírnoslo a 10 €/h. Los siguientes análisis también son a 10 €/h.",
+            a: "Sí. Guardas tu tarjeta para empezar, pero tu primer informe y sus entregables no se cobran. A partir de ahí puedes resolverlo con tu propia IA o pedírnoslo a 10 €/h. Los siguientes análisis también son a 10 €/h.",
           },
           {
             q: "¿Qué me llevo de cada auditoría?",
@@ -323,7 +297,7 @@ export const resources = {
           },
           {
             q: "¿Puedo pedir más análisis?",
-            a: "Sí, a 10 € por hora de uso. Te das de alta y los pides desde tu panel. Cada auditoría queda con su trazabilidad y puedes lanzar nuevas sobre las herramientas que elijas.",
+            a: "Sí, a 10 € por hora de uso, desde tu panel. Cada auditoría queda con su trazabilidad y puedes lanzar nuevas sobre las herramientas que elijas.",
           },
         ],
       },
@@ -553,7 +527,7 @@ export const resources = {
       },
       how: {
         title: "How it works",
-        s1: "Enter your domain and prove it is yours",
+        s1: "Sign up with your card (€0 today) and prove the domain is yours",
         s2: "You get your first report free, with its deliverables",
         s3: "You fix it with your AI or ask us to do it at €10/h",
         s4: "You ask for more analyses from your panel, also at €10/h",
@@ -634,7 +608,7 @@ export const resources = {
         badge: "Free",
         title: "Your first report, free",
         value:
-          "Your first report and its deliverables are free, with no card. After that, use them with your own AI or ask us to fix it at €10/h. Further analyses are also €10/h.",
+          "You give your details and card, with no charge today, and your first report with its deliverables is free. After that, use them with your own AI or ask us to fix it at €10/h. Further analyses are also €10/h.",
         includes: "Included",
         bullets: [
           "External analysis of your website and domain",
@@ -644,32 +618,8 @@ export const resources = {
           "Instructions ready to paste into your AI",
           "PDF report",
         ],
-        emailLabel: "Your email to receive the report",
-        emailPlaceholder: "you@company.com",
-        formTitle: "Complete your details to receive the report",
-        formHint: "All fields are required.",
-        nameLabel: "Full name",
-        namePlaceholder: "Jane Smith",
-        phoneLabel: "Phone",
-        phonePlaceholder: "+1 555 000 0000",
-        companyLabel: "Company name",
-        companyPlaceholder: "My Company Ltd.",
-        nameRequired: "Enter your full name.",
-        phoneRequired: "Enter your phone number.",
-        phoneInvalid: "Please enter a valid phone number.",
-        companyRequired: "Enter your company name.",
-        button: "Get my free report",
-        buttonLoading: "Processing…",
-        error: "We couldn't start your sign-up. Please try again in a few seconds.",
-        emailRequired: "Enter your email to continue.",
-        emailInvalid: "Please enter a valid email.",
-        domainRequired: "Enter your domain above to continue.",
-
-        secure: "No card. One free report per email.",
       },
       alta: {
-        cta: "Sign up at €10/h",
-        more: "Already have your report, or need more analyses?",
         nextKicker: "Next step",
         nextTitle: "Who fixes it?",
         ownTitle: "You, with your AI",
@@ -681,17 +631,17 @@ export const resources = {
         usPrice: "€10 per hour of use",
         usBody:
           "We fix it for you and you ask for more analyses when you need them, from your panel. Nothing is charged today.",
-        title: "We fix it for you.",
-        body: "Your first report is already free. From there, you only pay for the hours you use.",
+        title: "Your first report, free",
+        body: "You save your card to start and nothing is charged today. After that, you only pay for the hours you use, at €10/h.",
         bullets: [
-          "We fix what came up in your report",
-          "You ask for more analyses of the domains you prove are yours",
-          "You have a panel with your analyses, results, hours and invoices",
+          "Your first report and its deliverables, free",
+          "Use them with your AI or ask us to fix it",
+          "More analyses whenever you want, from your panel",
           "Charged every 7 days, only if there were hours",
           "Cancel whenever you want",
         ],
-        unit: "per hour of use",
         fields: {
+          dominio: "Your domain",
           nombre: "Full name",
           empresa: "Company",
           nif: "Tax ID",
@@ -714,10 +664,10 @@ export const resources = {
         retry: "Try again",
         pendingTitle: "Your card is missing",
         pendingBody:
-          "Your details are saved. Add your card in Stripe to get your panel. Nothing is charged today.",
-        doneTitle: "You are all set",
+          "Your details are saved. Add your card in Stripe to start your free report. Nothing is charged today.",
+        doneTitle: "Your card is saved",
         doneBody:
-          "We send your panel access by email. First charge: {{date}}, only if you used hours.",
+          "Nothing was charged. You can start your free report now. We send your panel access by email. If you use hours, the first charge will be on {{date}}.",
         panel: "Open my panel",
         cancel: "Cancel my sign-up",
         cancelAsk:
@@ -728,18 +678,16 @@ export const resources = {
         cancelledTitle: "Sign-up cancelled",
         cancelledBody:
           "There will be no more hours. If there were used hours not yet charged, they are charged one last time.",
-      },
-      limitDialog: {
-        close: "Got it",
-        report_limit_reached: {
-          title: "You already generated your free report",
-          body: "There is already a free diagnosis associated with {{email}} for {{domain}}.",
-          hint: "We limit the service to one free report per email. For more analyses, sign up: it is €10 per hour of use and nothing is charged today.",
-        },
-        daily_budget_reached: {
-          title: "Today's diagnosis limit has been reached",
-          body: "Your request for {{domain}} hasn't been lost, but we can't start new analyses right now.",
-          hint: "Please try again tomorrow. This limit helps us keep the free diagnosis stable and available for everyone.",
+        today: "today · first report free",
+        usCta: "Ask in my panel",
+        start: {
+          button: "Start my free report",
+          card_required: "Your card is not saved yet. Reload this page and add it to start.",
+          report_limit_reached:
+            "You already used your free report. Ask for more analyses from your panel, at €10/h.",
+          daily_budget_reached:
+            "We cannot start more reports today. Your sign-up is saved: come back to this page tomorrow.",
+          error: "We could not start your report. Try again in a moment.",
         },
       },
       sample: {
@@ -819,7 +767,7 @@ export const resources = {
           },
           {
             q: "Is it really free?",
-            a: "Your first report and its deliverables are free, with no card. From there you can fix it with your own AI or ask us to do it at €10/h. Further analyses are also €10/h.",
+            a: "Yes. You save your card to start, but your first report and its deliverables are not charged. From there you can fix it with your own AI or ask us to do it at €10/h. Further analyses are also €10/h.",
           },
           {
             q: "What do I get from each audit?",
@@ -839,7 +787,7 @@ export const resources = {
           },
           {
             q: "Can I request more analyses?",
-            a: "Yes, at €10 per hour of use. You sign up and ask for them from your panel. Every audit keeps its history.",
+            a: "Yes, at €10 per hour of use, from your panel. Every audit keeps its history.",
           },
         ],
       },

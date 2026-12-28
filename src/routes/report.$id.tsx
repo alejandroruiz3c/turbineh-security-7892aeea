@@ -472,12 +472,12 @@ function ReportView({ id, payload }: { id: string; payload: ReportPayload }) {
             )}
           </NextStep>
           <NextStep kind="us">
-            <Link
-              to="/alta"
+            <a
+              href="https://prod.yesai.pro"
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cta px-5 py-3 text-sm font-semibold text-cta-foreground transition hover:bg-blue-hover"
             >
-              {t("alta.cta")}
-            </Link>
+              {t("alta.usCta")}
+            </a>
           </NextStep>
         </div>
       </SectionOnDark>

@@ -1,6 +1,7 @@
-// Sign-up at 10 €/h. The service that saves it and opens Stripe lives in rea.yesai.pro; this website only shows it.
+import { supabase } from "@/integrations/supabase/client";
+
+// Sign-up: card first (0 € today), then the free report, then 10 €/h. The service that saves it and opens Stripe lives in rea.yesai.pro; this website only shows it.
 const API: string = import.meta.env.VITE_SIGNUP_API || "https://rea.yesai.pro/api/funnel";
-const LEAD_KEY = "yesai_lead";
 
 export interface SignupInput {
   nombre: string;
@@ -8,6 +9,7 @@ export interface SignupInput {
   email: string;
   telefono: string;
   nif: string;
+  dominio: string;
   acepto: boolean;
   lang: "es" | "en";
   hp: string;
@@ -21,6 +23,7 @@ export interface SignupResult {
 }
 export interface SignupState {
   empresa: string;
+  dominio?: string;
   card: boolean;
   cancelled: boolean;
   first_charge: string | null;
@@ -63,24 +66,24 @@ export async function cancelSignup(c: string, t: string): Promise<SignupState | 
   return status === 200 ? data : null;
 }
 
-// What the person already typed for the free report, so they do not type it twice. Only in this tab, never in the address.
-export interface SavedLead {
-  name: string;
-  company: string;
-  email: string;
-  phone: string;
-}
-export function saveLead(lead: SavedLead): void {
-  try {
-    sessionStorage.setItem(LEAD_KEY, JSON.stringify(lead));
-  } catch {
-    /* private mode */
-  }
-}
-export function savedLead(): Partial<SavedLead> {
-  try {
-    return JSON.parse(sessionStorage.getItem(LEAD_KEY) || "{}") as Partial<SavedLead>;
-  } catch {
-    return {};
-  }
+// The free report, once the card is saved. The server checks the card again.
+export type StartError =
+  | "card_required"
+  | "report_limit_reached"
+  | "daily_budget_reached"
+  | "error";
+export async function startFreeReport(input: {
+  c: string;
+  t: string;
+  domain: string;
+  lang: "es" | "en";
+}): Promise<{ id: string } | { error: StartError }> {
+  const { data, error } = await supabase.functions.invoke("start-free-diagnosis", { body: input });
+  const id = (data as { scanRequestId?: string } | null)?.scanRequestId;
+  if (id) return { id };
+  const status = (error as { context?: { status?: number } } | null)?.context?.status;
+  if (status === 402) return { error: "card_required" };
+  if (status === 409) return { error: "report_limit_reached" };
+  if (status === 503) return { error: "daily_budget_reached" };
+  return { error: "error" };
 }
