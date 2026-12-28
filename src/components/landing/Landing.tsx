@@ -268,6 +268,7 @@ export function Landing() {
         <RiskStats />
         <HowItWorks />
         <CyberAgentDemo />
+        <Deliverables />
         {normalized && (
           <PreviewSection
             domain={normalized}
@@ -528,6 +529,54 @@ function Hero({
 }
 
 /* ---------------- HOW ---------------- */
+function Deliverables() {
+  const { t } = useTranslation();
+  const items = [
+    { key: "own", icon: Sparkles, featured: false },
+    { key: "agent", icon: Shield, featured: true },
+    { key: "legal", icon: FileText, featured: false },
+  ] as const;
+  return (
+    <section className="border-t border-border/60 bg-background">
+      <div className="mx-auto max-w-6xl px-4 py-16 md:px-6 md:py-24">
+        <h2 className="display text-center text-4xl md:text-5xl">{t("deliverables.title")}</h2>
+        <p className="mx-auto mt-4 max-w-2xl text-center text-base text-muted-foreground">
+          {t("deliverables.subtitle")}
+        </p>
+        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
+          {items.map(({ key, icon: Icon, featured }) => (
+            <div
+              key={key}
+              className={`reveal relative flex flex-col rounded-2xl border p-7 transition ${
+                featured
+                  ? "border-brand bg-brand/5 shadow-lg shadow-brand/10 md:-translate-y-2"
+                  : "border-border bg-card"
+              }`}
+            >
+              {featured && (
+                <span className="absolute -top-3 left-7 inline-flex items-center rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white">
+                  {t("deliverables.recommended")}
+                </span>
+              )}
+              <div
+                className={`mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl ${
+                  featured ? "bg-brand text-white" : "bg-ice text-brand"
+                }`}
+              >
+                <Icon className="h-5 w-5" />
+              </div>
+              <h3 className="text-lg font-semibold leading-snug">{t(`deliverables.${key}.t`)}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {t(`deliverables.${key}.d`)}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function HowItWorks() {
   const { t } = useTranslation();
   const steps = [

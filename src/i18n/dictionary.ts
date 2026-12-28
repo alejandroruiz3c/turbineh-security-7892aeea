@@ -3,31 +3,31 @@ export const resources = {
   es: {
     translation: {
       meta: {
-        title: "Diagnóstico de Exposición Web — yesAI Security",
+        title: "Ciberseguridad gestionada con IA — yesAI Security",
         description:
-          "Descubre gratis qué expone tu web y cómo arreglarlo. La IA por fin permite democratizar la ciberseguridad para cualquier negocio online.",
+          "Un agente de IA audita con Artex las herramientas donde ya tienes credenciales, te lo explica sin tecnicismos y ejecuta el plan. Primera auditoría gratis en 24 h.",
       },
       nav: {
         how: "Cómo funciona",
-        what: "Qué revisamos",
-        pricing: "Diagnóstico gratis",
+        what: "Qué audita",
+        pricing: "Empieza gratis",
         faq: "FAQ",
-        cta: "Diagnóstico gratis",
+        cta: "Empieza gratis",
       },
       hero: {
-        title: "El riesgo es real: tu negocio, tus datos y tu dinero, expuestos hoy.",
+        title: "Audita con IA las herramientas donde ya tienes credenciales.",
         subtitle:
-          "Nuestros agentes de IA auditan lo tuyo, reducen tu riesgo y te aseguran contraprestaciones si un tercero falla. Empieza gratis: analiza tu dominio en minutos.",
+          "Un agente de ciberseguridad aplica Artex a tus sistemas —propios o de terceros de los que dependes—, te enseña el riesgo con KPIs claros y ejecuta el plan por ti. Regístrate y tu primera auditoría es gratis durante 24 h.",
         trust: "",
         reassure: {
-          minutes: "Análisis en minutos",
-          once: "100% gratis, sin trampas",
-          notech: "Sin conocimientos técnicos necesarios",
+          minutes: "Resultados en minutos",
+          once: "1ª auditoría gratis · 24 h",
+          notech: "Sin conocimientos técnicos",
         },
       },
       domainInput: {
         placeholder: "midominio.com",
-        button: "Analiza mi dominio gratis",
+        button: "Prueba gratis mi web",
         errors: {
           empty: "Introduce un dominio para continuar.",
           invalid: "Ese no parece un dominio válido. Ej: midominio.com",
@@ -37,10 +37,27 @@ export const resources = {
       },
       how: {
         title: "Cómo funciona",
-        s1: "Introduce tu dominio",
-        s2: "Recibe tu diagnóstico preliminar",
-        s3: "Descarga el análisis profundo y tu plan de acción",
-        s4: "Ejecútalo tú mismo siguiendo las instrucciones en tu IA favorita",
+        s1: "Regístrate y da de alta tu acceso (tarjeta sin cargo)",
+        s2: "Conecta la herramienta que quieres auditar",
+        s3: "El agente la audita con Artex y te lo explica claro",
+        s4: "Eliges el entregable: tu IA, nuestro agente o el informe legal",
+      },
+      deliverables: {
+        title: "Tres formas de resolverlo. Tú eliges.",
+        subtitle: "Cada auditoría termina en entregables claros, con trazabilidad en tu panel.",
+        recommended: "Recomendado",
+        own: {
+          t: "Lo resuelve tu IA",
+          d: "Te damos el plan con los pasos exactos y los prompts listos para que tu propia IA lo ejecute.",
+        },
+        agent: {
+          t: "Lo hace nuestro agente",
+          d: "Nuestro agente HEART lo resuelve por ti, de principio a fin. La opción sin esfuerzo.",
+        },
+        legal: {
+          t: "Informe legal para reportar",
+          d: "Documentación para avisar al responsable del sistema, válida como prueba si en el futuro hay una filtración de datos.",
+        },
       },
       preview: {
         headingFor: "Informe preliminar para",
@@ -98,20 +115,19 @@ export const resources = {
         },
       },
       paywall: {
-        badge: "Gratis",
-        title: "Tu diagnóstico completo, gratis",
+        badge: "Gratis 24 h",
+        title: "Tu primera auditoría, gratis",
         value:
-          "Sin coste, sin suscripciones, sin tarjeta. Es nuestra contribución a la ciberseguridad de los negocios online.",
+          "Regístrate con tarjeta (sin cargo) y tu primera auditoría es gratis durante 24 h. Después, 10 €/h, con tu panel y todo el histórico.",
         includes: "Incluye",
         bullets: [
-          "Análisis real de tu dominio",
-          "Hallazgos priorizados por impacto",
-          "Explicación clara de cada riesgo",
-          "Acciones recomendadas",
-          "Prompts de IA listos para cada punto",
-          "Cuándo pedir ayuda técnica",
-          "Checklist final",
-          "Informe descargable en PDF",
+          "Auditoría real con Artex de la herramienta que elijas",
+          "Riesgos priorizados por impacto y dinero en juego",
+          "Explicación clara, sin tecnicismos",
+          "Plan de acción ejecutable",
+          "Entregables: tu IA, nuestro agente o informe legal",
+          "Panel con trazabilidad de cada auditoría",
+          "Pide más análisis cuando quieras",
         ],
         emailLabel: "Tu email para recibir el informe",
         emailPlaceholder: "tu@empresa.com",
@@ -127,14 +143,14 @@ export const resources = {
         phoneRequired: "Introduce tu teléfono.",
         phoneInvalid: "Introduce un teléfono válido.",
         companyRequired: "Introduce el nombre de tu empresa.",
-        button: "Ejecutar diagnóstico gratis",
+        button: "Empieza gratis (24 h)",
         buttonLoading: "Procesando…",
-        error: "No hemos podido iniciar tu diagnóstico. Inténtalo de nuevo en unos segundos.",
+        error: "No hemos podido iniciar tu alta. Inténtalo de nuevo en unos segundos.",
         emailRequired: "Introduce tu email para continuar.",
         emailInvalid: "Introduce un email válido.",
         domainRequired: "Introduce tu dominio arriba para continuar.",
 
-        secure: "Gratis siempre. Sin tarjeta, sin suscripción.",
+        secure: "Tarjeta sin cargo. 24 h gratis. Cancela cuando quieras.",
       },
       limitDialog: {
         close: "Entendido",
@@ -447,31 +463,31 @@ export const resources = {
   en: {
     translation: {
       meta: {
-        title: "Web Exposure Diagnosis — yesAI Security",
+        title: "AI-managed cybersecurity — yesAI Security",
         description:
-          "Discover for free what your website exposes and how to fix it. AI finally makes cybersecurity accessible to every online business.",
+          "An AI agent audits the tools you already have credentials for with Artex, explains it in plain language and runs the plan. First audit free within 24h.",
       },
       nav: {
         how: "How it works",
-        what: "What we check",
-        pricing: "Free diagnosis",
+        what: "What it audits",
+        pricing: "Start free",
         faq: "FAQ",
-        cta: "Free diagnosis",
+        cta: "Start free",
       },
       hero: {
-        title: "The risk is real: your business, your data and your money, exposed today.",
+        title: "Audit the tools you already have credentials for, with AI.",
         subtitle:
-          "Our AI agents audit your systems, cut your risk and secure compensation if a third party fails. Start free: analyze your domain in minutes.",
+          "A cybersecurity agent applies Artex to your systems —your own or the third parties you rely on—, shows you the risk with clear KPIs and runs the plan for you. Sign up and your first audit is free for 24h.",
         trust: "",
         reassure: {
-          minutes: "Analysis in minutes",
-          once: "100% free, no catch",
+          minutes: "Results in minutes",
+          once: "First audit free · 24h",
           notech: "No tech skills required",
         },
       },
       domainInput: {
         placeholder: "yourdomain.com",
-        button: "Analyze my domain free",
+        button: "Try my site free",
         errors: {
           empty: "Enter a domain to continue.",
           invalid: "That doesn't look like a valid domain. Ex: yourdomain.com",
@@ -481,10 +497,27 @@ export const resources = {
       },
       how: {
         title: "How it works",
-        s1: "Enter your domain",
-        s2: "Get your preliminary diagnosis",
-        s3: "Download the deep analysis and your action plan",
-        s4: "Execute it yourself with your favorite AI assistant",
+        s1: "Sign up and enable your access (card, no charge)",
+        s2: "Connect the tool you want to audit",
+        s3: "The agent audits it with Artex and explains it clearly",
+        s4: "You pick the deliverable: your AI, our agent or the legal report",
+      },
+      deliverables: {
+        title: "Three ways to fix it. You choose.",
+        subtitle: "Every audit ends in clear deliverables, tracked in your panel.",
+        recommended: "Recommended",
+        own: {
+          t: "Your AI fixes it",
+          d: "We hand you the plan with exact steps and ready-made prompts so your own AI can run it.",
+        },
+        agent: {
+          t: "Our agent does it",
+          d: "Our HEART agent fixes it for you, end to end. The effortless option.",
+        },
+        legal: {
+          t: "Legal report to disclose",
+          d: "Documentation to notify the owner of the system, valid as evidence if there's a data breach in the future.",
+        },
       },
       preview: {
         headingFor: "Preliminary report for",
@@ -542,20 +575,19 @@ export const resources = {
         },
       },
       paywall: {
-        badge: "Free",
-        title: "Your full diagnosis, free",
+        badge: "Free 24h",
+        title: "Your first audit, free",
         value:
-          "No cost, no subscriptions, no card. It's our contribution to the cybersecurity of online businesses.",
+          "Sign up with a card (no charge) and your first audit is free for 24h. After that, €10/h, with your panel and full history.",
         includes: "Included",
         bullets: [
-          "Real analysis of your domain",
-          "Findings prioritized by impact",
-          "Clear explanation of each risk",
-          "Recommended actions",
-          "Ready-made AI prompts for each item",
-          "When to get technical help",
-          "Final checklist",
-          "Downloadable PDF report",
+          "Real Artex audit of the tool you choose",
+          "Risks prioritized by impact and money at stake",
+          "Clear explanation, no jargon",
+          "Executable action plan",
+          "Deliverables: your AI, our agent or legal report",
+          "Panel with traceability of every audit",
+          "Request more analyses whenever you want",
         ],
         emailLabel: "Your email to receive the report",
         emailPlaceholder: "you@company.com",
@@ -571,14 +603,14 @@ export const resources = {
         phoneRequired: "Enter your phone number.",
         phoneInvalid: "Please enter a valid phone number.",
         companyRequired: "Enter your company name.",
-        button: "Run your free diagnosis",
+        button: "Start free (24h)",
         buttonLoading: "Processing…",
-        error: "We couldn't start your diagnosis. Please try again in a few seconds.",
+        error: "We couldn't start your sign-up. Please try again in a few seconds.",
         emailRequired: "Enter your email to continue.",
         emailInvalid: "Please enter a valid email.",
         domainRequired: "Enter your domain above to continue.",
 
-        secure: "Always free. No card, no subscription.",
+        secure: "Card, no charge. 24h free. Cancel anytime.",
       },
       limitDialog: {
         close: "Got it",
