@@ -157,9 +157,9 @@ const COPY: Record<
 > = {
   es: {
     kicker: "Calculadora de valor",
-    title: "¿Cuánto te ahorra tenernos?",
+    title: "¿Cuánto te costaría una filtración?",
     subtitle:
-      "Una estimación rápida del valor económico de reducir tu riesgo con nuestros agentes.",
+      "Mueve los datos y mira cuánto podrías ahorrarte si cierras los fallos antes de que los encuentren.",
     sizeLabel: "Tu tamaño",
     sizes: { micro: "Autónomo", pyme: "Pyme", empresa: "Empresa" },
     systemsLabel: "Sistemas a proteger",
@@ -174,8 +174,9 @@ const COPY: Record<
   },
   en: {
     kicker: "Value calculator",
-    title: "How much does having us save you?",
-    subtitle: "A quick estimate of the economic value of cutting your risk with our agents.",
+    title: "What would a data leak cost you?",
+    subtitle:
+      "Move the numbers and see how much you could save by closing the flaws before someone finds them.",
     sizeLabel: "Your size",
     sizes: { micro: "Freelancer", pyme: "SMB", empresa: "Enterprise" },
     systemsLabel: "Systems to protect",

@@ -77,6 +77,8 @@ export function CyberAgentDemo() {
   const remaining = useMemo(() => QAS.filter((qa) => !askedIds.includes(qa.id)), [askedIds]);
 
   useEffect(() => {
+    // Sin esto, la página salta al chat nada más abrirse y no se ve la portada.
+    if (messages.length === 0) return;
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }, [messages, locked]);
 
