@@ -81,7 +81,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: "#ffffff" },
       { name: "robots", content: "index,follow" },
-      { title: "AI Cybersecurity — yesAI Security" },
+      { title: "Los datos de tu tarjeta ya son públicos — yesAI Security" },
       {
         name: "description",
         content:
@@ -99,7 +99,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "geo.placename", content: "España" },
       // Open Graph
       { property: "og:site_name", content: "yesAI Security" },
-      { property: "og:title", content: "AI Cybersecurity — yesAI Security" },
+      { property: "og:title", content: "Los datos de tu tarjeta ya son públicos — yesAI Security" },
       {
         property: "og:description",
         content:
@@ -110,15 +110,30 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:locale:alternate", content: "en_US" },
       // Twitter
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "AI Cybersecurity — yesAI Security" },
+      {
+        name: "twitter:title",
+        content: "Los datos de tu tarjeta ya son públicos — yesAI Security",
+      },
       {
         name: "twitter:description",
         content:
           "Diagnóstico externo automatizado con IA y plan de acción claro. Sin conocimientos técnicos.",
       },
-      { name: "description", content: "AI Cybersecurity for online businesses" },
-      { property: "og:description", content: "AI Cybersecurity for online businesses" },
-      { name: "twitter:description", content: "AI Cybersecurity for online businesses" },
+      {
+        name: "description",
+        content:
+          "Audita la ciberseguridad de cualquier software para corregirlo con IA o reportarlo. Primer informe gratis.",
+      },
+      {
+        property: "og:description",
+        content:
+          "Audita la ciberseguridad de cualquier software para corregirlo con IA o reportarlo. Primer informe gratis.",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "Audita la ciberseguridad de cualquier software para corregirlo con IA o reportarlo. Primer informe gratis.",
+      },
       {
         property: "og:image",
         content: "https://security.yesai.pro/og-image.png",

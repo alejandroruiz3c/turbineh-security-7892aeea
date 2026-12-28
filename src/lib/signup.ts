@@ -13,6 +13,7 @@ export interface SignupInput {
   acepto: boolean;
   lang: "es" | "en";
   hp: string;
+  demo?: string;
 }
 export interface SignupResult {
   ok: boolean;
@@ -25,6 +26,7 @@ export interface SignupState {
   empresa: string;
   dominio?: string;
   card: boolean;
+  demo?: boolean;
   cancelled: boolean;
   first_charge: string | null;
   pay: string;

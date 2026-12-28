@@ -8,6 +8,7 @@ import { trackEvent } from "@/lib/analytics";
 import { SampleReportButton } from "@/components/SampleReportButton";
 import { CyberAgentDemo } from "@/components/landing/CyberAgentDemo";
 import { ValueCalculator } from "@/components/landing/ValueCalculator";
+import { ArtexSection } from "@/components/landing/ArtexSection";
 import { RiskStats } from "@/components/landing/RiskStats";
 import { DiagonalArrow, YesAiLogo, YesAiSeal } from "@/components/YesAiMark";
 import {
@@ -163,6 +164,7 @@ export function Landing() {
         <Paywall domain={normalized ?? ""} />
 
         <AiSection domain={normalized ?? (lang === "en" ? "yourdomain.com" : "midominio.com")} />
+        <ArtexSection />
         <WhatIsExposure />
         <WhatWeCheck />
         <DiagnosisVsPentest />
@@ -248,13 +250,13 @@ function Hero({
 }) {
   const { t } = useTranslation();
   return (
-    <section id="top" className="relative isolate overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-white via-white to-soft" />
-      <div className="pointer-events-none absolute inset-0 -z-10 cyber-grid" />
+    <section id="top" className="relative isolate overflow-hidden bg-ink text-white">
       <div className="mx-auto max-w-6xl px-4 pt-14 pb-20 md:px-6 md:pt-24 md:pb-28">
-        <div className="mx-auto max-w-3xl text-center">
-          <h1 className="display text-5xl leading-[0.98] md:text-7xl">{t("hero.title")}</h1>
-          <p className="mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-muted-foreground md:text-xl">
+        <div className="mx-auto max-w-5xl text-center">
+          <h1 className="display text-[clamp(40px,7.2vw,92px)] leading-[0.98]">
+            {t("hero.title1")} <span className="text-blue-on-dark">{t("hero.title2")}</span>
+          </h1>
+          <p className="mx-auto mt-7 max-w-2xl text-[17px] leading-relaxed text-ice md:text-xl">
             {t("hero.subtitle")}
           </p>
         </div>
@@ -262,7 +264,7 @@ function Hero({
         <div id="domain-input" className="mx-auto mt-10 max-w-2xl">
           <form
             onSubmit={onSubmit}
-            className="flex flex-col gap-3 border border-line-2 bg-card p-3 shadow-[0_30px_60px_-30px_rgba(23,23,23,0.25)] sm:flex-row sm:items-center sm:p-2"
+            className="flex flex-col gap-3 border border-line-2 bg-card p-3 text-foreground sm:flex-row sm:items-center sm:p-2"
           >
             <div className="relative flex-1">
               <Globe className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -284,21 +286,26 @@ function Hero({
               {t("domainInput.button")} <ArrowRight className="h-4 w-4" />
             </button>
           </form>
-          {error && <p className="mt-2 pl-2 text-sm text-destructive">{error}</p>}
+          {error && (
+            <p role="alert" className="mt-2 pl-2 text-sm text-red-300">
+              {error}
+            </p>
+          )}
           <div className="mt-4 flex justify-center">
             <SampleReportButton />
           </div>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted-foreground">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-ice">
             <span className="inline-flex items-center gap-1.5">
-              <Clock className="h-3.5 w-3.5 text-brand" /> {t("hero.reassure.minutes")}
+              <Clock className="h-3.5 w-3.5 text-blue-on-dark" /> {t("hero.reassure.minutes")}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <FileText className="h-3.5 w-3.5 text-brand" /> {t("hero.reassure.once")}
+              <FileText className="h-3.5 w-3.5 text-blue-on-dark" /> {t("hero.reassure.once")}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Sparkles className="h-3.5 w-3.5 text-brand" /> {t("hero.reassure.notech")}
+              <Sparkles className="h-3.5 w-3.5 text-blue-on-dark" /> {t("hero.reassure.notech")}
             </span>
           </div>
+          <p className="mt-5 text-center text-xs text-grey">{t("hero.note")}</p>
         </div>
       </div>
     </section>

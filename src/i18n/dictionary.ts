@@ -3,9 +3,9 @@ export const resources = {
   es: {
     translation: {
       meta: {
-        title: "Ciberseguridad gestionada con IA — yesAI Security",
+        title: "Los datos de tu tarjeta ya son públicos — yesAI Security",
         description:
-          "Un agente de IA audita con Artex las herramientas donde ya tienes credenciales, te lo explica sin tecnicismos y ejecuta el plan. Primer informe gratis.",
+          "Audita la ciberseguridad de cualquier software para corregirlo con IA o reportarlo. Primer informe gratis.",
       },
       nav: {
         how: "Cómo funciona",
@@ -15,9 +15,11 @@ export const resources = {
         cta: "Empieza gratis",
       },
       hero: {
-        title: "Audita con IA las herramientas donde ya tienes credenciales.",
+        title1: "Los datos de tu tarjeta ya son públicos...",
+        title2: "Usemos sus herramientas para defendernos.",
+        note: "Auditamos lo que es tuyo o tienes autorización para revisar. La compensación depende de cada caso.",
         subtitle:
-          "Un agente de ciberseguridad aplica Artex a tus sistemas —propios o de terceros de los que dependes—, te enseña el riesgo con KPIs claros y ejecuta el plan por ti. Tu primer informe es gratis.",
+          "Audita la ciberseguridad de cualquier software para corregirlo con IA o reportarlo y que te compensen por cualquier filtración.",
         trust: "",
         reassure: {
           minutes: "Resultados en minutos",
@@ -27,7 +29,7 @@ export const resources = {
       },
       domainInput: {
         placeholder: "midominio.com",
-        button: "Prueba gratis mi web",
+        button: "Ver qué tengo expuesto",
         errors: {
           empty: "Introduce un dominio para continuar.",
           invalid: "Ese no parece un dominio válido. Ej: midominio.com",
@@ -116,9 +118,9 @@ export const resources = {
       },
       paywall: {
         badge: "Gratis",
-        title: "Tu primer informe, gratis",
+        title: "Descubre qué ve un atacante cuando mira tu web",
         value:
-          "Das tus datos y tu tarjeta, sin ningún cargo hoy, y tu primer informe con sus entregables es gratis. Después, los usas con tu IA o nos pides que lo resolvamos a 10 €/h. Los siguientes análisis también son a 10 €/h.",
+          "Tu primer informe es gratis: qué tienes expuesto, por dónde empezar y cómo cerrarlo. Guardas tu tarjeta y hoy no se cobra nada. Después lo corriges con tu IA o nos lo pides a 10 €/h. Los siguientes análisis también son a 10 €/h.",
         includes: "Incluye",
         bullets: [
           "Análisis externo de tu web y tu dominio",
@@ -130,6 +132,29 @@ export const resources = {
         ],
       },
       alta: {
+        demo: {
+          title: "Prueba la demo",
+          body: "Es una demo: usas una tarjeta de prueba, no la tuya, y no se cobra nada. En la página de pago, escribe estos datos:",
+          card: [
+            ["Tarjeta", "4242 4242 4242 4242"],
+            ["Caducidad", "12 / 34"],
+            ["CVC", "123"],
+          ],
+          bullets: [
+            "Tu primer informe de seguridad y sus entregables",
+            "Acceso al panel, con una auditoría de prueba",
+            "Una demo por email",
+          ],
+          today: "demo · no se cobra nada",
+          terms:
+            "Entiendo que es una demo: uso una tarjeta de prueba, no la mía, y no se cobra nada.",
+          submit: "Seguir con la tarjeta de prueba",
+          pendingTitle: "Falta la tarjeta de prueba",
+          pendingBody: "Tus datos están guardados. En la página de pago, escribe estos datos:",
+          doneTitle: "Tu demo está lista",
+          doneBody:
+            "No se cobra nada. Ya puedes empezar tu informe. Te enviamos el acceso al panel por email.",
+        },
         nextKicker: "Siguiente paso",
         nextTitle: "¿Quién lo resuelve?",
         ownTitle: "Tú, con tu IA",
@@ -200,18 +225,40 @@ export const resources = {
           error: "No hemos podido empezar tu informe. Inténtalo de nuevo en un momento.",
         },
       },
+      artex: {
+        title1: "ARTEX: la usaron para atacar.",
+        title2: "Ahora trabaja para ti.",
+        body: "ARTEX es una herramienta de código abierto en la que varios agentes de IA buscan fallos en un sistema como lo haría un atacante. En 2026, grupos criminales la usaron contra cientos de organizaciones. Nosotros la ejecutamos en nuestro propio servidor para encontrar tus fallos antes que ellos.",
+        points: [
+          "Solo actúa en dominios que has demostrado que son tuyos",
+          "Las pruebas más intrusivas necesitan una aprobación aparte",
+          "Termina en un plan para corregirlo con IA o un informe para reportarlo",
+        ],
+        facts: {
+          orgs: {
+            v: "+90",
+            d: "organizaciones atacadas en Corea por una banda que usaba ARTEX, según la policía de Seúl",
+          },
+          records: { v: "8,2 M", d: "de registros robados en esos ataques" },
+          cards: {
+            v: "500.000",
+            d: "tarjetas pudieron quedar expuestas en el ataque a Redsys, según la empresa. No consta que se usara ARTEX",
+          },
+        },
+        cta: "Empezar con mi informe gratis",
+      },
       sample: {
-        button: "Descarga reporte ejemplo GRATIS",
-        title: "Ve un informe de ejemplo gratis",
-        body: "Déjanos tu email y te abrimos un informe de ejemplo para que veas exactamente cómo se verá tu resultado.",
+        button: "Ver un informe de ejemplo por dentro",
+        title: "Así se ve una web desde el lado del atacante",
+        body: "Déjanos tu email y te abrimos un informe de ejemplo: los fallos encontrados, por qué importan y los pasos para cerrarlos.",
         emailLabel: "Tu email",
         emailPlaceholder: "tu@empresa.com",
         emailInvalid: "Introduce un email válido.",
-        submit: "Ver informe de ejemplo",
+        submit: "Abrir el informe de ejemplo",
         privacy: "No enviamos spam. Solo para abrirte el informe de ejemplo.",
       },
       ai: {
-        title: "Lo que antes costaba miles al mes, ahora lo hace la IA.",
+        title: "Los atacantes ya usan IA. Tú también puedes.",
         body: "Hasta hoy, auditar tus sistemas significaba pagar consultores caros mes tras mes. La IA acaba de cambiar las reglas. Aquí la ponemos a trabajar para ti: audita tus herramientas con Artex, detecta los riesgos, te explica por qué importan y te entrega los pasos exactos —y los prompts listos para copiar— para resolverlos tú, o deja que lo haga nuestro agente.",
         promptLabel: "Ejemplo de prompt incluido en tu entregable",
         prompt:
@@ -493,9 +540,9 @@ export const resources = {
   en: {
     translation: {
       meta: {
-        title: "AI-managed cybersecurity — yesAI Security",
+        title: "Your card details are already public — yesAI Security",
         description:
-          "An AI agent audits the tools you already have credentials for with Artex, explains it in plain language and runs the plan. First report free.",
+          "Audit the cybersecurity of any software to fix it with AI or report it. First report free.",
       },
       nav: {
         how: "How it works",
@@ -505,9 +552,11 @@ export const resources = {
         cta: "Start free",
       },
       hero: {
-        title: "Audit the tools you already have credentials for, with AI.",
+        title1: "Your card details are already public...",
+        title2: "Let’s use their tools to defend ourselves.",
+        note: "We audit what is yours or what you are authorised to review. Compensation depends on each case.",
         subtitle:
-          "A cybersecurity agent applies Artex to your systems —your own or the third parties you rely on—, shows you the risk with clear KPIs and runs the plan for you. Your first report is free.",
+          "Audit the cybersecurity of any software to fix it with AI, or report it and get compensated for any data leak.",
         trust: "",
         reassure: {
           minutes: "Results in minutes",
@@ -517,7 +566,7 @@ export const resources = {
       },
       domainInput: {
         placeholder: "yourdomain.com",
-        button: "Try my site free",
+        button: "See what I expose",
         errors: {
           empty: "Enter a domain to continue.",
           invalid: "That doesn't look like a valid domain. Ex: yourdomain.com",
@@ -606,9 +655,9 @@ export const resources = {
       },
       paywall: {
         badge: "Free",
-        title: "Your first report, free",
+        title: "See what an attacker sees when they look at your site",
         value:
-          "You give your details and card, with no charge today, and your first report with its deliverables is free. After that, use them with your own AI or ask us to fix it at €10/h. Further analyses are also €10/h.",
+          "Your first report is free: what you expose, where to start and how to close it. You save your card and nothing is charged today. Then you fix it with your AI or ask us to do it at €10/h. Further analyses are also €10/h.",
         includes: "Included",
         bullets: [
           "External analysis of your website and domain",
@@ -620,6 +669,29 @@ export const resources = {
         ],
       },
       alta: {
+        demo: {
+          title: "Try the demo",
+          body: "This is a demo: you use a test card, not yours, and nothing is charged. On the payment page, type these details:",
+          card: [
+            ["Card", "4242 4242 4242 4242"],
+            ["Expiry", "12 / 34"],
+            ["CVC", "123"],
+          ],
+          bullets: [
+            "Your first security report and its deliverables",
+            "Access to the panel, with one trial audit",
+            "One demo per email",
+          ],
+          today: "demo · nothing is charged",
+          terms:
+            "I understand this is a demo: I use a test card, not mine, and nothing is charged.",
+          submit: "Continue with the test card",
+          pendingTitle: "The test card is missing",
+          pendingBody: "Your details are saved. On the payment page, type these details:",
+          doneTitle: "Your demo is ready",
+          doneBody:
+            "Nothing is charged. You can start your report now. We email you the access to the panel.",
+        },
         nextKicker: "Next step",
         nextTitle: "Who fixes it?",
         ownTitle: "You, with your AI",
@@ -690,18 +762,40 @@ export const resources = {
           error: "We could not start your report. Try again in a moment.",
         },
       },
+      artex: {
+        title1: "ARTEX: they used it to attack.",
+        title2: "Now it works for you.",
+        body: "ARTEX is an open-source tool in which several AI agents look for flaws in a system the way an attacker would. In 2026, criminal groups used it against hundreds of organisations. We run it on our own server to find your flaws before they do.",
+        points: [
+          "It only acts on domains you have proved are yours",
+          "The most intrusive tests need a separate approval",
+          "It ends in a plan to fix it with AI or a report to send",
+        ],
+        facts: {
+          orgs: {
+            v: "90+",
+            d: "organisations attacked in Korea by a gang that used ARTEX, according to Seoul police",
+          },
+          records: { v: "8.2 M", d: "records stolen in those attacks" },
+          cards: {
+            v: "500,000",
+            d: "cards may have been exposed in the attack on Redsys, according to the company. There is no evidence ARTEX was used",
+          },
+        },
+        cta: "Start with my free report",
+      },
       sample: {
-        button: "Download FREE sample report",
-        title: "See a free sample report",
-        body: "Leave us your email and we'll open a sample report so you can see exactly how your result will look.",
+        button: "Look inside a sample report",
+        title: "This is how a website looks from the attacker’s side",
+        body: "Leave us your email and we’ll open a sample report: the flaws found, why they matter and the steps to close them.",
         emailLabel: "Your email",
         emailPlaceholder: "you@company.com",
         emailInvalid: "Please enter a valid email.",
-        submit: "View sample report",
+        submit: "Open the sample report",
         privacy: "No spam. Only to open the sample report for you.",
       },
       ai: {
-        title: "What used to cost thousands a month, AI now does.",
+        title: "Attackers already use AI. So can you.",
         body: "Until today, auditing your systems meant paying expensive consultants month after month. AI just changed the rules. We put it to work for you: it audits your tools with Artex, detects the risks, explains why they matter, and hands you the exact steps — and ready-to-copy prompts — to fix them yourself, or lets our agent do it.",
         promptLabel: "Example prompt included in your deliverable",
         prompt:

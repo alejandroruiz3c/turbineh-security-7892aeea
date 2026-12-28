@@ -25,6 +25,7 @@ const button =
 
 function AltaPage() {
   const [link, setLink] = useState<{ c: string; t: string; s: string | null } | null>(null);
+  const [demo, setDemo] = useState<string | undefined>();
   const [ready, setReady] = useState(false);
   // Read from the address itself: the router would turn an all-digits code into a number
   useEffect(() => {
@@ -32,6 +33,7 @@ function AltaPage() {
     const c = q.get("c");
     const t = q.get("t");
     if (c && t) setLink({ c, t, s: q.get("session_id") });
+    setDemo(q.get("demo") || undefined);
     setReady(true);
   }, []);
   return (
@@ -40,21 +42,43 @@ function AltaPage() {
         <div className="mb-8 flex justify-center">
           <ExitLogo />
         </div>
-        {!ready ? null : link ? <Status {...link} /> : <Offer />}
+        {!ready ? null : link ? <Status {...link} /> : <Offer demo={demo} />}
       </div>
     </div>
   );
 }
 
-function Offer() {
+function DemoCard() {
   const { t } = useTranslation();
-  const bullets = t("alta.bullets", { returnObjects: true }) as string[];
+  const rows = t("alta.demo.card", { returnObjects: true }) as string[][];
+  return (
+    <dl className="mt-6 rounded-2xl border border-border bg-soft p-4 text-sm">
+      {rows.map(([k, v]) => (
+        <div key={k} className="flex justify-between gap-4 py-1.5">
+          <dt className="text-muted-foreground">{k}</dt>
+          <dd className="text-right font-semibold tabular-nums">{v}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function Offer({ demo }: { demo?: string }) {
+  const { t } = useTranslation();
+  const bullets = t(demo ? "alta.demo.bullets" : "alta.bullets", {
+    returnObjects: true,
+  }) as string[];
   return (
     <div className="overflow-hidden rounded-3xl border border-border bg-card">
       <div className="grid grid-cols-1 md:grid-cols-2">
         <div className="p-6 md:p-10">
-          <h1 className="display text-4xl md:text-5xl">{t("alta.title")}</h1>
-          <p className="mt-4 text-base text-muted-foreground">{t("alta.body")}</p>
+          <h1 className="display text-4xl md:text-5xl">
+            {t(demo ? "alta.demo.title" : "alta.title")}
+          </h1>
+          <p className="mt-4 text-base text-muted-foreground">
+            {t(demo ? "alta.demo.body" : "alta.body")}
+          </p>
+          {demo && <DemoCard />}
           <ul className="mt-6 space-y-3">
             {bullets.map((b) => (
               <li key={b} className="flex items-start gap-2 text-sm">
@@ -65,7 +89,7 @@ function Offer() {
           </ul>
         </div>
         <div className="border-t border-border bg-soft p-6 md:border-l md:border-t-0 md:p-10">
-          <SignupForm id="alta" />
+          <SignupForm id="alta" demo={demo} />
         </div>
       </div>
     </div>
@@ -180,9 +204,13 @@ function Status({ c, t: token, s }: { c: string; t: string; s: string | null }) 
     return <Notice title={t("alta.cancelledTitle")} body={t("alta.cancelledBody")} />;
   if (!state.card)
     return (
-      <Notice title={t("alta.pendingTitle")} body={t("alta.pendingBody")}>
+      <Notice
+        title={t(state.demo ? "alta.demo.pendingTitle" : "alta.pendingTitle")}
+        body={t(state.demo ? "alta.demo.pendingBody" : "alta.pendingBody")}
+      >
+        {state.demo && <DemoCard />}
         <a href={state.pay} className={button}>
-          {t("alta.submit")} <ArrowRight className="h-4 w-4" />
+          {t(state.demo ? "alta.demo.submit" : "alta.submit")} <ArrowRight className="h-4 w-4" />
         </a>
       </Notice>
     );
@@ -202,12 +230,15 @@ function Status({ c, t: token, s }: { c: string; t: string; s: string | null }) 
     else setFailed(true);
   };
   return (
-    <Notice title={t("alta.doneTitle")} body={t("alta.doneBody", { date })}>
+    <Notice
+      title={t(state.demo ? "alta.demo.doneTitle" : "alta.doneTitle")}
+      body={t(state.demo ? "alta.demo.doneBody" : "alta.doneBody", { date })}
+    >
       <FreeReport c={c} t={token} domain={state.dominio ?? ""} />
       <a href={PANEL_URL} className="block py-2 text-sm font-semibold underline">
         {t("alta.panel")}
       </a>
-      {asking ? (
+      {state.demo ? null : asking ? (
         <div className="rounded-2xl border border-border p-4 text-sm">
           <p>{t("alta.cancelAsk")}</p>
           <div className="mt-3 flex flex-wrap justify-center gap-4">

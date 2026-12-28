@@ -16,7 +16,16 @@ const FIELDS: { k: FieldKey; type: string; auto: string }[] = [
 ];
 
 /** The only way in: details, terms and card in Stripe (0 € today). The free report starts on the way back. */
-export function SignupForm({ id, domain = "" }: { id: string; domain?: string }) {
+export function SignupForm({
+  id,
+  domain = "",
+  demo,
+}: {
+  id: string;
+  domain?: string;
+  /** Code of a demo link: test card, nothing charged, once per email. */
+  demo?: string;
+}) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language?.startsWith("en") ? "en" : "es";
   const [form, setForm] = useState<Omit<SignupInput, "lang" | "dominio">>({
@@ -50,7 +59,7 @@ export function SignupForm({ id, domain = "" }: { id: string; domain?: string })
     setLoading(true);
     trackEvent("unlock_clicked", { lang, meta: { domain: dominio } });
     try {
-      const r = await startSignup({ ...form, dominio, lang });
+      const r = await startSignup({ ...form, dominio, lang, ...(demo ? { demo } : {}) });
       if (r.ok && r.url) {
         window.location.assign(r.url);
         return; // keeps the button busy until Stripe opens
@@ -77,36 +86,40 @@ export function SignupForm({ id, domain = "" }: { id: string; domain?: string })
     <form onSubmit={submit} noValidate className="space-y-4">
       <p>
         <span className="display text-5xl text-brand">0 €</span>{" "}
-        <span className="text-sm text-muted-foreground">{t("alta.today")}</span>
+        <span className="text-sm text-muted-foreground">
+          {t(demo ? "alta.demo.today" : "alta.today")}
+        </span>
       </p>
-      {FIELDS.map(({ k, type, auto }) => (
-        <div key={k}>
-          <label htmlFor={`${id}-${k}`} className="block text-sm font-medium">
-            {t(`alta.fields.${k}`)}
-          </label>
-          <input
-            id={`${id}-${k}`}
-            type={type}
-            autoComplete={auto}
-            required
-            maxLength={k === "nif" ? 40 : k === "dominio" ? 253 : 120}
-            value={value(k)}
-            onChange={(e) =>
-              k === "dominio"
-                ? setOwnDomain(e.target.value)
-                : setForm({ ...form, [k]: e.target.value })
-            }
-            aria-invalid={Boolean(errors[k])}
-            aria-describedby={errors[k] ? `${id}-${k}-error` : undefined}
-            className="mt-1.5 w-full rounded-xl border border-border bg-background px-4 py-3 text-base outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
-          />
-          {errors[k] && (
-            <p id={`${id}-${k}-error`} className="mt-1 text-sm text-destructive">
-              {errors[k]}
-            </p>
-          )}
-        </div>
-      ))}
+      {(demo ? FIELDS.filter((f) => f.k !== "nif" && f.k !== "telefono") : FIELDS).map(
+        ({ k, type, auto }) => (
+          <div key={k}>
+            <label htmlFor={`${id}-${k}`} className="block text-sm font-medium">
+              {t(`alta.fields.${k}`)}
+            </label>
+            <input
+              id={`${id}-${k}`}
+              type={type}
+              autoComplete={auto}
+              required
+              maxLength={k === "nif" ? 40 : k === "dominio" ? 253 : 120}
+              value={value(k)}
+              onChange={(e) =>
+                k === "dominio"
+                  ? setOwnDomain(e.target.value)
+                  : setForm({ ...form, [k]: e.target.value })
+              }
+              aria-invalid={Boolean(errors[k])}
+              aria-describedby={errors[k] ? `${id}-${k}-error` : undefined}
+              className="mt-1.5 w-full rounded-xl border border-border bg-background px-4 py-3 text-base outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
+            />
+            {errors[k] && (
+              <p id={`${id}-${k}-error`} className="mt-1 text-sm text-destructive">
+                {errors[k]}
+              </p>
+            )}
+          </div>
+        ),
+      )}
       <input
         type="text"
         name="hp"
@@ -125,7 +138,7 @@ export function SignupForm({ id, domain = "" }: { id: string; domain?: string })
           aria-invalid={Boolean(errors.acepto)}
           className="mt-1 h-4 w-4 shrink-0 accent-[color:var(--brand)]"
         />
-        <span>{t("alta.terms")}</span>
+        <span>{t(demo ? "alta.demo.terms" : "alta.terms")}</span>
       </label>
       {errors.acepto && <p className="text-sm text-destructive">{errors.acepto}</p>}
       <button
@@ -140,7 +153,7 @@ export function SignupForm({ id, domain = "" }: { id: string; domain?: string })
           </>
         ) : (
           <>
-            {t("alta.submit")} <ArrowRight className="h-4 w-4" />
+            {t(demo ? "alta.demo.submit" : "alta.submit")} <ArrowRight className="h-4 w-4" />
           </>
         )}
       </button>
@@ -150,7 +163,7 @@ export function SignupForm({ id, domain = "" }: { id: string; domain?: string })
         </p>
       )}
       <p className="text-xs text-muted-foreground">
-        {t("alta.stripe")}{" "}
+        {demo ? null : `${t("alta.stripe")} `}
         <a
           href={`https://rea.yesai.pro/${lang === "en" ? "privacy" : "privacidad"}.html`}
           target="_blank"
