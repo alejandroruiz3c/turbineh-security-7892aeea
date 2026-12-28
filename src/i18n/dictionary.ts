@@ -234,52 +234,48 @@ export const resources = {
         items: [
           {
             q: "¿Esto es un pentest?",
-            a: "No. Es un diagnóstico externo automatizado que analiza señales públicas de tu web. Un pentest es un trabajo manual, más profundo y mucho más caro.",
+            a: "En tus propios sistemas, sí: el agente ejecuta pentesting autónomo con Artex, con tu control probado. En herramientas de terceros donde solo tienes cuenta, revisamos tu propia cuenta y configuración, nunca la infraestructura del proveedor.",
           },
           {
-            q: "¿Analizáis mi dominio de verdad?",
-            a: "Sí. Tras verificar el dominio ejecutamos el análisis real y generamos un informe con hallazgos concretos.",
+            q: "¿Qué puede auditar?",
+            a: "Las herramientas y sistemas donde ya tienes credenciales: tu web y servidores, tus cuentas en SaaS, paneles y servicios de los que dependes. Tú eliges qué conectar.",
           },
           {
             q: "¿De verdad es gratis?",
-            a: "Sí. El diagnóstico completo y el informe en PDF son gratuitos, sin tarjeta ni suscripción. Es nuestra contribución a la seguridad de los negocios online.",
+            a: "Tu primera auditoría es gratis durante las primeras 24 h tras registrarte (con tarjeta, sin cargo). Después, 10 €/h, con panel y trazabilidad.",
           },
           {
-            q: "¿Puedo arreglarlo yo mismo?",
-            a: "En la mayoría de casos sí. El informe incluye pasos claros y prompts de IA listos para copiar. Indicamos también cuándo conviene pedir ayuda técnica.",
+            q: "¿Qué me llevo de cada auditoría?",
+            a: "Un entregable claro con tres caminos: el plan para que lo resuelva tu propia IA, que lo resuelva nuestro agente por ti, o un informe legal para reportar al dueño del sistema. El agente te lo explica sin tecnicismos.",
           },
           {
-            q: "¿Necesito un desarrollador?",
-            a: "Para muchos ajustes no. Para otros (por ejemplo, tocar servidor) recomendamos apoyarte en alguien técnico o en tu proveedor de hosting.",
+            q: "¿Es legal auditar una herramienta de un tercero?",
+            a: "Solo auditamos lo que controlas o para lo que tienes autorización. Tener una cuenta no autoriza a atacar la infraestructura del proveedor: ahí nos limitamos a revisar tu propia cuenta y su exposición.",
           },
           {
-            q: "¿Qué incluye el PDF?",
-            a: "Resumen ejecutivo, hallazgos priorizados, explicación de cada riesgo, acciones recomendadas, prompts de IA y checklist final.",
+            q: "¿Necesito conocimientos técnicos?",
+            a: "No. El agente te explica el riesgo en lenguaje claro y, si quieres, lo resuelve por ti. Tú solo apruebas.",
           },
           {
-            q: "¿Funciona con WordPress, Webflow, Shopify o desarrollo a medida?",
-            a: "Sí. Analizamos señales públicas del dominio, independientemente de la tecnología.",
+            q: "¿Guardáis mis credenciales de forma segura?",
+            a: "Sí. Se tratan como secretos: cifradas, segregadas, nunca en registros ni compartidas, y solo se usan para la auditoría que autorizas.",
           },
           {
-            q: "¿Y si no encontráis riesgos serios?",
-            a: "Mejor noticia imposible. Recibirás igualmente el informe con recomendaciones de hardening y buenas prácticas.",
-          },
-          {
-            q: "¿Por qué tengo que verificar el dominio?",
-            a: "Para confirmar que eres propietario o tienes autorización. Es un paso rápido y protege a todos.",
+            q: "¿Puedo pedir más análisis?",
+            a: "Cuando quieras, desde tu panel. Cada auditoría queda con su trazabilidad y puedes lanzar nuevas sobre las herramientas que elijas.",
           },
         ],
       },
       legal: {
         disclaimer:
-          "El informe tiene finalidad defensiva e informativa. El cliente declara que es propietario del dominio analizado o que cuenta con autorización para solicitar el diagnóstico.",
+          "El servicio tiene finalidad defensiva. El cliente declara ser propietario de los sistemas auditados o contar con autorización; en herramientas de terceros, la revisión se limita a su propia cuenta y configuración.",
         terms: "Términos",
         privacy: "Privacidad",
         refunds: "Reembolsos",
         contact: "Contacto",
       },
       footer: {
-        tagline: "Diagnóstico de exposición web con IA.",
+        tagline: "Ciberseguridad gestionada con IA.",
         rights: "Todos los derechos reservados.",
       },
       heart: {
@@ -693,52 +689,48 @@ export const resources = {
         items: [
           {
             q: "Is this a pentest?",
-            a: "No. It's an automated external diagnosis that analyzes public signals of your site. A pentest is manual, much deeper and much more expensive.",
+            a: "On your own systems, yes: the agent runs autonomous pentesting with Artex, with your proven control. On third-party tools where you only have an account, we review your own account and configuration, never the provider's infrastructure.",
           },
           {
-            q: "Do you really analyze my domain?",
-            a: "Yes. Once the domain is verified we run the real analysis and generate a report with concrete findings.",
+            q: "What can it audit?",
+            a: "The tools and systems you already have credentials for: your website and servers, your SaaS accounts, panels and services you rely on. You choose what to connect.",
           },
           {
             q: "Is it really free?",
-            a: "Yes. The full diagnosis and the PDF report are free, with no card and no subscription. It's our contribution to the security of online businesses.",
+            a: "Your first audit is free during the first 24h after you sign up (card, no charge). After that, €10/h, with panel and traceability.",
           },
           {
-            q: "Can I fix it myself?",
-            a: "In most cases, yes. The report includes clear steps and ready-to-copy AI prompts. We also flag when you should bring in technical help.",
+            q: "What do I get from each audit?",
+            a: "A clear deliverable with three paths: a plan for your own AI to fix it, having our agent fix it for you, or a legal report to disclose to the system's owner. The agent explains it in plain language.",
           },
           {
-            q: "Do I need a developer?",
-            a: "For many tweaks, no. For others (like server-level changes) we recommend leaning on someone technical or your hosting provider.",
+            q: "Is it legal to audit a third party's tool?",
+            a: "We only audit what you control or are authorized to. Having an account does not authorize attacking the provider's infrastructure: there we limit ourselves to reviewing your own account and its exposure.",
           },
           {
-            q: "What's in the PDF?",
-            a: "Executive summary, prioritized findings, plain-language explanation of each risk, recommended actions, AI prompts and a final checklist.",
+            q: "Do I need technical skills?",
+            a: "No. The agent explains the risk in plain language and, if you want, fixes it for you. You just approve.",
           },
           {
-            q: "Does it work for WordPress, Webflow, Shopify or custom?",
-            a: "Yes. We analyze public signals of the domain, regardless of the underlying tech.",
+            q: "Do you store my credentials securely?",
+            a: "Yes. They're treated as secrets: encrypted, segregated, never logged or shared, and used only for the audit you authorize.",
           },
           {
-            q: "What if no serious risks are found?",
-            a: "Best news possible. You still receive the report with hardening recommendations and best practices.",
-          },
-          {
-            q: "Why do I have to verify the domain?",
-            a: "To confirm you own it or are authorized. It's a quick step and protects everyone.",
+            q: "Can I request more analyses?",
+            a: "Whenever you want, from your panel. Every audit keeps its traceability and you can launch new ones on the tools you choose.",
           },
         ],
       },
       legal: {
         disclaimer:
-          "The report is defensive and informational. The customer declares they own the analyzed domain or are authorized to request the diagnosis.",
+          "The service is defensive. The customer declares they own the audited systems or are authorized; on third-party tools, the review is limited to their own account and configuration.",
         terms: "Terms",
         privacy: "Privacy",
         refunds: "Refunds",
         contact: "Contact",
       },
       footer: {
-        tagline: "AI-powered web exposure diagnosis.",
+        tagline: "AI-managed cybersecurity.",
         rights: "All rights reserved.",
       },
       heart: {
