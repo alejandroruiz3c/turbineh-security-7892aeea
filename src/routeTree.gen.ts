@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AltaRouteImport } from './routes/alta'
+import { Route as PanelRouteImport } from './routes/panel'
 import { Route as LegalPrivacyRouteImport } from './routes/legal.privacy'
 import { Route as LegalTermsRouteImport } from './routes/legal.terms'
 import { Route as ProcessingIdRouteImport } from './routes/processing.$id'
@@ -25,6 +26,11 @@ const IndexRoute = IndexRouteImport.update({
 const AltaRoute = AltaRouteImport.update({
   id: '/alta',
   path: '/alta',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PanelRoute = PanelRouteImport.update({
+  id: '/panel',
+  path: '/panel',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LegalPrivacyRoute = LegalPrivacyRouteImport.update({
@@ -56,6 +62,7 @@ const VerifyIdRoute = VerifyIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/alta': typeof AltaRoute
+  '/panel': typeof PanelRoute
   '/legal/privacy': typeof LegalPrivacyRoute
   '/legal/terms': typeof LegalTermsRoute
   '/processing/$id': typeof ProcessingIdRoute
@@ -65,6 +72,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/alta': typeof AltaRoute
+  '/panel': typeof PanelRoute
   '/legal/privacy': typeof LegalPrivacyRoute
   '/legal/terms': typeof LegalTermsRoute
   '/processing/$id': typeof ProcessingIdRoute
@@ -75,6 +83,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/alta': typeof AltaRoute
+  '/panel': typeof PanelRoute
   '/legal/privacy': typeof LegalPrivacyRoute
   '/legal/terms': typeof LegalTermsRoute
   '/processing/$id': typeof ProcessingIdRoute
@@ -86,6 +95,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/alta'
+    | '/panel'
     | '/legal/privacy'
     | '/legal/terms'
     | '/processing/$id'
@@ -95,6 +105,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/alta'
+    | '/panel'
     | '/legal/privacy'
     | '/legal/terms'
     | '/processing/$id'
@@ -104,6 +115,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/alta'
+    | '/panel'
     | '/legal/privacy'
     | '/legal/terms'
     | '/processing/$id'
@@ -114,6 +126,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AltaRoute: typeof AltaRoute
+  PanelRoute: typeof PanelRoute
   LegalPrivacyRoute: typeof LegalPrivacyRoute
   LegalTermsRoute: typeof LegalTermsRoute
   ProcessingIdRoute: typeof ProcessingIdRoute
@@ -135,6 +148,13 @@ declare module '@tanstack/react-router' {
       path: '/alta'
       fullPath: '/alta'
       preLoaderRoute: typeof AltaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/panel': {
+      id: '/panel'
+      path: '/panel'
+      fullPath: '/panel'
+      preLoaderRoute: typeof PanelRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/legal/privacy': {
@@ -178,6 +198,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AltaRoute: AltaRoute,
+  PanelRoute: PanelRoute,
   LegalPrivacyRoute: LegalPrivacyRoute,
   LegalTermsRoute: LegalTermsRoute,
   ProcessingIdRoute: ProcessingIdRoute,

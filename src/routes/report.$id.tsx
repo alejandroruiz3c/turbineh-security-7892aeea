@@ -473,7 +473,7 @@ function ReportView({ id, payload }: { id: string; payload: ReportPayload }) {
           </NextStep>
           <NextStep kind="us">
             <a
-              href="https://prod.yesai.pro"
+              href="/panel"
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cta px-5 py-3 text-sm font-semibold text-cta-foreground transition hover:bg-blue-hover"
             >
               {t("alta.usCta")}

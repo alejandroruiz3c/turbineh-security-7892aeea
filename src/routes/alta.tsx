@@ -19,7 +19,7 @@ export const Route = createFileRoute("/alta")({
   component: AltaPage,
 });
 
-const PANEL_URL = "https://prod.yesai.pro/seguridad";
+const PANEL_URL = "/panel";
 const button =
   "inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cta px-6 py-3.5 text-sm font-semibold text-cta-foreground transition hover:bg-blue-hover disabled:cursor-not-allowed disabled:opacity-70";
 
