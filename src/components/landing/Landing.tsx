@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import { useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { saveLead } from "@/lib/signup";
 import { LangToggle } from "@/components/LangToggle";
 import { normalizeDomain, validateDomain } from "@/lib/domain";
 import { supabase } from "@/integrations/supabase/client";
@@ -202,6 +203,7 @@ export function Landing() {
     }
     setCheckoutError(null);
     setCheckoutLoading(true);
+    saveLead({ name, company, email: mail, phone });
     trackEvent("unlock_clicked", { lang, meta: { domain } });
     try {
       const { data, error } = await supabase.functions.invoke("start-free-diagnosis", {
@@ -387,9 +389,24 @@ function LimitDialog({
           <div className="mt-5 rounded-2xl border border-border bg-muted/40 p-4 text-sm leading-relaxed text-muted-foreground">
             {state ? t(`limitDialog.${state.kind}.hint`) : null}
           </div>
-          <DialogFooter className="mt-6 sm:justify-start sm:space-x-0">
+          <DialogFooter className="mt-6 flex-col gap-3 sm:flex-col sm:justify-start sm:space-x-0">
+            {isReportLimit && (
+              <Link
+                to="/alta"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cta px-5 py-3 text-sm font-semibold text-cta-foreground transition hover:bg-blue-hover"
+              >
+                {t("alta.cta")} <ArrowRight className="h-4 w-4" />
+              </Link>
+            )}
             <DialogClose asChild>
-              <Button className="w-full rounded-xl bg-cta px-5 py-3 text-sm font-semibold text-cta-foreground transition hover:bg-blue-hover">
+              <Button
+                variant={isReportLimit ? "outline" : "default"}
+                className={
+                  isReportLimit
+                    ? "w-full rounded-xl"
+                    : "w-full rounded-xl bg-cta px-5 py-3 text-sm font-semibold text-cta-foreground transition hover:bg-blue-hover"
+                }
+              >
                 {t("limitDialog.close")}
               </Button>
             </DialogClose>
@@ -1020,6 +1037,12 @@ function Paywall({
                   compact
                 />
                 <SampleReportButton className="w-full" />
+                <p className="pt-2 text-sm text-muted-foreground">
+                  {t("alta.more")}{" "}
+                  <Link to="/alta" className="font-semibold text-brand underline">
+                    {t("alta.cta")}
+                  </Link>
+                </p>
               </div>
             </div>
           </div>

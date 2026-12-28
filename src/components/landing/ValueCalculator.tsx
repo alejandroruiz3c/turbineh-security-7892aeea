@@ -12,9 +12,6 @@ import { Calculator, TrendingUp, ShieldAlert, ArrowRight } from "lucide-react";
  * antes de publicar. No sustituyen un análisis a medida.
  */
 
-const CTA_URL =
-  "https://heart.yesai.pro/?utm_source=security&utm_medium=landing&utm_campaign=ciberseguridad&pkg=ciber#waitlist";
-
 const REDUCTION = 0.45; // % de riesgo que reducen los agentes (estimación)
 
 type Lang = "es" | "en";
@@ -126,9 +123,7 @@ export function ValueCalculator() {
               <p className="mt-4 text-[13px] leading-relaxed text-grey">{L.resultNote}</p>
             </div>
             <a
-              href={CTA_URL}
-              target="_blank"
-              rel="noopener"
+              href="#pricing"
               className="mt-6 inline-flex items-center justify-center gap-2 bg-brand px-5 py-3 text-base font-medium text-white transition hover:bg-blue-hover"
             >
               {L.cta} <ArrowRight className="h-4 w-4" />
@@ -172,9 +167,8 @@ const COPY: Record<
     reductionLabel: "Reducción con los agentes",
     resultLabel: "Ahorro esperado",
     perYear: "al año",
-    resultNote:
-      "Valor de evitar el coste esperado de un incidente. Con los primeros 24 h gratis, el retorno empieza desde el minuto uno.",
-    cta: "Protégete gratis 24 h",
+    resultNote: "Valor de evitar el coste esperado de un incidente. Tu primer informe es gratis.",
+    cta: "Pedir mi informe gratis",
     disclaimer:
       "Estimación para dimensionar el valor, no un análisis a medida ni una garantía. Probabilidad basada en Hiscox 2025; coste de incidente estimado (ref. IBM 2026).",
   },
@@ -190,8 +184,8 @@ const COPY: Record<
     resultLabel: "Expected saving",
     perYear: "per year",
     resultNote:
-      "The value of avoiding the expected cost of an incident. With the first 24 h free, the return starts from minute one.",
-    cta: "Get protected free 24 h",
+      "The value of avoiding the expected cost of an incident. Your first report is free.",
+    cta: "Get my free report",
     disclaimer:
       "An estimate to size the value, not a tailored analysis or a guarantee. Probability based on Hiscox 2025; incident cost estimated (ref. IBM 2026).",
   },

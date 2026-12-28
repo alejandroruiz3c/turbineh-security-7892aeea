@@ -5,7 +5,7 @@ export const resources = {
       meta: {
         title: "Ciberseguridad gestionada con IA — yesAI Security",
         description:
-          "Un agente de IA audita con Artex las herramientas donde ya tienes credenciales, te lo explica sin tecnicismos y ejecuta el plan. Primera auditoría gratis en 24 h.",
+          "Un agente de IA audita con Artex las herramientas donde ya tienes credenciales, te lo explica sin tecnicismos y ejecuta el plan. Primer informe gratis.",
       },
       nav: {
         how: "Cómo funciona",
@@ -17,11 +17,11 @@ export const resources = {
       hero: {
         title: "Audita con IA las herramientas donde ya tienes credenciales.",
         subtitle:
-          "Un agente de ciberseguridad aplica Artex a tus sistemas —propios o de terceros de los que dependes—, te enseña el riesgo con KPIs claros y ejecuta el plan por ti. Regístrate y tu primera auditoría es gratis durante 24 h.",
+          "Un agente de ciberseguridad aplica Artex a tus sistemas —propios o de terceros de los que dependes—, te enseña el riesgo con KPIs claros y ejecuta el plan por ti. Tu primer informe es gratis.",
         trust: "",
         reassure: {
           minutes: "Resultados en minutos",
-          once: "1ª auditoría gratis · 24 h",
+          once: "Primer informe gratis",
           notech: "Sin conocimientos técnicos",
         },
       },
@@ -37,10 +37,10 @@ export const resources = {
       },
       how: {
         title: "Cómo funciona",
-        s1: "Regístrate y da de alta tu acceso (tarjeta sin cargo)",
-        s2: "Conecta la herramienta que quieres auditar",
-        s3: "El agente la audita con Artex y te lo explica claro",
-        s4: "Eliges el entregable: tu IA, nuestro agente o el informe legal",
+        s1: "Escribe tu dominio y comprueba que es tuyo",
+        s2: "Recibes gratis tu primer informe, con sus entregables",
+        s3: "Lo resuelves con tu IA o nos lo pides a 10 €/h",
+        s4: "Pides más análisis desde tu panel, también a 10 €/h",
       },
       deliverables: {
         title: "Tres formas de resolverlo. Tú eliges.",
@@ -52,7 +52,7 @@ export const resources = {
         },
         agent: {
           t: "Lo hace nuestro agente",
-          d: "Nuestro agente HEART lo resuelve por ti, de principio a fin. La opción sin esfuerzo.",
+          d: "Nuestro agente HEART lo resuelve por ti, de principio a fin, a 10 €/h. La opción sin esfuerzo.",
         },
         legal: {
           t: "Informe legal para reportar",
@@ -115,19 +115,18 @@ export const resources = {
         },
       },
       paywall: {
-        badge: "Gratis 24 h",
-        title: "Tu primera auditoría, gratis",
+        badge: "Gratis",
+        title: "Tu primer informe, gratis",
         value:
-          "Regístrate con tarjeta (sin cargo) y tu primera auditoría es gratis durante 24 h. Después, 10 €/h, con tu panel y todo el histórico.",
+          "Tu primer informe y sus entregables son gratis y sin tarjeta. Después, los usas con tu IA o nos pides que lo resolvamos a 10 €/h. Los siguientes análisis también son a 10 €/h.",
         includes: "Incluye",
         bullets: [
-          "Auditoría real con Artex de la herramienta que elijas",
-          "Riesgos priorizados por impacto y dinero en juego",
+          "Análisis externo de tu web y tu dominio",
+          "Riesgos ordenados por prioridad",
           "Explicación clara, sin tecnicismos",
-          "Plan de acción ejecutable",
-          "Entregables: tu IA, nuestro agente o informe legal",
-          "Panel con trazabilidad de cada auditoría",
-          "Pide más análisis cuando quieras",
+          "Plan de acción por pasos",
+          "Instrucciones listas para copiar en tu IA",
+          "Informe en PDF",
         ],
         emailLabel: "Tu email para recibir el informe",
         emailPlaceholder: "tu@empresa.com",
@@ -143,21 +142,83 @@ export const resources = {
         phoneRequired: "Introduce tu teléfono.",
         phoneInvalid: "Introduce un teléfono válido.",
         companyRequired: "Introduce el nombre de tu empresa.",
-        button: "Empieza gratis (24 h)",
+        button: "Pedir mi informe gratis",
         buttonLoading: "Procesando…",
         error: "No hemos podido iniciar tu alta. Inténtalo de nuevo en unos segundos.",
         emailRequired: "Introduce tu email para continuar.",
         emailInvalid: "Introduce un email válido.",
         domainRequired: "Introduce tu dominio arriba para continuar.",
 
-        secure: "Tarjeta sin cargo. 24 h gratis. Cancela cuando quieras.",
+        secure: "Sin tarjeta. Un informe gratis por email.",
+      },
+      alta: {
+        cta: "Darme de alta a 10 €/h",
+        more: "¿Ya tienes tu informe o necesitas más análisis?",
+        nextKicker: "Siguiente paso",
+        nextTitle: "¿Quién lo resuelve?",
+        ownTitle: "Tú, con tu IA",
+        ownPrice: "Gratis",
+        ownBody:
+          "Este informe es tuyo. Copia las instrucciones en tu IA y sigue el plan paso a paso.",
+        ownCta: "Ver las instrucciones",
+        usTitle: "Nosotros",
+        usPrice: "10 € por hora de uso",
+        usBody:
+          "Lo resolvemos por ti y pides más análisis cuando los necesites, desde tu panel. Hoy no se cobra nada.",
+        title: "Te lo resolvemos nosotros.",
+        body: "Tu primer informe ya es gratis. A partir de ahí, pagas solo por las horas que uses.",
+        bullets: [
+          "Resolvemos lo que ha salido en tu informe",
+          "Pides más análisis de los dominios que compruebes que son tuyos",
+          "Tienes un panel con tus análisis, resultados, horas y facturas",
+          "Se cobra cada 7 días, solo si ha habido horas",
+          "Cancelas cuando quieras",
+        ],
+        unit: "por hora de uso",
+        fields: {
+          nombre: "Nombre y apellidos",
+          empresa: "Empresa",
+          nif: "NIF o CIF",
+          email: "Email",
+          telefono: "Teléfono",
+        },
+        terms:
+          "Acepto que se guarde mi tarjeta y que se cobren 10 € por hora de uso. Hoy no se cobra nada. Lo gratis es el primer informe de la web; todo lo que pida desde mi panel cuenta como horas de uso y se cobra cada 7 días. Puedo cancelar cuando quiera.",
+        submit: "Añadir mi tarjeta · hoy 0 €",
+        loading: "Abriendo Stripe…",
+        stripe: "Tu tarjeta se guarda en Stripe.",
+        error: "No hemos podido guardar tu alta. Inténtalo de nuevo en un momento.",
+        savedTitle: "Mira tu email",
+        savedBody: "Ya tenemos tus datos. Te hemos enviado un email con el siguiente paso.",
+        checking: "Comprobando tu alta…",
+        missingTitle: "Este enlace no es válido",
+        missingBody: "Abre el enlace del último email que te enviamos.",
+        failTitle: "No hemos podido comprobar tu alta",
+        failBody: "Tus datos están guardados. Vuelve a intentarlo en un momento.",
+        retry: "Volver a intentarlo",
+        pendingTitle: "Falta tu tarjeta",
+        pendingBody:
+          "Tus datos están guardados. Añade la tarjeta en Stripe para tener tu panel. Hoy no se cobra nada.",
+        doneTitle: "Todo listo",
+        doneBody:
+          "Te enviamos tu acceso al panel por email. Primer cobro: {{date}}, solo si has usado horas.",
+        panel: "Entrar en mi panel",
+        cancel: "Cancelar mi alta",
+        cancelAsk:
+          "Si cancelas, no habrá más horas. Las que ya hayas usado se cobran una última vez.",
+        cancelYes: "Sí, cancelar",
+        cancelNo: "No, seguir",
+        cancelFail: "No hemos podido cancelar. Responde a nuestro email y lo hacemos nosotros.",
+        cancelledTitle: "Alta cancelada",
+        cancelledBody:
+          "No habrá más horas. Si quedaban horas usadas sin cobrar, se cobran una última vez.",
       },
       limitDialog: {
         close: "Entendido",
         report_limit_reached: {
           title: "Ya generaste tu informe gratuito",
           body: "Ya existe un diagnóstico gratuito asociado a {{email}} para {{domain}}.",
-          hint: "Hemos limitado el servicio a un informe gratuito por email para poder mantenerlo disponible sin coste para más negocios.",
+          hint: "Hemos limitado el servicio a un informe gratuito por email. Para más análisis, date de alta: son 10 € por hora de uso y hoy no se cobra nada.",
         },
         daily_budget_reached: {
           title: "Hoy hemos alcanzado el límite de diagnósticos",
@@ -206,7 +267,7 @@ export const resources = {
         col1: [
           "Agente de IA + Artex, en continuo",
           "Audita lo que controlas, con autorización",
-          "Resultados en minutos · 1ª gratis 24h",
+          "Resultados en minutos · primer informe gratis",
           "10 €/h, panel y trazabilidad",
         ],
         col2t: "Consultoría tradicional",
@@ -242,7 +303,7 @@ export const resources = {
           },
           {
             q: "¿De verdad es gratis?",
-            a: "Tu primera auditoría es gratis durante las primeras 24 h tras registrarte (con tarjeta, sin cargo). Después, 10 €/h, con panel y trazabilidad.",
+            a: "Tu primer informe y sus entregables son gratis, sin tarjeta. A partir de ahí puedes resolverlo con tu propia IA o pedírnoslo a 10 €/h. Los siguientes análisis también son a 10 €/h.",
           },
           {
             q: "¿Qué me llevo de cada auditoría?",
@@ -262,7 +323,7 @@ export const resources = {
           },
           {
             q: "¿Puedo pedir más análisis?",
-            a: "Cuando quieras, desde tu panel. Cada auditoría queda con su trazabilidad y puedes lanzar nuevas sobre las herramientas que elijas.",
+            a: "Sí, a 10 € por hora de uso. Te das de alta y los pides desde tu panel. Cada auditoría queda con su trazabilidad y puedes lanzar nuevas sobre las herramientas que elijas.",
           },
         ],
       },
@@ -460,7 +521,7 @@ export const resources = {
       meta: {
         title: "AI-managed cybersecurity — yesAI Security",
         description:
-          "An AI agent audits the tools you already have credentials for with Artex, explains it in plain language and runs the plan. First audit free within 24h.",
+          "An AI agent audits the tools you already have credentials for with Artex, explains it in plain language and runs the plan. First report free.",
       },
       nav: {
         how: "How it works",
@@ -472,11 +533,11 @@ export const resources = {
       hero: {
         title: "Audit the tools you already have credentials for, with AI.",
         subtitle:
-          "A cybersecurity agent applies Artex to your systems —your own or the third parties you rely on—, shows you the risk with clear KPIs and runs the plan for you. Sign up and your first audit is free for 24h.",
+          "A cybersecurity agent applies Artex to your systems —your own or the third parties you rely on—, shows you the risk with clear KPIs and runs the plan for you. Your first report is free.",
         trust: "",
         reassure: {
           minutes: "Results in minutes",
-          once: "First audit free · 24h",
+          once: "First report free",
           notech: "No tech skills required",
         },
       },
@@ -492,10 +553,10 @@ export const resources = {
       },
       how: {
         title: "How it works",
-        s1: "Sign up and enable your access (card, no charge)",
-        s2: "Connect the tool you want to audit",
-        s3: "The agent audits it with Artex and explains it clearly",
-        s4: "You pick the deliverable: your AI, our agent or the legal report",
+        s1: "Enter your domain and prove it is yours",
+        s2: "You get your first report free, with its deliverables",
+        s3: "You fix it with your AI or ask us to do it at €10/h",
+        s4: "You ask for more analyses from your panel, also at €10/h",
       },
       deliverables: {
         title: "Three ways to fix it. You choose.",
@@ -507,7 +568,7 @@ export const resources = {
         },
         agent: {
           t: "Our agent does it",
-          d: "Our HEART agent fixes it for you, end to end. The effortless option.",
+          d: "Our HEART agent fixes it for you, end to end, at €10/h. The effortless option.",
         },
         legal: {
           t: "Legal report to disclose",
@@ -570,19 +631,18 @@ export const resources = {
         },
       },
       paywall: {
-        badge: "Free 24h",
-        title: "Your first audit, free",
+        badge: "Free",
+        title: "Your first report, free",
         value:
-          "Sign up with a card (no charge) and your first audit is free for 24h. After that, €10/h, with your panel and full history.",
+          "Your first report and its deliverables are free, with no card. After that, use them with your own AI or ask us to fix it at €10/h. Further analyses are also €10/h.",
         includes: "Included",
         bullets: [
-          "Real Artex audit of the tool you choose",
-          "Risks prioritized by impact and money at stake",
+          "External analysis of your website and domain",
+          "Risks in order of priority",
           "Clear explanation, no jargon",
-          "Executable action plan",
-          "Deliverables: your AI, our agent or legal report",
-          "Panel with traceability of every audit",
-          "Request more analyses whenever you want",
+          "Step-by-step action plan",
+          "Instructions ready to paste into your AI",
+          "PDF report",
         ],
         emailLabel: "Your email to receive the report",
         emailPlaceholder: "you@company.com",
@@ -598,21 +658,83 @@ export const resources = {
         phoneRequired: "Enter your phone number.",
         phoneInvalid: "Please enter a valid phone number.",
         companyRequired: "Enter your company name.",
-        button: "Start free (24h)",
+        button: "Get my free report",
         buttonLoading: "Processing…",
         error: "We couldn't start your sign-up. Please try again in a few seconds.",
         emailRequired: "Enter your email to continue.",
         emailInvalid: "Please enter a valid email.",
         domainRequired: "Enter your domain above to continue.",
 
-        secure: "Card, no charge. 24h free. Cancel anytime.",
+        secure: "No card. One free report per email.",
+      },
+      alta: {
+        cta: "Sign up at €10/h",
+        more: "Already have your report, or need more analyses?",
+        nextKicker: "Next step",
+        nextTitle: "Who fixes it?",
+        ownTitle: "You, with your AI",
+        ownPrice: "Free",
+        ownBody:
+          "This report is yours. Copy the instructions into your AI and follow the plan step by step.",
+        ownCta: "See the instructions",
+        usTitle: "We do",
+        usPrice: "€10 per hour of use",
+        usBody:
+          "We fix it for you and you ask for more analyses when you need them, from your panel. Nothing is charged today.",
+        title: "We fix it for you.",
+        body: "Your first report is already free. From there, you only pay for the hours you use.",
+        bullets: [
+          "We fix what came up in your report",
+          "You ask for more analyses of the domains you prove are yours",
+          "You have a panel with your analyses, results, hours and invoices",
+          "Charged every 7 days, only if there were hours",
+          "Cancel whenever you want",
+        ],
+        unit: "per hour of use",
+        fields: {
+          nombre: "Full name",
+          empresa: "Company",
+          nif: "Tax ID",
+          email: "Email",
+          telefono: "Phone",
+        },
+        terms:
+          "I agree to save my card and to be charged €10 per hour of use. Nothing is charged today. The free part is the first report on the website; everything I ask for from my panel counts as hours of use and is charged every 7 days. I can cancel at any time.",
+        submit: "Add my card · €0 today",
+        loading: "Opening Stripe…",
+        stripe: "Your card is saved in Stripe.",
+        error: "We could not save your sign-up. Try again in a moment.",
+        savedTitle: "Check your email",
+        savedBody: "We have your details. We have sent you an email with the next step.",
+        checking: "Checking your sign-up…",
+        missingTitle: "This link is not valid",
+        missingBody: "Open the link in the last email we sent you.",
+        failTitle: "We could not check your sign-up",
+        failBody: "Your details are saved. Try again in a moment.",
+        retry: "Try again",
+        pendingTitle: "Your card is missing",
+        pendingBody:
+          "Your details are saved. Add your card in Stripe to get your panel. Nothing is charged today.",
+        doneTitle: "You are all set",
+        doneBody:
+          "We send your panel access by email. First charge: {{date}}, only if you used hours.",
+        panel: "Open my panel",
+        cancel: "Cancel my sign-up",
+        cancelAsk:
+          "If you cancel, there will be no more hours. The ones already used are charged one last time.",
+        cancelYes: "Yes, cancel",
+        cancelNo: "No, continue",
+        cancelFail: "We could not cancel. Reply to our email and we will do it for you.",
+        cancelledTitle: "Sign-up cancelled",
+        cancelledBody:
+          "There will be no more hours. If there were used hours not yet charged, they are charged one last time.",
       },
       limitDialog: {
         close: "Got it",
         report_limit_reached: {
           title: "You already generated your free report",
           body: "There is already a free diagnosis associated with {{email}} for {{domain}}.",
-          hint: "We limit the service to one free report per email so we can keep it available at no cost for more businesses.",
+          hint: "We limit the service to one free report per email. For more analyses, sign up: it is €10 per hour of use and nothing is charged today.",
         },
         daily_budget_reached: {
           title: "Today's diagnosis limit has been reached",
@@ -661,7 +783,7 @@ export const resources = {
         col1: [
           "AI agent + Artex, continuous",
           "Audits what you control, with authorization",
-          "Results in minutes · first free 24h",
+          "Results in minutes · first report free",
           "€10/h, panel and traceability",
         ],
         col2t: "Traditional consulting",
@@ -697,7 +819,7 @@ export const resources = {
           },
           {
             q: "Is it really free?",
-            a: "Your first audit is free during the first 24h after you sign up (card, no charge). After that, €10/h, with panel and traceability.",
+            a: "Your first report and its deliverables are free, with no card. From there you can fix it with your own AI or ask us to do it at €10/h. Further analyses are also €10/h.",
           },
           {
             q: "What do I get from each audit?",
@@ -717,7 +839,7 @@ export const resources = {
           },
           {
             q: "Can I request more analyses?",
-            a: "Whenever you want, from your panel. Every audit keeps its traceability and you can launch new ones on the tools you choose.",
+            a: "Yes, at €10 per hour of use. You sign up and ask for them from your panel. Every audit keeps its history.",
           },
         ],
       },

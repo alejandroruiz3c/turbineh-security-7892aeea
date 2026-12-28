@@ -305,6 +305,7 @@ function ReportView({ id, payload }: { id: string; payload: ReportPayload }) {
       {/* Start with Claude — HERO action */}
       {report.start_with_claude && (
         <SectionOnDark accent>
+          <span id="claude" />
           <SectionHeader
             kicker={t("report.claude.section")}
             title={t("report.claude.title")}
@@ -456,6 +457,31 @@ function ReportView({ id, payload }: { id: string; payload: ReportPayload }) {
         </SectionOnDark>
       )}
 
+      {/* The report is free; from here it is their own AI or us at 10 €/h */}
+      <SectionOnDark>
+        <SectionHeader kicker={t("alta.nextKicker")} title={t("alta.nextTitle")} />
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          <NextStep kind="own">
+            {report.start_with_claude && (
+              <a
+                href="#claude"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-ink px-5 py-3 text-sm font-semibold text-ink"
+              >
+                {t("alta.ownCta")}
+              </a>
+            )}
+          </NextStep>
+          <NextStep kind="us">
+            <Link
+              to="/alta"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cta px-5 py-3 text-sm font-semibold text-cta-foreground transition hover:bg-blue-hover"
+            >
+              {t("alta.cta")}
+            </Link>
+          </NextStep>
+        </div>
+      </SectionOnDark>
+
       {/* Footer CTA */}
       <div className="mx-auto max-w-5xl px-6 pb-20">
         <div className="flex flex-col items-center justify-between gap-4 bg-ink p-6 text-white md:flex-row">
@@ -486,6 +512,18 @@ function ReportView({ id, payload }: { id: string; payload: ReportPayload }) {
 // -----------------------------------------------------------------------------
 // Sub-components
 // -----------------------------------------------------------------------------
+function NextStep({ kind, children }: { kind: "own" | "us"; children?: React.ReactNode }) {
+  const { t } = useTranslation();
+  return (
+    <div className="flex flex-col rounded-2xl bg-white p-6 text-ink shadow-[0_0_0_1px_var(--line)] md:p-8">
+      <h3 className="text-xl font-semibold">{t(`alta.${kind}Title`)}</h3>
+      <p className="mt-1 text-sm font-semibold text-brand">{t(`alta.${kind}Price`)}</p>
+      <p className="mb-6 mt-3 text-sm text-dim">{t(`alta.${kind}Body`)}</p>
+      <div className="mt-auto">{children}</div>
+    </div>
+  );
+}
+
 function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-soft text-ink">
