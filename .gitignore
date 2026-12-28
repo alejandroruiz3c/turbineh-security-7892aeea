@@ -45,3 +45,6 @@ KEYS_*
 *.rtf
 *secret*
 *credentials*
+
+.vercel
+.env*
