@@ -291,6 +291,11 @@ function Hero({
               {error}
             </p>
           )}
+          <p className="mt-4 text-center text-[15px] text-ice">
+            <a href="/alta?revisar=" className="underline underline-offset-4 hover:text-white">
+              {t("hero.account")}
+            </a>
+          </p>
           <div className="mt-4 flex justify-center">
             <SampleReportButton />
           </div>

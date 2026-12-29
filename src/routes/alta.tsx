@@ -26,6 +26,7 @@ const button =
 function AltaPage() {
   const [link, setLink] = useState<{ c: string; t: string; s: string | null } | null>(null);
   const [demo, setDemo] = useState<string | undefined>();
+  const [program, setProgram] = useState<string | undefined>();
   const [ready, setReady] = useState(false);
   // Read from the address itself: the router would turn an all-digits code into a number
   useEffect(() => {
@@ -34,6 +35,7 @@ function AltaPage() {
     const t = q.get("t");
     if (c && t) setLink({ c, t, s: q.get("session_id") });
     setDemo(q.get("demo") || undefined);
+    setProgram(q.get("revisar")?.slice(0, 80) ?? undefined);
     setReady(true);
   }, []);
   return (
@@ -42,7 +44,7 @@ function AltaPage() {
         <div className="mb-8 flex justify-center">
           <ExitLogo />
         </div>
-        {!ready ? null : link ? <Status {...link} /> : <Offer demo={demo} />}
+        {!ready ? null : link ? <Status {...link} /> : <Offer demo={demo} program={program} />}
       </div>
     </div>
   );
@@ -63,7 +65,7 @@ function DemoCard() {
   );
 }
 
-function Offer({ demo }: { demo?: string }) {
+function Offer({ demo, program }: { demo?: string; program?: string }) {
   const { t } = useTranslation();
   const bullets = t(demo ? "alta.demo.bullets" : "alta.bullets", {
     returnObjects: true,
@@ -89,7 +91,7 @@ function Offer({ demo }: { demo?: string }) {
           </ul>
         </div>
         <div className="border-t border-border bg-soft p-6 md:border-l md:border-t-0 md:p-10">
-          <SignupForm id="alta" demo={demo} />
+          <SignupForm id="alta" demo={demo} program={program} />
         </div>
       </div>
     </div>
@@ -232,8 +234,19 @@ function Status({ c, t: token, s }: { c: string; t: string; s: string | null }) 
   return (
     <Notice
       title={t(state.demo ? "alta.demo.doneTitle" : "alta.doneTitle")}
-      body={t(state.demo ? "alta.demo.doneBody" : "alta.doneBody", { date })}
+      body={t(
+        `alta.${state.demo ? "demo." : ""}${state.programa ? "doneAccountBody" : "doneBody"}`,
+        { date, programa: state.programa, interpolation: { escapeValue: false } },
+      )}
     >
+      {state.programa && (
+        <>
+          <a href={`${PANEL_URL}?revisar=${encodeURIComponent(state.programa)}`} className={button}>
+            {t("alta.reviewAccount")} <ArrowRight className="h-4 w-4" />
+          </a>
+          <p className="pt-4 text-sm font-semibold">{t("alta.alsoReport")}</p>
+        </>
+      )}
       <FreeReport c={c} t={token} domain={state.dominio ?? ""} />
       <a href={PANEL_URL} className="block py-2 text-sm font-semibold underline">
         {t("alta.panel")}

@@ -15,6 +15,7 @@ export const resources = {
         cta: "Empieza gratis",
       },
       hero: {
+        account: "¿Es tu CRM u otro programa? Revisa tu cuenta",
         title1: "Los datos de tu tarjeta ya son públicos...",
         title2: "Usemos sus herramientas para defendernos.",
         note: "Auditamos lo que es tuyo o tienes autorización para revisar. La compensación depende de cada caso.",
@@ -132,7 +133,22 @@ export const resources = {
         ],
       },
       alta: {
+        choice: {
+          title: "¿Qué quieres analizar?",
+          domain: "Mi web o un sistema de mi dominio",
+          domainHint: "Por ejemplo tuempresa.com o crm.tuempresa.com",
+          account: "Mi cuenta en otro programa",
+          accountHint: "Por ejemplo tu CRM, tu tienda o tu correo",
+        },
+        placeholders: { dominio: "crm.tuempresa.com", programa: "Pipedrive, HubSpot, Shopify…" },
+        programError: "Escribe el nombre del programa.",
+        reviewAccount: "Revisar mi cuenta",
+        alsoReport: "También puedes analizar tu web, gratis",
+        doneAccountBody:
+          "No se ha cobrado nada. Te enviamos por email el acceso a tu panel: entra y revisa tu cuenta de {{programa}}. No gasta horas. Si pides auditorías, el primer cobro será el {{date}}.",
         demo: {
+          doneAccountBody:
+            "No se cobra nada. Te enviamos por email el acceso al panel: entra y revisa tu cuenta de {{programa}}.",
           title: "Prueba la demo",
           body: "Es una demo: usas una tarjeta de prueba, no la tuya, y no se cobra nada. En la página de pago, escribe estos datos:",
           card: [
@@ -142,6 +158,7 @@ export const resources = {
           ],
           bullets: [
             "Tu primer informe de seguridad y sus entregables",
+            "Revisión de tu cuenta en cualquier programa",
             "Acceso al panel, con una auditoría de prueba",
             "Una demo por email",
           ],
@@ -170,13 +187,15 @@ export const resources = {
         body: "Guardas tu tarjeta para empezar y hoy no se cobra nada. Después, pagas solo por las horas que uses, a 10 €/h.",
         bullets: [
           "Tu primer informe y sus entregables, gratis",
+          "Revisión de tu cuenta en cualquier programa, sin gastar horas",
           "Los usas con tu IA o nos pides que lo resolvamos",
-          "Más análisis cuando quieras, desde tu panel",
+          "Más auditorías cuando quieras, a 10 €/h",
           "Se cobra cada 7 días, solo si ha habido horas",
           "Cancelas cuando quieras",
         ],
         fields: {
-          dominio: "Tu dominio",
+          dominio: "Dirección web",
+          programa: "¿Qué programa es?",
           nombre: "Nombre y apellidos",
           empresa: "Empresa",
           nif: "NIF o CIF",
@@ -265,20 +284,20 @@ export const resources = {
           "Actúa como un consultor senior de ciberseguridad. Audito el sistema {dominio}, donde tengo cuenta. He recibido este hallazgo: 'Hay claves de API expuestas en la configuración'. Explícame en lenguaje claro por qué es un riesgo, dame los pasos exactos para corregirlo y cómo rotar las credenciales afectadas con seguridad.",
       },
       what: {
-        exposureTitle: "¿Qué audita el agente?",
+        exposureTitle: "¿Qué puedes analizar?",
         exposureBody:
-          "El agente revisa la herramienta o el sistema que conectas: la configuración y los permisos de tu cuenta, el control de accesos y MFA, los secretos y datos expuestos, la higiene de dominio y correo, y las señales que facilitan ataques, suplantación o filtraciones. En tus propios sistemas, con control probado, ejecuta además pentesting activo con Artex.",
+          "Los sistemas de tu dominio, como tu web, tu tienda o un CRM propio: los analizamos desde fuera. Y tu cuenta en cualquier otro programa, como Pipedrive, HubSpot o Shopify: revisamos quién entra, con qué permisos y qué claves hay, sin tocar los servidores del proveedor.",
         checkTitle: "Qué revisa",
         items: [
-          "Configuración y permisos de tu cuenta",
-          "Control de accesos, MFA y sesiones",
-          "Secretos y claves de API expuestos",
-          "Exposición de datos sensibles",
-          "Higiene de dominio y correo (SPF/DKIM/DMARC)",
+          "Sistemas de tu dominio, vistos desde fuera",
           "Cabeceras y cifrado (HTTPS, HSTS, TLS)",
-          "Tecnologías y versiones visibles",
-          "Paneles y endpoints expuestos",
-          "Pentesting activo con Artex (en tus propios sistemas)",
+          "Correo del dominio (SPF, DKIM, DMARC)",
+          "Tecnologías, paneles y accesos visibles",
+          "Doble verificación y contraseñas de tus cuentas",
+          "Usuarios, administradores y antiguos empleados",
+          "Claves de API y aplicaciones conectadas",
+          "Enlaces públicos y copias de tus datos",
+          "Lectura directa de tu cuenta en Pipedrive y HubSpot, si nos das una clave",
         ],
       },
       vs: {
@@ -286,7 +305,7 @@ export const resources = {
         body: "Un agente de IA audita tus herramientas y te deja un plan ejecutable. Auditamos solo lo que controlas o para lo que tienes autorización: tener credenciales de una herramienta de un tercero no autoriza a atacar la infraestructura de su proveedor —ahí revisamos tu propia cuenta—.",
         col1t: "Con yesAI Security",
         col1: [
-          "Agente de IA + Artex, en continuo",
+          "IA y ARTEX, cuando lo pidas",
           "Audita lo que controlas, con autorización",
           "Resultados en minutos · primer informe gratis",
           "10 €/h, panel y trazabilidad",
@@ -316,11 +335,11 @@ export const resources = {
         items: [
           {
             q: "¿Esto es un pentest?",
-            a: "En tus propios sistemas, sí: el agente ejecuta pentesting autónomo con Artex, con tu control probado. En herramientas de terceros donde solo tienes cuenta, revisamos tu propia cuenta y configuración, nunca la infraestructura del proveedor.",
+            a: "No es un pentest completo. En los sistemas de tu dominio hacemos un análisis externo, con ARTEX en las auditorías del panel, sin explotar los fallos. En otros programas revisamos tu cuenta, nunca los servidores del proveedor.",
           },
           {
             q: "¿Qué puede auditar?",
-            a: "Las herramientas y sistemas donde ya tienes credenciales: tu web y servidores, tus cuentas en SaaS, paneles y servicios de los que dependes. Tú eliges qué conectar.",
+            a: "Cualquier sistema de tu dominio, como tuempresa.com o crm.tuempresa.com, y tu cuenta en cualquier programa, como tu CRM, tu tienda o tu correo. Lo eliges al darte de alta o después, en tu panel.",
           },
           {
             q: "¿De verdad es gratis?",
@@ -340,7 +359,7 @@ export const resources = {
           },
           {
             q: "¿Guardáis mis credenciales de forma segura?",
-            a: "Sí. Se tratan como secretos: cifradas, segregadas, nunca en registros ni compartidas, y solo se usan para la auditoría que autorizas.",
+            a: "Nunca te pedimos contraseñas. Revisas tu cuenta contestando unas preguntas. En Pipedrive y HubSpot puedes darnos además una clave de API: la usamos una vez para leer y no la guardamos.",
           },
           {
             q: "¿Puedo pedir más análisis?",
@@ -382,6 +401,7 @@ export const resources = {
         reject: "Devolver",
       },
       verify: {
+        mailDomainLabel: "Dominio del correo",
         loading: "Cargando tu diagnóstico…",
         confirmingPayment: "Preparando tu diagnóstico… esto puede tardar unos segundos.",
         notFoundTitle: "No hemos podido cargar este diagnóstico",
@@ -397,8 +417,7 @@ export const resources = {
         intro:
           "Ya casi está. Para ejecutar el análisis necesitamos confirmar que tienes autorización sobre {{domain}}. Te enviaremos un código a un correo de tu propio dominio.",
         domainLabel: "Dominio a verificar",
-        domainLocked:
-          "El dominio no se puede cambiar tras el pago. Si te has equivocado, contáctanos.",
+        domainLocked: "El dominio ya no se puede cambiar. Si te has equivocado, contáctanos.",
         step1Title: "Paso 1 · Elige un correo de tu dominio",
         localPartLabel: "Parte antes de la @",
         localPartPlaceholder: "admin",
@@ -411,7 +430,7 @@ export const resources = {
         errors: {
           localEmpty: "Escribe la parte del correo antes de la @.",
           localInvalid: "Ese nombre de correo no es válido.",
-          domainMismatch: "El correo debe pertenecer al dominio que pagaste por analizar.",
+          domainMismatch: "El correo debe pertenecer al dominio que quieres analizar.",
           cooldown: "Espera un momento antes de pedir otro código.",
           hourly: "Has solicitado demasiados códigos. Inténtalo más tarde.",
           sendFailed: "No hemos podido enviar el código. Inténtalo de nuevo.",
@@ -552,6 +571,7 @@ export const resources = {
         cta: "Start free",
       },
       hero: {
+        account: "Is it your CRM or another program? Review your account",
         title1: "Your card details are already public...",
         title2: "Let’s use their tools to defend ourselves.",
         note: "We audit what is yours or what you are authorised to review. Compensation depends on each case.",
@@ -669,7 +689,22 @@ export const resources = {
         ],
       },
       alta: {
+        choice: {
+          title: "What do you want to analyse?",
+          domain: "My website or a system on my domain",
+          domainHint: "For example yourcompany.com or crm.yourcompany.com",
+          account: "My account in another program",
+          accountHint: "For example your CRM, your shop or your email",
+        },
+        placeholders: { dominio: "crm.yourcompany.com", programa: "Pipedrive, HubSpot, Shopify…" },
+        programError: "Enter the name of the program.",
+        reviewAccount: "Review my account",
+        alsoReport: "You can also analyse your website, free",
+        doneAccountBody:
+          "Nothing was charged. We email you the access to your panel: open it and review your {{programa}} account. It does not use hours. If you ask for audits, the first charge will be on {{date}}.",
         demo: {
+          doneAccountBody:
+            "Nothing is charged. We email you the access to the panel: open it and review your {{programa}} account.",
           title: "Try the demo",
           body: "This is a demo: you use a test card, not yours, and nothing is charged. On the payment page, type these details:",
           card: [
@@ -679,6 +714,7 @@ export const resources = {
           ],
           bullets: [
             "Your first security report and its deliverables",
+            "Review of your account in any program",
             "Access to the panel, with one trial audit",
             "One demo per email",
           ],
@@ -707,13 +743,15 @@ export const resources = {
         body: "You save your card to start and nothing is charged today. After that, you only pay for the hours you use, at €10/h.",
         bullets: [
           "Your first report and its deliverables, free",
-          "Use them with your AI or ask us to fix it",
-          "More analyses whenever you want, from your panel",
-          "Charged every 7 days, only if there were hours",
+          "Review of your account in any program, without using hours",
+          "You use them with your AI or ask us to fix it",
+          "More audits whenever you want, at €10/h",
+          "Charged every 7 days, only if hours were used",
           "Cancel whenever you want",
         ],
         fields: {
-          dominio: "Your domain",
+          dominio: "Web address",
+          programa: "Which program is it?",
           nombre: "Full name",
           empresa: "Company",
           nif: "Tax ID",
@@ -802,20 +840,20 @@ export const resources = {
           "Act as a senior cybersecurity consultant. I'm auditing the system {domain}, where I have an account. I received this finding: 'API keys exposed in the configuration'. Explain in plain language why it's a risk, give me exact steps to fix it, and how to safely rotate the affected credentials.",
       },
       what: {
-        exposureTitle: "What does the agent audit?",
+        exposureTitle: "What can you analyse?",
         exposureBody:
-          "The agent reviews the tool or system you connect: your account's configuration and permissions, access control and MFA, exposed secrets and data, domain and email hygiene, and the signals that enable attacks, impersonation or breaches. On your own systems, with proven control, it also runs active pentesting with Artex.",
+          "The systems on your domain, such as your website, your shop or your own CRM: we analyse them from the outside. And your account in any other program, such as Pipedrive, HubSpot or Shopify: we review who gets in, with which permissions and which keys exist, without touching the provider’s servers.",
         checkTitle: "What it reviews",
         items: [
-          "Your account's configuration and permissions",
-          "Access control, MFA and sessions",
-          "Exposed secrets and API keys",
-          "Sensitive data exposure",
-          "Domain and email hygiene (SPF/DKIM/DMARC)",
+          "Systems on your domain, seen from the outside",
           "Headers and encryption (HTTPS, HSTS, TLS)",
-          "Visible technologies and versions",
-          "Exposed panels and endpoints",
-          "Active pentesting with Artex (on your own systems)",
+          "Domain email (SPF, DKIM, DMARC)",
+          "Visible technologies, panels and entry points",
+          "Two-step verification and passwords of your accounts",
+          "Users, administrators and former employees",
+          "API keys and connected applications",
+          "Public links and copies of your data",
+          "Direct reading of your Pipedrive or HubSpot account, if you give us a key",
         ],
       },
       vs: {
@@ -823,7 +861,7 @@ export const resources = {
         body: "An AI agent audits your tools and leaves you an executable plan. We only audit what you control or are authorized to: having credentials for a third party's tool does not authorize attacking its provider's infrastructure —there we review your own account—.",
         col1t: "With yesAI Security",
         col1: [
-          "AI agent + Artex, continuous",
+          "AI and ARTEX, whenever you ask",
           "Audits what you control, with authorization",
           "Results in minutes · first report free",
           "€10/h, panel and traceability",
@@ -853,11 +891,11 @@ export const resources = {
         items: [
           {
             q: "Is this a pentest?",
-            a: "On your own systems, yes: the agent runs autonomous pentesting with Artex, with your proven control. On third-party tools where you only have an account, we review your own account and configuration, never the provider's infrastructure.",
+            a: "It is not a full pentest. On the systems of your domain we run an external analysis, with ARTEX in the panel audits, without exploiting the flaws. In other programs we review your account, never the provider’s servers.",
           },
           {
             q: "What can it audit?",
-            a: "The tools and systems you already have credentials for: your website and servers, your SaaS accounts, panels and services you rely on. You choose what to connect.",
+            a: "Any system on your domain, such as yourcompany.com or crm.yourcompany.com, and your account in any program, such as your CRM, your shop or your email. You choose it when you sign up or later, in your panel.",
           },
           {
             q: "Is it really free?",
@@ -877,7 +915,7 @@ export const resources = {
           },
           {
             q: "Do you store my credentials securely?",
-            a: "Yes. They're treated as secrets: encrypted, segregated, never logged or shared, and used only for the audit you authorize.",
+            a: "We never ask for passwords. You review your account by answering a few questions. For Pipedrive and HubSpot you can also give us an API key: we use it once to read and do not keep it.",
           },
           {
             q: "Can I request more analyses?",
@@ -918,6 +956,7 @@ export const resources = {
         reject: "Send back",
       },
       verify: {
+        mailDomainLabel: "Email domain",
         loading: "Loading your diagnosis…",
         confirmingPayment: "Preparing your diagnosis… this can take a few seconds.",
         notFoundTitle: "We couldn't load this diagnosis",
