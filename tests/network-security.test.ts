@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { mailDomains } from "../supabase/functions/_shared/mailDomain";
 import { isForbiddenIp, parseIPv6, validateUrlSafe } from "../supabase/functions/_shared/safeFetch";
 import { normalizeDomain, validateDomain } from "../supabase/functions/_shared/domain";
 
@@ -41,4 +42,13 @@ test("normalizes host input while preserving meaningful subdomains", () => {
   expect(validateDomain("localhost").ok).toBe(false);
   expect(validateDomain("127.0.0.1").ok).toBe(false);
   expect(validateDomain("shop.example.com").ok).toBe(true);
+});
+
+describe("mailboxes that prove control of a system", () => {
+  test("the system itself or its registrable domain, never anything above", () => {
+    expect(mailDomains("crm.acme.co.uk", "acme.co.uk")).toEqual(["acme.co.uk", "crm.acme.co.uk"]);
+    expect(mailDomains("acme.com", "acme.com")).toEqual(["acme.com"]);
+    expect(mailDomains("co.uk", null)).toEqual(["co.uk"]);
+    expect(mailDomains("evilacme.com", "acme.com")).toEqual(["evilacme.com"]);
+  });
 });

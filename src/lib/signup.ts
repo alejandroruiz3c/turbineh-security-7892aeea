@@ -9,7 +9,9 @@ export interface SignupInput {
   email: string;
   telefono: string;
   nif: string;
-  dominio: string;
+  /** A system on their domain, or their own account in another program: one of the two. */
+  dominio?: string;
+  programa?: string;
   acepto: boolean;
   lang: "es" | "en";
   hp: string;
@@ -25,6 +27,7 @@ export interface SignupResult {
 export interface SignupState {
   empresa: string;
   dominio?: string;
+  programa?: string;
   card: boolean;
   demo?: boolean;
   cancelled: boolean;

@@ -16,6 +16,7 @@ const QUICK_PICKS = ["admin", "webmaster", "info", "contact"] as const;
 type ScanState = {
   id: string;
   normalized_domain: string;
+  mail_domains?: string[];
   status: string;
   verification_status: string | null;
   lang: string | null;
@@ -240,6 +241,9 @@ function SuccessView({
 function VerificationView({ scan, onVerified }: { scan: ScanState; onVerified: () => void }) {
   const { t } = useTranslation();
   const domain = scan.normalized_domain;
+  // For a system such as crm.acme.com, a mailbox at acme.com is enough
+  const mailDomains = scan.mail_domains?.length ? scan.mail_domains : [domain];
+  const [mailDomain, setMailDomain] = useState(mailDomains[0]);
 
   const [localPart, setLocalPart] = useState("");
   const [sending, setSending] = useState(false);
@@ -260,7 +264,10 @@ function VerificationView({ scan, onVerified }: { scan: ScanState; onVerified: (
     return () => clearTimeout(t);
   }, [cooldown]);
 
-  const email = useMemo(() => `${localPart.trim().toLowerCase()}@${domain}`, [localPart, domain]);
+  const email = useMemo(
+    () => `${localPart.trim().toLowerCase()}@${mailDomain}`,
+    [localPart, mailDomain],
+  );
 
   const canSend = cooldown === 0 && !sending;
 
@@ -276,7 +283,7 @@ function VerificationView({ scan, onVerified }: { scan: ScanState; onVerified: (
       setSendError(t("verify.errors.localInvalid"));
       return;
     }
-    const fullEmail = `${lp}@${domain}`;
+    const fullEmail = `${lp}@${mailDomain}`;
     setSending(true);
     try {
       const { data, error } = await supabase.functions.invoke("send-verification-code", {
@@ -424,9 +431,24 @@ function VerificationView({ scan, onVerified }: { scan: ScanState; onVerified: (
                 autoComplete="off"
                 spellCheck={false}
               />
-              <div className="flex items-center bg-muted px-3 font-mono text-sm text-muted-foreground">
-                @{domain}
-              </div>
+              {mailDomains.length > 1 ? (
+                <select
+                  aria-label={t("verify.mailDomainLabel")}
+                  value={mailDomain}
+                  onChange={(e) => setMailDomain(e.target.value)}
+                  className="max-w-[60%] bg-muted px-3 font-mono text-sm text-foreground"
+                >
+                  {mailDomains.map((d) => (
+                    <option key={d} value={d}>
+                      @{d}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <div className="flex items-center bg-muted px-3 font-mono text-sm text-muted-foreground">
+                  @{mailDomain}
+                </div>
+              )}
             </div>
 
             <div className="mt-3">
@@ -441,7 +463,7 @@ function VerificationView({ scan, onVerified }: { scan: ScanState; onVerified: (
                     }}
                     className="rounded-full border border-border bg-background px-3 py-1 font-mono text-xs hover:bg-muted"
                   >
-                    {lp}@{domain}
+                    {lp}@{mailDomain}
                   </button>
                 ))}
               </div>

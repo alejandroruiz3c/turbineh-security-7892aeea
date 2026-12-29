@@ -6,6 +6,8 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.48.1";
 import { makeCors } from "../_shared/cors.ts";
+import { mailDomains } from "../_shared/mailDomain.ts";
+import { registrableDomain } from "../_shared/registrable.ts";
 
 interface GetScanBody {
   scanRequestId?: string;
@@ -62,6 +64,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
     {
       id: data.id,
       normalized_domain: data.normalized_domain,
+      mail_domains: mailDomains(data.normalized_domain, registrableDomain(data.normalized_domain)),
       status: data.status,
       verification_status: data.verification_status,
       lang: data.lang,

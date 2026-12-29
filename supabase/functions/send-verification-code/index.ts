@@ -22,6 +22,8 @@ import { makeCors } from "../_shared/cors.ts";
 import { checkRateLimit, rateLimitBody } from "../_shared/rateLimit.ts";
 import { clientIp } from "../_shared/request.ts";
 import { generateSixDigitCode, hashCode, randomSaltHex } from "../_shared/verification.ts";
+import { mailDomains } from "../_shared/mailDomain.ts";
+import { registrableDomain } from "../_shared/registrable.ts";
 import { sendEmail } from "../_shared/email.ts";
 
 interface Body {
@@ -160,15 +162,17 @@ Deno.serve(async (req: Request): Promise<Response> => {
 
   // --- CORE SECURITY CHECK: email domain must match the paid domain --------
   const emailDomain = email.slice(email.lastIndexOf("@") + 1);
-  if (emailDomain !== scan.normalized_domain.toLowerCase()) {
+  // A system such as crm.acme.com is proved with a mailbox at acme.com too.
+  const host = scan.normalized_domain.toLowerCase();
+  if (!mailDomains(host, registrableDomain(host)).includes(emailDomain)) {
     return cors.json(
       {
         error: "Email domain does not match",
         reason: "domain_mismatch",
         message:
           scan.lang === "en"
-            ? "The email must be on the domain you paid to analyze."
-            : "El correo debe pertenecer al dominio que pagaste por analizar.",
+            ? "The email must be on the domain you want to analyze."
+            : "El correo debe pertenecer al dominio que quieres analizar.",
       },
       400,
     );
